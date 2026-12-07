@@ -127,28 +127,7 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
     }
 
-    .gate-frame::before,
-    .gate-frame::after {
-      content: "";
-      position: absolute;
-      width: 12px;
-      height: 12px;
-      border-color: var(--ochre-earth);
-      border-style: solid;
-      opacity: 0.75;
-    }
-
-    .gate-frame::before {
-      top: -1px;
-      left: -1px;
-      border-width: 1px 0 0 1px;
-    }
-
-    .gate-frame::after {
-      bottom: -1px;
-      right: -1px;
-      border-width: 0 1px 1px 0;
-    }
+    /* Cantos em L removidos: o vidro arredondado os substitui. */
 
     .gate-numeral {
       font-size: clamp(58px, 15vw, 76px);
@@ -1701,6 +1680,244 @@
         grid-template-columns: repeat(4, 1fr);
       }
     }
+    /* ==================== 10. VIDRO — GLASSMORPHISM EM TODO O SITE ==================== */
+    /* Mesmo vidro dos quadrados dos capítulos: painel fosco com blur, borda
+       fina e suave, cantos arredondados e sombra suave — cores do site
+       (#080d0b / #0e1713 / #14211b, pergaminho #e8e2d7, ocre #b8925e). */
+    .gate-frame {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .seven-monograph {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .archive-colophon {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .rio-guide {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .audio-dock {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .realtime-wrapper {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .rio-note {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .rio-map-frame {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .rio-visual {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .plate-visual {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .lightbox-frame {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .plate-item.is-seven .plate-visual {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid var(--ochre-line);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .lunar-badge {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(232, 226, 215, 0.10);
+    }
+
+    .time-unit {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(232, 226, 215, 0.10);
+    }
+
+    .rio-detail-panel {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    .rio-detail-top {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .rio-tile {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(232, 226, 215, 0.10);
+    }
+
+    .enter-btn {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 12px;
+    }
+
+    .view-back {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 12px;
+    }
+
+    .rio-back-btn {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 12px;
+    }
+
+    .rio-close-btn {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 12px;
+    }
+
+    .audio-btn {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 12px;
+    }
+
+    .rio-chip {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 999px;
+    }
+
+    .rio-tag {
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
+      -webkit-backdrop-filter: blur(12px) saturate(130%);
+      backdrop-filter: blur(12px) saturate(130%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 999px;
+    }
+
+    .plate-viewport, .rio-viewport {
+      border-radius: 14px;
+    }
+
+    .rio-tile-photo {
+      border-radius: 14px;
+      border-color: rgba(232, 226, 215, 0.18);
+    }
+
+    .lightbox-media-wrap, .rio-map-frame iframe {
+      border-radius: 12px;
+    }
+
+    .rio-photo-missing, .plate-missing, .lightbox-placeholder {
+      border-radius: 12px;
+    }
+
+    .rio-thumb {
+      border-radius: 10px;
+      border: 1px solid rgba(232, 226, 215, 0.18);
+    }
+
+    .audio-progress-track {
+      border-radius: 999px;
+    }
   </style>
 </head>
 <body class="gate-locked">
@@ -1794,7 +2011,7 @@
 
     <!-- A HOMENAGEM — tudo o que já existia -->
     <div class="site-view" id="view-homenagem" hidden>
-      <button class="view-back" type="button" onclick="showView('home')">← Voltar ao início</button>
+      <button class="view-back" type="button" onclick="goHome()">← Voltar ao início</button>
 
     <header class="archive-header">
       <h2 class="archive-title">O que o tempo <em>não apaga</em></h2>
@@ -1896,7 +2113,7 @@
 
     <!-- NOSSO RIO — a viagem -->
     <div class="site-view" id="view-rio" hidden>
-      <button class="view-back" type="button" onclick="showView('home')">← Voltar ao início</button>
+      <button class="view-back" type="button" onclick="goHome()">← Voltar ao início</button>
 
     <!-- IV • NOSSO RIO — guia de descanso e rolê boêmio, 15 a 22 de janeiro de 2027 -->
     <section class="rio-guide" id="rio-guide">
@@ -2323,7 +2540,9 @@
     });
 
     audio.addEventListener("pause", () => {
-      if (playing) {
+      // Só espelha a pausa se a homenagem for o áudio ativo: ao entrar na
+      // viagem a homenagem pausa por troca de visão, não por escolha do usuário.
+      if (playing && !inTripView) {
         syncAudioUI(false);
       }
     });
@@ -2373,31 +2592,23 @@
       document.getElementById("folio-gate").classList.add("dismissed");
       document.getElementById("audio-dock").style.display = "flex";
 
-      audio.volume = 0.85;
-      syncAudioUI(true, "Iniciando...");
+      // Na tela inicial (escolha dos capítulos) nenhuma música toca:
+      // o player fica neutro, pausado, até entrar num capítulo.
+      try { audio.pause(); } catch (e) {}
+      try { tripAudio.pause(); } catch (e) {}
+      audioNameEl.textContent = "Neil Young — Harvest Moon";
+      syncAudioUI(false);
 
-      // Dispara play() de forma 100% síncrona no toque (exigência do Safari iOS e Chrome Android)
-      const playPromise = audio.play();
-      if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            applyInitialOffset();
-            if (audio.paused) {
-              audio.play().catch(() => {});
-            }
-            syncAudioUI(true);
-          })
-          .catch(() => {
-            if (audio.error) {
-              syncAudioUI(false, "Aguardando musica.mp3");
-            } else {
-              syncAudioUI(false, "Toque em ▶ para ouvir");
-            }
-          });
-      }
+      navigateTo("home");
     }
 
     function toggleAudio() {
+      // Na inicial (ou no portão) não há música tocando: o botão não
+      // inicia nada sozinho — a música só existe dentro de um capítulo.
+      if (currentView === "home" || currentView === "gate") {
+        syncAudioUI(false);
+        return;
+      }
       if (inTripView) {
         if (!TRIP_MUSIC_SRC) {
           // Sem música de viagem — o botão só reforça o estado.
@@ -2405,9 +2616,11 @@
           return;
         }
         if (!tripAudio.paused) {
+          manualPause = true;
           tripAudio.pause();
           syncAudioUI(false);
         } else {
+          manualPause = false;
           const p = tripAudio.play();
           if (p !== undefined) {
             p.then(function () { syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
@@ -2418,9 +2631,11 @@
         return;
       }
       if (!audio.paused) {
+        manualPause = true;
         audio.pause();
         syncAudioUI(false);
       } else {
+        manualPause = false;
         const p = audio.play();
         if (p !== undefined) {
           p.then(() => {
@@ -2450,23 +2665,60 @@
     progressHit.addEventListener("touchstart", seekAudio, { passive: true });
 
     // ==================== VISÕES — INÍCIO / HOMENAGEM / VIAGEM ====================
-    let currentView = "home";
-    let homageWasPlaying = false;
+    // "gate" = portão de entrada ainda na tela; "home" = escolha dos capítulos.
+    let currentView = "gate";
+    // Pausa manual do usuário: ao trocar de visão, não se força o play por cima dela.
+    let manualPause = false;
 
-    function showView(name) {
+    // Navegação por visões com histórico do navegador: cada visão vira uma
+    // entrada (portão → inicial → homenagem/viagem), então a seta de voltar
+    // do navegador volta para a visão anterior, como em qualquer site.
+    function renderView(name) {
+      if (name === "gate") {
+        // Voltou ao portão: a capa reaparece, a rolagem trava e a música pausa.
+        try { audio.pause(); } catch (e) {}
+        try { tripAudio.pause(); } catch (e) {}
+        inTripView = false;
+        audioNameEl.textContent = "Neil Young — Harvest Moon";
+        document.getElementById("audio-dock").style.display = "none";
+        document.getElementById("folio-gate").classList.remove("dismissed");
+        document.body.classList.add("gate-locked");
+        syncAudioUI(false);
+        currentView = "gate";
+        window.scrollTo(0, 0);
+        return;
+      }
       const views = { home: "view-home", homenagem: "view-homenagem", rio: "view-rio" };
       if (!views[name]) return;
+      // Passou do portão: garante que a capa esteja dispensada.
+      document.getElementById("folio-gate").classList.add("dismissed");
+      document.body.classList.remove("gate-locked");
+      document.getElementById("audio-dock").style.display = "flex";
       Object.keys(views).forEach(function (key) {
         const el = document.getElementById(views[key]);
         if (el) el.hidden = (key !== name);
       });
 
-      const goingToTrip = (name === "rio");
-      if (goingToTrip && !inTripView) {
-        // Entrando na viagem: a música da homenagem pausa (nunca toca por cima).
-        homageWasPlaying = playing;
-        inTripView = true;
-        if (TRIP_MUSIC_SRC) {
+      // Música só dentro do capítulo: na inicial não toca nada.
+      const wantTrip = (name === "rio");
+      const wantHomage = (name === "homenagem");
+      inTripView = wantTrip;
+      if (!wantHomage) { try { audio.pause(); } catch (e) {} }
+      if (!wantTrip) { try { tripAudio.pause(); } catch (e) {} }
+      if (wantHomage) {
+        audioNameEl.textContent = "Neil Young — Harvest Moon";
+        if (!manualPause) {
+          audio.volume = 0.85;
+          const p = audio.play();
+          if (p !== undefined) {
+            p.then(function () { applyInitialOffset(); syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
+          }
+        } else {
+          syncAudioUI(false);
+        }
+      } else if (wantTrip) {
+        audioNameEl.textContent = TRIP_MUSIC_NAME;
+        if (TRIP_MUSIC_SRC && !manualPause) {
           try {
             if (tripAudio.getAttribute("src") !== TRIP_MUSIC_SRC) tripAudio.src = TRIP_MUSIC_SRC;
             tripAudio.volume = 0.85;
@@ -2475,31 +2727,15 @@
               tp.then(function () { syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
             }
           } catch (e) {}
-          audioNameEl.textContent = TRIP_MUSIC_NAME;
-        } else {
-          audioNameEl.textContent = TRIP_MUSIC_NAME;
-        }
-        if (!audio.paused) audio.pause();
-        if (TRIP_MUSIC_SRC) {
           syncAudioUI(!tripAudio.paused);
+        } else if (TRIP_MUSIC_SRC) {
+          syncAudioUI(false);
         } else {
           syncAudioUI(false, TRIP_MUSIC_NAME);
         }
-      } else if (!goingToTrip && inTripView) {
-        // Voltando: a música da viagem (se houver) para e a da homenagem retoma.
-        inTripView = false;
-        try { tripAudio.pause(); } catch (e) {}
+      } else {
         audioNameEl.textContent = "Neil Young — Harvest Moon";
-        if (homageWasPlaying) {
-          const p = audio.play();
-          if (p !== undefined) {
-            p.then(function () { syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
-          } else {
-            syncAudioUI(false);
-          }
-        } else {
-          syncAudioUI(false);
-        }
+        syncAudioUI(false);
       }
 
       currentView = name;
@@ -2507,6 +2743,41 @@
       document.documentElement.scrollTop = 0;
       document.body.scrollTop = 0;
     }
+
+    function navigateTo(name) {
+      if (name === currentView) return;
+      try {
+        history.pushState({ view: name }, "", "#" + name);
+      } catch (e) {}
+      renderView(name);
+    }
+
+    // Entrada pública das visões (usada pelos cartões e botões no HTML).
+    function showView(name) {
+      navigateTo(name);
+    }
+
+    // "Voltar ao início" se comporta como a seta do navegador: volta uma
+    // entrada no histórico (que é a inicial); sem histórico, vai direto.
+    function goHome() {
+      if (currentView === "home") return;
+      if (history.state && history.state.view && history.state.view !== "home") {
+        history.back();
+      } else {
+        navigateTo("home");
+      }
+    }
+
+    window.addEventListener("popstate", function (e) {
+      const view = (e.state && e.state.view) || "gate";
+      renderView(view);
+    });
+
+    // A primeira entrada do histórico é o portão: voltar da inicial retorna
+    // a ele, e voltar do portão sai do site (comportamento normal).
+    try {
+      history.replaceState({ view: "gate" }, "");
+    } catch (e) {}
 
 
     // ==================== NOSSO RIO — GUIA 15 A 22 . 01 . 2027 ====================
