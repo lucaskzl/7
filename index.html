@@ -2132,8 +2132,8 @@
 
       <!-- Mapa da região -->
       <div class="rio-map-frame">
-        <iframe title="Mapa — Recreio dos Bandeirantes e Barra da Tijuca" src="https://maps.google.com/maps?q=Recreio%20dos%20Bandeirantes%2C%20Rio%20de%20Janeiro&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias aproximadas a partir do Recreio</div>
+        <iframe title="Mapa — Recreio dos Bandeirantes e Barra da Tijuca" src="https://maps.google.com/maps?q=Rua%20Jorge%20Em%C3%ADlio%20Fontenelle%2C%20Recreio%20dos%20Bandeirantes%2C%20Rio%20de%20Janeiro&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias em linha reta a partir da casa da sua mãe</div>
       </div>
 
       <!-- Filtros -->
@@ -2176,7 +2176,7 @@
       <!-- Nota sobre os dados -->
       <div class="rio-note">
         <span class="rio-note-title">Sobre os preços e as notas</span>
-        <p>Preços e notas foram verificados em dezembro de 2026 e podem mudar até janeiro — alta temporada mexe nos valores de quiosques e buffets. Distâncias são aproximadas, medidas a partir do centro do Recreio; quando eu souber o endereço exato da casa da sua mãe, elas ficam exatas. Lugares sem foto terão a foto enviada depois — nenhum link de imagem foi inventado.</p>
+        <p>Preços e notas foram verificados em dezembro de 2026 e podem mudar até janeiro — alta temporada mexe nos valores de quiosques e buffets. Distâncias em linha reta a partir da casa da sua mãe. Lugares sem foto terão a foto enviada depois — nenhum link de imagem foi inventado.</p>
       </div>
     </div>
     </section>
@@ -2757,7 +2757,7 @@
 
     // ==================== NOSSO RIO — GUIA 15 A 22 . 01 . 2027 ====================
     // Dados verificados em 07/12/2026 (rio-levantamento.md / rio-finalistas.md).
-    // Distâncias aproximadas a partir do centro do Recreio (Posto 10).
+    // Distâncias em linha reta (Haversine) a partir da casa da sua mãe (lat -23.01475, lon -43.45455), calculadas em 07/12/2026.
     // "Não divulgado" = procurei e não achei em fonte pública; nada foi inventado.
     const rioCategories = [
       { id: "cafe", code: "IV.I · 01", title: "Café da manhã normal", note: "Começar o dia sem pressa, perto de casa." },
@@ -2776,7 +2776,7 @@
       {
         id: "artesanos", name: "Artesanos Bakery", cats: ["cafe"], area: "Recreio",
         address: "Av. Genaro de Carvalho, 1.435 — Recreio dos Bandeirantes",
-        dist: 2.5, band: "$", price: "R$ 30–50 / pessoa",
+        dist: 0.5, band: "$", price: "R$ 30–50 / pessoa",
         rating: "3,7 / 5", ratingSrc: "Tripadvisor · 66 avaliações",
         quote: "Excelente atendimento e café da manhã top. Pães artesanais e super macios e recheados, porções grandes. Capuccino delicioso!",
         quoteSrc: "Tripadvisor · visita em família, dez/2022",
@@ -2789,7 +2789,7 @@
       {
         id: "emporio-cr", name: "Empório CR", cats: ["cafe", "brunch"], area: "Barra",
         address: "Av. Ayrton Senna, 2.541 — Barra da Tijuca",
-        dist: 12, band: "$$", price: "Buffet R$ 69,90 / pessoa (fim de semana)",
+        dist: 9.5, band: "$$", price: "Buffet R$ 69,90 / pessoa (fim de semana)",
         rating: "4,6 / 5", ratingSrc: "Google · 1.224 avaliações",
         quote: "Café da manhã variado e muito gostoso. Valeu a pena pelo ambiente, simpatia e boa comida.",
         quoteSrc: "Tripadvisor",
@@ -2803,7 +2803,7 @@
       {
         id: "carambola", name: "Carambola Café", cats: ["cafe"], area: "Recreio",
         address: "Estr. do Pontal, 2.277 — Recreio dos Bandeirantes",
-        dist: 4.5, band: "$", price: "Preço atual não divulgado — confirmar",
+        dist: 6.6, band: "$", price: "Preço atual não divulgado — confirmar",
         rating: "Nota Google não verificada", ratingSrc: "Site oficial",
         quote: "Café de manhã a lá carte em um lugar rústico com opções deliciosas, destaque para o bolo de laranja que era o bolo do dia, muito gostoso! Recomendo muito!!!",
         quoteSrc: "Ingrid Façanha · Google",
@@ -2816,7 +2816,7 @@
       {
         id: "salinas", name: "Salinas Arte e Sal", cats: ["brunch"], area: "Recreio",
         address: "Av. Lúcio Costa, 16.580 — Recreio, em frente ao Posto 10",
-        dist: 0.5, band: "$$$", price: "Buffet R$ 79,90 / pessoa",
+        dist: 1.2, band: "$$$", price: "Buffet R$ 79,90 / pessoa",
         rating: "3,7 / 5", ratingSrc: "Tripadvisor · 35 avaliações",
         quote: "Tudo simplesmente incrível, desde a beleza do restaurante, sua decoração, os ambientes para fotos incríveis, e a gastronomia maravilhosa e os drinks!",
         quoteSrc: "Tripadvisor · ago/2026",
@@ -2830,7 +2830,7 @@
       {
         id: "green-garden", name: "Green Garden — Cidade das Artes", cats: ["brunch"], area: "Barra",
         address: "Av. das Américas, 5.300 — Cidade das Artes, Barra da Tijuca",
-        dist: 13, band: "$$$", price: "Combos p/ 2: R$ 159–249",
+        dist: 9.3, band: "$$$", price: "Combos p/ 2: R$ 159–249",
         rating: "Nota Google não verificada", ratingSrc: "Unidade nova, fev/2026",
         quote: "Esse cantinho na Cidade das Artes é um ACHADO!",
         quoteSrc: "@cariocandocomanutri · Instagram",
@@ -2843,7 +2843,7 @@
       {
         id: "baixo-tijuquinha", name: "Baixo Tijuquinha Barra", cats: ["almoco"], area: "Barra",
         address: "Praça Euvaldo Lodi, 15, Lj A — Jardim Oceânico, Barra da Tijuca",
-        dist: 10, band: "$", price: "R$ 25–35 / pessoa",
+        dist: 15, band: "$", price: "R$ 25–35 / pessoa",
         rating: "Nota Google não verificada", ratingSrc: "Vídeo mar/2026",
         quote: "Bom e barato — vários clientes confirmam nos comentários.",
         quoteSrc: "Comentários · Instagram, mar/2026",
@@ -2856,7 +2856,7 @@
       {
         id: "casuarina", name: "Casuarina", cats: ["almoco"], area: "Recreio",
         address: "Av. Lúcio Costa, 16.410 — Recreio, orla do Posto 10",
-        dist: 0.5, band: "$$", price: "R$ 70–100 / pessoa dividindo",
+        dist: 1.1, band: "$$", price: "R$ 70–100 / pessoa dividindo",
         rating: "4,7 / 5", ratingSrc: "Google · +1.500 avaliações",
         quote: "Espetacular, bonito e delicioso.",
         quoteSrc: "Instagram · @casuarinarestaurante",
@@ -2870,7 +2870,7 @@
       {
         id: "mirante-prainha", name: "Mirante da Prainha", cats: ["almoco", "vista"], area: "Recreio",
         address: "Av. Estado da Guanabara, 689 — Praia da Prainha, Recreio",
-        dist: 7, band: "$$", price: "~R$ 220 o casal",
+        dist: 6.3, band: "$$", price: "~R$ 220 o casal",
         rating: "4,6 / 5", ratingSrc: "Google · 2.636 avaliações",
         quote: "Sem dúvidas, a vista do local é espetacular. Ficaria ali horas apreciando o mar.",
         quoteSrc: "Tripadvisor · set/2023",
@@ -2884,7 +2884,7 @@
       {
         id: "maccherone", name: "Maccherone Restaurante e Pizzaria", cats: ["janta"], area: "Barra",
         address: "Av. Lúcio Costa, 6250 — Barra da Tijuca, de frente para a praia",
-        dist: 12.5, band: "$$", price: "~R$ 150–220 o casal",
+        dist: 9.8, band: "$$", price: "~R$ 150–220 o casal",
         rating: "4,6 / 5", ratingSrc: "Google · 2.437 avaliações",
         quote: "O restaurante é lindo e aconchegante. Almoçamos feijoada e estava maravilhosa. Jantamos pizza e tb estava perfeita!",
         quoteSrc: "Sabrina L · Tripadvisor, out/2026",
@@ -2898,7 +2898,7 @@
       {
         id: "giuseppe", name: "Giuseppe Square", cats: ["janta"], area: "Barra",
         address: "Av. das Américas, 4666 — Barra Shopping, Barra da Tijuca",
-        dist: 13, band: "$$", price: "~R$ 150–250 o casal",
+        dist: 10, band: "$$", price: "~R$ 150–250 o casal",
         rating: "4,9 / 5", ratingSrc: "Tripadvisor · 1.591 avaliações",
         quote: "Adoramos a experiência! Atendimento foi atencioso e cordial. O pedido veio bem rápido e estavam deliciosos.",
         quoteSrc: "Tripadvisor · jul/2025",
@@ -2912,7 +2912,7 @@
       {
         id: "coco-bambu", name: "Coco Bambu Recreio", cats: ["janta"], area: "Recreio",
         address: "Av. das Américas, 19021, 1º andar — Recreio Shopping, Recreio",
-        dist: 3.5, band: "$$", price: "~R$ 250–350 o casal",
+        dist: 3.6, band: "$$", price: "~R$ 250–350 o casal",
         rating: "4,8 / 5", ratingSrc: "Tripadvisor · 252 avaliações",
         quote: "Atendimento sensacional, tudo organizado conforme solicitado na reserva.",
         quoteSrc: "Tripadvisor · nov/2026",
@@ -2926,7 +2926,7 @@
       {
         id: "shiso", name: "Shiso — Grand Hyatt", cats: ["date"], area: "Barra",
         address: "Av. Lúcio Costa, 9600 — dentro do Grand Hyatt, Barra da Tijuca",
-        dist: 11, band: "$$$", price: "~R$ 300–500 o casal, sem vinho caro",
+        dist: 8.5, band: "$$$", price: "~R$ 300–500 o casal, sem vinho caro",
         rating: "Guia Michelin Rio 2017/2018", ratingSrc: "Tripadvisor · 295 avaliações",
         quote: "Maravilhosa a experiência, fomos atendidos pelo Chef Guilherme Campos, que além de criar pratos deliciosos, nos encantou com sua sabedoria!",
         quoteSrc: "Tripadvisor · out/2023",
@@ -2940,7 +2940,7 @@
       {
         id: "merci", name: "Merci — Restaurante Lounge", cats: ["date", "bar-refinado"], area: "Barra",
         address: "Av. das Américas, 8585, loja SS119 — Vogue Square, Barra da Tijuca",
-        dist: 8, band: "$$$", price: "Jantar ~R$ 300–450 o casal · happy hour ~R$ 160–220",
+        dist: 6.2, band: "$$$", price: "Jantar ~R$ 300–450 o casal · happy hour ~R$ 160–220",
         rating: "Nota Google não verificada", ratingSrc: "Rebranding dez/2026",
         quote: "Lindo para um date.",
         quoteSrc: "Instagram · comentários",
@@ -2954,7 +2954,7 @@
       {
         id: "gabbiano", name: "Gabbiano Ristorante", cats: ["date"], area: "Barra",
         address: "Av. das Américas, 3255 — Shopping Barra Garden, Barra da Tijuca",
-        dist: 15, band: "$$$", price: "Preço não divulgado — confirmar cardápio",
+        dist: 12, band: "$$$", price: "Preço não divulgado — confirmar cardápio",
         rating: "4,7 / 5", ratingSrc: "Google · 1.323 avaliações",
         quote: "Risotto de grana padano with excellent lamb, very nice and romantic atmosphere. Great service from Rodrigo.",
         quoteSrc: "Tripadvisor · fev/2025",
@@ -2968,7 +2968,7 @@
       {
         id: "r21", name: "R21 Bar & Restaurante", cats: ["bar-boemio"], area: "Recreio",
         address: "Estrada Benvindo de Novaes, 1878 — Recreio dos Bandeirantes",
-        dist: 2, band: "$", price: "~R$ 100–200 o casal · chope happy hour R$ 10,90",
+        dist: 0.9, band: "$", price: "~R$ 100–200 o casal · chope happy hour R$ 10,90",
         rating: "4,5 / 5", ratingSrc: "Google · 832 avaliações",
         quote: "A comida estava excelente, uma porção generosa e realmente tudo gostoso. Pedi o arroz piamontese com filé de alcatra e batatas canoa.",
         quoteSrc: "Google · via WanderBoat",
@@ -2982,7 +2982,7 @@
       {
         id: "oswaldo", name: "Bar do Oswaldo", cats: ["bar-boemio"], area: "Barra",
         address: "Estrada do Joá, 3896 — Joá, Barra da Tijuca",
-        dist: 13, band: "$", price: "~R$ 100–220 o casal",
+        dist: 16, band: "$", price: "~R$ 100–220 o casal",
         rating: "4,4 / 5", ratingSrc: "Google · 1.929 avaliações",
         quote: "Exceptional bar, tasty dishes, well served, top bean broth, great snacks, dry meat cm aimpim fantastic, neighborhood tradition, amazing beatings, chopp well frozen.",
         quoteSrc: "Marcio · Tripadvisor, ago/2024",
@@ -2996,7 +2996,7 @@
       {
         id: "princesa", name: "Boteco Princesa", cats: ["bar-boemio"], area: "Barra",
         address: "Av. das Américas, 7777 — Rio Design Barra, Barra da Tijuca",
-        dist: 11, band: "$$", price: "~R$ 160–320 o casal",
+        dist: 6.8, band: "$$", price: "~R$ 160–320 o casal",
         rating: "4,8 / 5", ratingSrc: "Google · 1,4 mil avaliações",
         quote: "Petiscos tradicionais, muito saborosos á moda antiga. Ótimo atendimento do João Paulo. Preço justo. Chopp bem tirado e gelado.",
         quoteSrc: "Vinicius M. · Google Maps",
@@ -3010,7 +3010,7 @@
       {
         id: "pato-laranja", name: "Pato com Laranja", cats: ["bar-refinado"], area: "Barra",
         address: "Av. do Pepê, 780 — Jardim Oceânico, Barra da Tijuca",
-        dist: 10, band: "$$$", price: "Drinks R$ 43–65 · casal ~R$ 220–280",
+        dist: 15, band: "$$$", price: "Drinks R$ 43–65 · casal ~R$ 220–280",
         rating: "4,6 / 5", ratingSrc: "Tripadvisor · 32 avaliações",
         quote: "Atendimento de primeira, cardápio variado e os pratos de excelência muito saborosos! E o melhor Aperol que já tomei… drinks maravilhosos! Já levei minha mãe e minhas tias.",
         quoteSrc: "Patricia B. · Tripadvisor, fev/2026",
@@ -3024,7 +3024,7 @@
       {
         id: "bangalo", name: "Bangalô Bar e Restaurante", cats: ["bar-refinado"], area: "Barra",
         address: "Av. Lúcio Costa, 1976, Lojas B — orla da Barra, entre os Postos 2 e 3",
-        dist: 9, band: "$$", price: "Couvert R$ 35–40 / pessoa — somar à conta",
+        dist: 14, band: "$$", price: "Couvert R$ 35–40 / pessoa — somar à conta",
         rating: "4,5 / 5", ratingSrc: "Google · 1.314 avaliações",
         quote: "We came here to have some drinks and food first time and saw there is live music. It made our day. The group is very good.",
         quoteSrc: "Pelin Ekmen · Google",
@@ -3038,7 +3038,7 @@
       {
         id: "praia-recreio", name: "Praia do Recreio — Posto 9 / Posto 12", cats: ["praia"], area: "Recreio",
         address: "Av. Lúcio Costa — Recreio dos Bandeirantes, ~3 km até a Pedra do Pontal",
-        dist: 1, band: "$", price: "Entrada gratuita · consumo nos quiosques",
+        dist: 1.0, band: "$", price: "Entrada gratuita · consumo nos quiosques",
         rating: "4,5 / 5", ratingSrc: "Tripadvisor · 1.486 avaliações",
         quote: "Praia muito bonita, com ótima estrutura e um excelente calçadão para caminhadas, corridas ou passeios à beira-mar.",
         quoteSrc: "Tripadvisor · jul/2026",
@@ -3051,7 +3051,7 @@
       {
         id: "praia-pepe", name: "Praia do Pepê + Barraca do Pepê", cats: ["praia"], area: "Barra",
         address: "Av. do Pepê, s/n — Jardim Oceânico, Barra da Tijuca, Postos 1–2",
-        dist: 17, band: "$", price: "Entrada gratuita · consumo nos quiosques",
+        dist: 15, band: "$", price: "Entrada gratuita · consumo nos quiosques",
         rating: "4,8 / 5", ratingSrc: "Google · ~5.136 avaliações",
         quote: "Praia maravilhosa para ir com criança. Mar de aguas claras e temperatura agradavel. Mar calmo. Ambiente familiar. Vista linda.",
         quoteSrc: "Tripadvisor · fev/2026",
@@ -3064,7 +3064,7 @@
       {
         id: "prainha", name: "Prainha", cats: ["praia", "instagramavel"], area: "Recreio",
         address: "Av. Estado da Guanabara — entre o Recreio e Grumari",
-        dist: 7, band: "$", price: "Entrada gratuita · quiosque de madeira",
+        dist: 6.0, band: "$", price: "Entrada gratuita · quiosque de madeira",
         rating: "4,8 / 5", ratingSrc: "Google · 4.257 avaliações",
         quote: "Melhor praia que conheci no Rio. Tranquila, segura, limpa e linda! Mar azulzinho, um verdadeiro cartão postal. Porém é uma praia pequena e se quiser curtir melhor chegar cedo.",
         quoteSrc: "Tripadvisor",
@@ -3077,7 +3077,7 @@
       {
         id: "classico", name: "Clássico Beach Club", cats: ["vista"], area: "Recreio",
         address: "Av. Lúcio Costa, 16340 — Recreio, Posto 10/11",
-        dist: 0, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
+        dist: 1.1, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
         rating: "4,5 / 5", ratingSrc: "Google · 643 avaliações",
         quote: "O melhor quiosque do Recreio/Barra sem dúvida. Camarão e peixe muito bons. Cerveja gelada e chope. Lugar limpo, atendimento sensacional do Giovani.",
         quoteSrc: "Tripadvisor · out/2026",
@@ -3091,7 +3091,7 @@
       {
         id: "musa", name: "MUSA — São Conrado", cats: ["vista", "instagramavel"], area: "São Conrado",
         address: "Av. Prefeito Mendes de Morais, Quiosque 6 — São Conrado",
-        dist: 21, band: "$$", price: "~R$ 50–90 / pessoa — estimativa, confirmar",
+        dist: 19, band: "$$", price: "~R$ 50–90 / pessoa — estimativa, confirmar",
         rating: "Nota Google não encontrada", ratingSrc: "Tripadvisor · 3 avaliações apenas",
         quote: "Musa Kiosk is located on the beach of São Conrado, in Rio de Janeiro. Elegance and sophisticated space, which has several healthy food options.",
         quoteSrc: "Tripadvisor · jun/2026",
@@ -3105,7 +3105,7 @@
       {
         id: "roncador", name: "Mirante do Roncador", cats: ["instagramavel"], area: "Recreio",
         address: "Av. Estado da Guanabara, 1334–1402 — Recreio, estrada para a Prainha",
-        dist: 3.9, band: "$", price: "Gratuito · espaço público, aberto 24h",
+        dist: 2.7, band: "$", price: "Gratuito · espaço público, aberto 24h",
         rating: "Nota Google não verificada", ratingSrc: "Tripadvisor",
         quote: "Aqui vc terá uma vista privilegiada das praias da Macumba, pontal e recreio.",
         quoteSrc: "Tripadvisor",
@@ -3118,7 +3118,7 @@
       {
         id: "quebra-mar", name: "Quebra-Mar — Barra da Tijuca", cats: ["instagramavel"], area: "Barra",
         address: "Fim da Av. do Pepê, 220 — Barra da Tijuca, sob o Elevado do Joá",
-        dist: 17, band: "$", price: "Gratuito · espaço público",
+        dist: 16, band: "$", price: "Gratuito · espaço público",
         rating: "4,8 / 5", ratingSrc: "Google · não confirmado em fonte primária",
         quote: "Wonderful place, with sensational restaurants nearby, nice environment, safe, good for children, phenomenal view, tourist spot, great for photos, privileged location.",
         quoteSrc: "Tripadvisor · dez/2024",
