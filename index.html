@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080d0b" />
-  <title>me&amp;u</title>
+  <title>CL — Camilla e Lucas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -143,6 +143,15 @@
       font-weight: 400;
       font-style: italic;
       color: var(--parchment);
+      margin-bottom: 10px;
+    }
+
+    .gate-names {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
       margin-bottom: 14px;
     }
 
@@ -2079,7 +2088,8 @@
   <section id="folio-gate">
     <div class="gate-frame">
       <div class="gate-numeral">07</div>
-      <h1 class="gate-title">me&amp;u</h1>
+      <h1 class="gate-title">CL</h1>
+      <p class="gate-names">Camilla e Lucas</p>
       <p class="gate-desc">
         Sob a mesma lua, o nosso site: um lugar vivo, onde cada capítulo da gente encontra o próximo.
       </p>
@@ -2134,7 +2144,7 @@
               <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="currentColor" opacity="0.9"/>
             </svg>
           </div>
-          <span class="glass-code">07 — me&amp;u</span>
+          <span class="glass-code">07 — CL</span>
           <h2 class="glass-title">A Homenagem</h2>
           <p class="glass-desc">As sete lâminas, o tempo que não apaga e a contagem do nosso ciclo desde 07.09.2024.</p>
           <span class="glass-meta">Fotos · Por que o sete permanece · Contagem</span>
@@ -3013,10 +3023,15 @@
       document.body.scrollTop = 0;
     }
 
+    // O endereço na barra mostra o nome do casal, não o nome interno da
+    // visão: #cl (início), #camilla-e-lucas (homenagem), #nosso-rio
+    // (viagem). O estado do histórico continua com o nome interno da visão.
+    const VIEW_HASH = { home: "cl", homenagem: "camilla-e-lucas", rio: "nosso-rio" };
+
     function navigateTo(name) {
       if (name === currentView) return;
       try {
-        history.pushState({ view: name }, "", "#" + name);
+        history.pushState({ view: name }, "", "#" + (VIEW_HASH[name] || name));
       } catch (e) {}
       renderView(name);
     }
