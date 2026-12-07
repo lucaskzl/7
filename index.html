@@ -910,6 +910,594 @@
       font-size: 11px;
       gap: 8px;
     }
+
+    /* ==================== 8. NOSSO RIO ==================== */
+    .rio-guide {
+      margin-top: clamp(52px, 9vw, 88px);
+      background: var(--bg-quartz-deep);
+      border: 1px solid var(--quartz-border);
+      padding: clamp(26px, 6vw, 48px) clamp(18px, 5vw, 38px);
+      position: relative;
+    }
+
+    .rio-code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      color: var(--ochre-earth);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .rio-title {
+      font-size: clamp(30px, 7.5vw, 44px);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.4px;
+      color: var(--parchment);
+      margin-bottom: 14px;
+    }
+
+    .rio-title em {
+      color: var(--ochre-earth);
+      font-style: italic;
+    }
+
+    .rio-lead {
+      font-size: clamp(17.5px, 4.5vw, 20px);
+      line-height: 1.62;
+      color: var(--parchment-muted);
+      max-width: 600px;
+      margin-bottom: 18px;
+    }
+
+    .rio-moon-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 640px) {
+      .rio-moon-row {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rio-map-frame {
+      margin-top: 26px;
+      background: var(--bg-quartz-surface);
+      border: 1px solid var(--quartz-border);
+      padding: clamp(9px, 2.4vw, 14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+    }
+
+    .rio-map-frame iframe {
+      width: 100%;
+      height: 320px;
+      border: 0;
+      display: block;
+      filter: grayscale(100%) contrast(108%) brightness(96%);
+    }
+
+    .rio-map-note {
+      margin-top: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      text-align: center;
+    }
+
+    .rio-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 26px;
+    }
+
+    .rio-chip {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--parchment);
+      background: transparent;
+      border: 1px solid var(--ochre-line);
+      padding: 8px 12px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .rio-chip:hover {
+      border-color: var(--ochre-earth);
+    }
+
+    .rio-chip.active {
+      background: var(--ochre-earth);
+      border-color: var(--ochre-earth);
+      color: #080d0b;
+    }
+
+    .rio-cat {
+      margin-top: 36px;
+      border-top: 1px solid var(--ochre-line);
+      padding-top: 20px;
+    }
+
+    .rio-cat-code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      color: var(--ochre-earth);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .rio-cat h3 {
+      font-size: clamp(22px, 5.5vw, 26px);
+      font-weight: 500;
+      color: var(--parchment);
+      margin-bottom: 4px;
+    }
+
+    .rio-cat-note {
+      font-size: 17px;
+      font-style: italic;
+      color: var(--parchment-muted);
+      margin-bottom: 6px;
+    }
+
+    .rio-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      margin-top: 20px;
+    }
+
+    @media (min-width: 560px) {
+      .rio-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 768px) {
+      .rio-cards {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .rio-tile {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .rio-tile:hover,
+    .rio-tile:focus-visible {
+      border-color: var(--ochre-line);
+      outline: none;
+    }
+
+    .rio-tile-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #090e0c;
+      border: 1px solid var(--quartz-border);
+    }
+
+    .rio-tile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(136%) brightness(95%) sepia(10%);
+    }
+
+    .rio-tile.is-date .rio-tile-photo {
+      border-color: var(--ochre-line);
+    }
+
+    .rio-tile-body {
+      padding: 10px 2px 0;
+    }
+
+    .rio-tile-name {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--parchment);
+    }
+
+    .rio-tile-name .rio-maybe {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      border: 1px solid var(--ochre-line);
+      padding: 3px 7px;
+      margin-left: 8px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .rio-tile-meta {
+      margin-top: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+    }
+
+    .rio-tile-meta b {
+      font-weight: 400;
+      color: var(--ochre-earth);
+    }
+
+    .rio-tile-more {
+      margin-top: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+    }
+
+    .rio-visual {
+      width: 100%;
+      background: var(--bg-quartz-surface);
+      border: 1px solid var(--quartz-border);
+      padding: clamp(9px, 2.4vw, 14px);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
+    }
+
+    .rio-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      background: #090e0c;
+    }
+
+    .rio-viewport img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(136%) brightness(95%) sepia(10%);
+    }
+
+    .rio-photo-missing {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      gap: 8px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 1.2px;
+      color: var(--parchment-muted);
+      background: #0d1411;
+    }
+
+    .rio-photo-missing em {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-style: italic;
+      letter-spacing: 0;
+      color: var(--parchment);
+    }
+
+    .rio-visual-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      color: var(--parchment-muted);
+      text-transform: uppercase;
+    }
+
+    .rio-visual-bar .rio-price-band {
+      color: var(--ochre-earth);
+    }
+
+    .rio-text {
+      padding: 2px;
+      min-width: 0;
+    }
+
+    .rio-name {
+      font-size: clamp(21px, 5vw, 24px);
+      font-weight: 500;
+      line-height: 1.2;
+      color: var(--parchment);
+      margin-bottom: 6px;
+    }
+
+    .rio-name .rio-maybe {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      border: 1px solid var(--ochre-line);
+      padding: 3px 7px;
+      margin-left: 8px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .rio-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 16px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      margin-bottom: 10px;
+    }
+
+    .rio-meta b {
+      font-weight: 400;
+      color: var(--ochre-earth);
+    }
+
+    .rio-why {
+      font-size: 18px;
+      line-height: 1.55;
+      font-style: italic;
+      color: var(--parchment);
+      margin-bottom: 8px;
+    }
+
+    .rio-address {
+      font-size: 16.5px;
+      line-height: 1.5;
+      color: var(--parchment-muted);
+      margin-bottom: 10px;
+    }
+
+    .rio-quote {
+      font-size: 16.5px;
+      line-height: 1.55;
+      font-style: italic;
+      color: var(--parchment-muted);
+      border-left: 1px solid var(--ochre-line);
+      padding-left: 12px;
+      margin: 10px 0;
+    }
+
+    .rio-quote span {
+      display: block;
+      margin-top: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      font-style: normal;
+      color: var(--parchment-muted);
+      opacity: 0.8;
+    }
+
+    .rio-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 12px 0;
+    }
+
+    .rio-tag {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      border: 1px solid var(--quartz-border-strong);
+      padding: 4px 8px;
+    }
+
+    .rio-tag.hot {
+      color: var(--ochre-earth);
+      border-color: var(--ochre-line);
+    }
+
+    .rio-link {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ochre-line);
+      padding-bottom: 2px;
+    }
+
+    .rio-note {
+      margin-top: 30px;
+      background: var(--bg-base);
+      border: 1px solid var(--quartz-border);
+      padding: 20px clamp(16px, 4vw, 24px);
+    }
+
+    .rio-note-title {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    .rio-note p {
+      font-size: 17px;
+      line-height: 1.6;
+      color: var(--parchment-muted);
+      margin-bottom: 10px;
+    }
+
+    .rio-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .rio-note strong {
+      color: var(--parchment);
+      font-weight: 500;
+    }
+
+    .rio-budget-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
+      color: var(--parchment-muted);
+      margin-bottom: 12px;
+    }
+
+    .rio-budget-table td {
+      padding: 7px 0;
+      border-bottom: 1px solid rgba(154, 186, 168, 0.11);
+      vertical-align: top;
+    }
+
+    .rio-budget-table td:last-child {
+      text-align: right;
+      color: var(--parchment);
+      white-space: nowrap;
+      padding-left: 12px;
+    }
+
+    .rio-budget-table tr.total td {
+      color: var(--ochre-earth);
+      border-bottom: 0;
+    }
+
+    .rio-empty {
+      display: none;
+      font-size: 17px;
+      font-style: italic;
+      color: var(--parchment-muted);
+      text-align: center;
+      padding: 22px 0 6px;
+    }
+
+    /* --- Detalhe do lugar (estilo Airbnb): tela cheia sobre o grid --- */
+    .rio-detail {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(8, 13, 11, 0.97);
+      overflow-y: auto;
+      display: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .rio-detail.open {
+      display: block;
+    }
+
+    body.rio-detail-open {
+      overflow: hidden;
+    }
+
+    .rio-detail-panel {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: clamp(14px, 4vw, 28px) clamp(16px, 5vw, 32px) clamp(48px, 9vw, 72px);
+    }
+
+    .rio-detail-top {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #080d0b;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--ochre-line);
+      margin-bottom: 20px;
+    }
+
+    .rio-back-btn,
+    .rio-close-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--parchment);
+      background: transparent;
+      border: 1px solid var(--ochre-line);
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .rio-back-btn:hover,
+    .rio-close-btn:hover {
+      background: var(--ochre-earth);
+      color: #080d0b;
+      border-color: var(--ochre-earth);
+    }
+
+    .rio-detail .rio-visual {
+      margin-bottom: 18px;
+    }
+
+    .rio-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .rio-thumb {
+      width: 76px;
+      height: 58px;
+      padding: 0;
+      border: 1px solid var(--quartz-border);
+      background: #090e0c;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .rio-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(136%) brightness(95%) sepia(10%);
+    }
+
+    .rio-thumb.active {
+      border-color: var(--ochre-earth);
+    }
+
+    .rio-detail .rio-text {
+      padding: 2px;
+    }
   </style>
 </head>
 <body class="gate-locked">
@@ -1046,6 +1634,104 @@
       </div>
     </section>
 
+
+    <!-- IV • NOSSO RIO — guia de descanso e rolê boêmio, 15 a 22 de janeiro de 2027 -->
+    <section class="rio-guide" id="rio-guide">
+      <span class="rio-code">IV • Nosso Rio — 15 — 22 . 01 . 2027 • Recreio dos Bandeirantes</span>
+      <h2 class="rio-title">Sob a lua do <em>Recreio</em></h2>
+      <p class="rio-lead">
+        Sete dias de descanso, sem compromisso e sem roteiro turístico. Esta é a nossa sessão de escolhas: lugares para comer, beber e ver o mar — para decidir juntos, na hora, sem pressa.
+      </p>
+      <div class="lyric-epigraph">“A lua que começou no nosso dia 07 cresce com a gente até ficar cheia no dia de voltar.”</div>
+
+      <!-- O ciclo da viagem, em três luas -->
+      <div class="rio-moon-row">
+        <div class="lunar-badge">
+          <svg width="32" height="32" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+            <circle cx="18" cy="18" r="11" fill="#080d0b" stroke="rgba(232, 226, 215, 0.35)" stroke-width="1"/>
+          </svg>
+          <div class="lunar-info">
+            <span>Lua Nova • 07 . 01 . 2027</span>
+            <span>O ciclo recomeça no nosso dia 07</span>
+          </div>
+        </div>
+        <div class="lunar-badge">
+          <svg width="32" height="32" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+            <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="#e8e2d7" opacity="0.9"/>
+          </svg>
+          <div class="lunar-info">
+            <span>Quarto Crescente • 15 . 01 . 2027</span>
+            <span>A viagem começa com a lua crescendo</span>
+          </div>
+        </div>
+        <div class="lunar-badge">
+          <svg width="32" height="32" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+            <circle cx="18" cy="18" r="11" fill="#e8e2d7" opacity="0.9"/>
+          </svg>
+          <div class="lunar-info">
+            <span>Lua Cheia • Superlua do Lobo • 22 . 01 . 2027</span>
+            <span>A maior lua cheia de 2027, no dia de voltar</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mapa da região -->
+      <div class="rio-map-frame">
+        <iframe title="Mapa — Recreio dos Bandeirantes e Barra da Tijuca" src="https://maps.google.com/maps?q=Recreio%20dos%20Bandeirantes%2C%20Rio%20de%20Janeiro&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias aproximadas a partir do Recreio</div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="rio-filters" id="rio-filters" role="group" aria-label="Filtrar lugares">
+        <button class="rio-chip active" type="button" data-filter="todos">Todos</button>
+        <button class="rio-chip" type="button" data-filter="barato">Barato</button>
+        <button class="rio-chip" type="button" data-filter="especial">Especial</button>
+        <button class="rio-chip" type="button" data-filter="perto">Perto · até 5 km</button>
+        <button class="rio-chip" type="button" data-filter="familia">Com a família</button>
+        <button class="rio-chip" type="button" data-filter="vista">Vista</button>
+        <button class="rio-chip" type="button" data-filter="so-nos-dois">Só nós dois</button>
+      </div>
+      <p class="rio-empty" id="rio-empty">Nenhum lugar nesta seleção — tente outro filtro.</p>
+
+      <!-- IV.I — Guia, renderizado por JS a partir de rioPlaces -->
+      <div id="rio-categories"></div>
+
+      <!-- IV.II — Dates sob a lua, renderizado por JS a partir de rioPlaces -->
+      <div id="rio-dates"></div>
+
+      <!-- Orçamento -->
+      <div class="rio-note">
+        <span class="rio-note-title">O nosso orçamento — R$ 2.000 para o casal, 7 dias</span>
+        <table class="rio-budget-table">
+          <tr><td>Comer fora 1× por dia + o resto em casa</td><td>~R$ 1.690</td></tr>
+          <tr><td>Sobra para um especial, o Musa, ou imprevistos</td><td>~R$ 310</td></tr>
+          <tr class="total"><td>Orçamento total do casal</td><td>R$ 2.000</td></tr>
+        </table>
+        <p>Cada um paga a sua parte — a divisão é de tudo, inclusive quando a sua mãe vai junto. Transporte (Uber, carro, estacionamento) não entra nesta conta.</p>
+        <p><strong>Nos dates, gastar um pouco a mais não tem importância.</strong> O teto é da semana, não da noite especial — se o jantar pedir mais, a gente tira de outro dia, não do date.</p>
+      </div>
+
+      <!-- Clima -->
+      <div class="rio-note">
+        <span class="rio-note-title">O tempo por lá — janeiro no Rio</span>
+        <p>Média de janeiro: máxima de <strong>~30,5 °C</strong>, mínima de <strong>~24 °C</strong>. Janeiro é o mês mais chuvoso do ano, mas a chuva costuma vir em temporais fortes e curtos no fim da tarde — manhã de sol, aguaceiro às 17h, e o céu abre de novo. Praia de manhã, bar e restaurante no fim da tarde.</p>
+        <p>A previsão real dos dias 15 a 22 de janeiro só existe a partir de ~01/01/2027 — este quadro será atualizado na semana da viagem.</p>
+      </div>
+
+      <!-- Nota sobre os dados -->
+      <div class="rio-note">
+        <span class="rio-note-title">Sobre os preços e as notas</span>
+        <p>Preços e notas foram verificados em dezembro de 2026 e podem mudar até janeiro — alta temporada mexe nos valores de quiosques e buffets. Distâncias são aproximadas, medidas a partir do centro do Recreio; quando eu souber o endereço exato da casa da sua mãe, elas ficam exatas. Lugares sem foto terão a foto enviada depois — nenhum link de imagem foi inventado.</p>
+      </div>
+    </section>
+
+    <!-- IV • Detalhe do lugar — visão completa, conteúdo injetado por JS -->
+    <div class="rio-detail" id="rio-detail" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)rioCloseDetail()">
+      <div class="rio-detail-panel" id="rio-detail-panel"></div>
+    </div>
     <!-- Encerramento -->
     <footer class="archive-colophon">
       <p>
@@ -1430,6 +2116,554 @@
     }
 
     progressHit.addEventListener("touchstart", seekAudio, { passive: true });
+
+    // ==================== NOSSO RIO — GUIA 15 A 22 . 01 . 2027 ====================
+    // Dados verificados em 07/12/2026 (rio-levantamento.md / rio-finalistas.md).
+    // Distâncias aproximadas a partir do centro do Recreio (Posto 10).
+    // "Não divulgado" = procurei e não achei em fonte pública; nada foi inventado.
+    const rioCategories = [
+      { id: "cafe", code: "IV.I · 01", title: "Café da manhã normal", note: "Começar o dia sem pressa, perto de casa." },
+      { id: "brunch", code: "IV.I · 02", title: "Brunch", note: "Para os dias sem compromisso, com calma." },
+      { id: "almoco", code: "IV.I · 03", title: "Almoço", note: "Pós-praia, com a família à mesa." },
+      { id: "janta", code: "IV.I · 04", title: "Janta", note: "Jantar casual, bom e acessível." },
+      { id: "date", code: "IV.II", title: "Dates sob a lua", note: "Só nós dois — se arrumar mais, bom jantar, um vinho. Sem data marcada: a gente sente o dia quando estiver lá." },
+      { id: "bar-boemio", code: "IV.I · 05", title: "Bar boêmio", note: "Cerveja gelada, petiscos e música ao vivo." },
+      { id: "bar-refinado", code: "IV.I · 06", title: "Bar refinado", note: "Drinks e coquetelaria, um pouco mais arrumado." },
+      { id: "praia", code: "IV.I · 07", title: "Praias", note: "Areia, mar e quiosque — entrada gratuita." },
+      { id: "vista", code: "IV.I · 08", title: "Vistas estilo Musa", note: "Sentar com vista, tomar um suco — sem trilha." },
+      { id: "instagramavel", code: "IV.I · 09", title: "Lugares instagramáveis", note: "A foto boa, sem esforço e sem trilha." }
+    ];
+
+    const rioPlaces = [
+      {
+        id: "artesanos", name: "Artesanos Bakery", cats: ["cafe"], area: "Recreio",
+        address: "Av. Genaro de Carvalho, 1.435 — Recreio dos Bandeirantes",
+        dist: 2.5, band: "$", price: "R$ 30–50 / pessoa",
+        rating: "3,7 / 5", ratingSrc: "Tripadvisor · 66 avaliações",
+        quote: "Excelente atendimento e café da manhã top. Pães artesanais e super macios e recheados, porções grandes. Capuccino delicioso!",
+        quoteSrc: "Tripadvisor · visita em família, dez/2022",
+        hours: "Todos os dias · 8h–23h", family: true, vista: false, dateNight: false, maybe: false,
+        photo: null, photoCredit: "",
+        mapsQuery: "Artesanos Bakery Recreio dos Bandeirantes",
+        why: "O café mais barato da lista — pão artesanal, mesa simples, dia começando devagar."
+      },
+      {
+        id: "emporio-cr", name: "Empório CR", cats: ["cafe", "brunch"], area: "Barra",
+        address: "Av. Ayrton Senna, 2.541 — Barra da Tijuca",
+        dist: 12, band: "$$", price: "Buffet R$ 69,90 / pessoa (fim de semana)",
+        rating: "4,6 / 5", ratingSrc: "Google · 1.224 avaliações",
+        quote: "Café da manhã variado e muito gostoso. Valeu a pena pelo ambiente, simpatia e boa comida.",
+        quoteSrc: "Tripadvisor",
+        hours: "Seg–sex 7h–20h · sáb/dom 8h–18h — confirmar",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/emporio-cr-1.jpg",        photos: ["rio-fotos/emporio-cr-2.jpg", "rio-fotos/emporio-cr-3.jpg", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/907782416_1917873369602404_4401640139441813186_n.avif?stp=dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=957871&_nc_ohc=9knqY_3ea4EQ7kNvwEaEXLT&_nc_oc=AdqZw-tjCuHKtcuaoIKOIUMLm1dVRaPt-beodi2xQQ6o5CtnYVR4LZonJmAirsYniqQ&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=WuVI1sOnenc5GlZFeE6Pnw&oh=00_AQX0i8oYhD1ht4-dsqCWlzmuxDxychxhLxhwu4gmQMT71g&oe=6B1C6838", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/661528921_18572038057061622_3366353746102613679_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KRqyZw_E0TUQ7kNvwHMVsZD&_nc_oc=AdqwO7yY1iVPWYunxljh4JrvDnRERuYzZo3suVXdk-XosZcWgyJzeaL2ccditCqgX8Y&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=WuVI1sOnenc5GlZFeE6Pnw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUASG7tsimlOvcuT-neSC8A37ev2D_VCIASWu-Iw7SmbQ&oe=6B1C6EAF"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Empório CR Barra da Tijuca",
+        why: "Bistrô e padaria com o melhor custo-benefício de brunch — e a rabanada que dizem ser a melhor do Rio."
+      },
+      {
+        id: "carambola", name: "Carambola Café", cats: ["cafe"], area: "Recreio",
+        address: "Estr. do Pontal, 2.277 — Recreio dos Bandeirantes",
+        dist: 4.5, band: "$", price: "Preço atual não divulgado — confirmar",
+        rating: "Nota Google não verificada", ratingSrc: "Site oficial",
+        quote: "Café de manhã a lá carte em um lugar rústico com opções deliciosas, destaque para o bolo de laranja que era o bolo do dia, muito gostoso! Recomendo muito!!!",
+        quoteSrc: "Ingrid Façanha · Google",
+        hours: "Sáb e dom · 8h–13h — reserva recomendada",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: "https://carambolacafe.vercel.app/img/mesa-jardim.jpg", photoCredit: "Foto: site oficial do Carambola Café",
+        mapsQuery: "Carambola Café Recreio dos Bandeirantes",
+        why: "O mais charmoso — antiquário, jardim, música suave. Um café da manhã que já é passeio."
+      },
+      {
+        id: "salinas", name: "Salinas Arte e Sal", cats: ["brunch"], area: "Recreio",
+        address: "Av. Lúcio Costa, 16.580 — Recreio, em frente ao Posto 10",
+        dist: 0.5, band: "$$$", price: "Buffet R$ 79,90 / pessoa",
+        rating: "3,7 / 5", ratingSrc: "Tripadvisor · 35 avaliações",
+        quote: "Tudo simplesmente incrível, desde a beleza do restaurante, sua decoração, os ambientes para fotos incríveis, e a gastronomia maravilhosa e os drinks!",
+        quoteSrc: "Tripadvisor · ago/2026",
+        hours: "Buffet sáb, dom e feriados · 8h–11h",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/salinas-1.jpg",        photos: ["rio-fotos/salinas-2.jpg", "rio-fotos/salinas-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/925333526_18605027593071042_296825098517280326_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=1zfKPLx1GkgQ7kNvwG50RgN&_nc_oc=AdqFwab8GlI2_7tqbS0SVUq7mYlD1N3U4JOphGD6RaUgvLcnl7yS6KA0VT2gFucwewA&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=bdLR2ZqD7wnjWHQWbrG1jg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWj6GAE1ssnXLvAQNkd1IwhxRYLJeYabuyO4ObDG0MFew&oe=6B1C7C6E", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/468291326_581730301207351_4323894790644586634_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=957871&_nc_ohc=AZmqMzeW_GwQ7kNvwG4QBql&_nc_oc=AdoI-omwLbMHzZ8grysLfSwlAmZRvg9pFVLwiN8fktMTLHlk15rXC06GkJWatKSDKIY&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=bdLR2ZqD7wnjWHQWbrG1jg&oh=00_AQXkaQ1fsSZB0LWuQDzzLI8o9cYHH3Y19UQbkgW5rHteAQ&oe=6B1C5599"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Salinas Arte e Sal Recreio",
+        why: "O brunch especial da semana, de frente para o mar — o mais caro, por isso cabe uma vez só."
+      },
+      {
+        id: "green-garden", name: "Green Garden — Cidade das Artes", cats: ["brunch"], area: "Barra",
+        address: "Av. das Américas, 5.300 — Cidade das Artes, Barra da Tijuca",
+        dist: 13, band: "$$$", price: "Combos p/ 2: R$ 159–249",
+        rating: "Nota Google não verificada", ratingSrc: "Unidade nova, fev/2026",
+        quote: "Esse cantinho na Cidade das Artes é um ACHADO!",
+        quoteSrc: "@cariocandocomanutri · Instagram",
+        hours: "Café da manhã diariamente · 8h–12h",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: null, photoCredit: "",
+        mapsQuery: "Green Garden Cidade das Artes Barra da Tijuca",
+        why: "Café da manhã com cara de realeza, numa varanda com vista — para um dia sem pressa."
+      },
+      {
+        id: "baixo-tijuquinha", name: "Baixo Tijuquinha Barra", cats: ["almoco"], area: "Barra",
+        address: "Praça Euvaldo Lodi, 15, Lj A — Jardim Oceânico, Barra da Tijuca",
+        dist: 10, band: "$", price: "R$ 25–35 / pessoa",
+        rating: "Nota Google não verificada", ratingSrc: "Vídeo mar/2026",
+        quote: "Bom e barato — vários clientes confirmam nos comentários.",
+        quoteSrc: "Comentários · Instagram, mar/2026",
+        hours: "Dom–qui 7h–23h · sex–sáb 7h–0h",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: null, photoCredit: "",
+        mapsQuery: "Baixo Tijuquinha Barra Praça Euvaldo Lodi",
+        why: "O almoço mais barato da lista — PF bom, com vista para as montanhas, para equilibrar o orçamento."
+      },
+      {
+        id: "casuarina", name: "Casuarina", cats: ["almoco"], area: "Recreio",
+        address: "Av. Lúcio Costa, 16.410 — Recreio, orla do Posto 10",
+        dist: 0.5, band: "$$", price: "R$ 70–100 / pessoa dividindo",
+        rating: "4,7 / 5", ratingSrc: "Google · +1.500 avaliações",
+        quote: "Espetacular, bonito e delicioso.",
+        quoteSrc: "Instagram · @casuarinarestaurante",
+        hours: "Dom 11h–23h · seg–sáb 11h–0h",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: null, photoCredit: "",
+        mapsQuery: "Casuarina Restaurante Recreio",
+        why: "A melhor avaliação do Recreio — prato para dividir, chopp gelado e o segundo andar com vista. O almoço com a sua mãe."
+      },
+      {
+        id: "mirante-prainha", name: "Mirante da Prainha", cats: ["almoco", "vista"], area: "Recreio",
+        address: "Av. Estado da Guanabara, 689 — Praia da Prainha, Recreio",
+        dist: 7, band: "$$", price: "~R$ 220 o casal",
+        rating: "4,6 / 5", ratingSrc: "Google · 2.636 avaliações",
+        quote: "Sem dúvidas, a vista do local é espetacular. Ficaria ali horas apreciando o mar.",
+        quoteSrc: "Tripadvisor · set/2023",
+        hours: "Todos os dias · 11h30–17h — confirmar",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/mirante-prainha-1.jpg",        photos: ["rio-fotos/mirante-prainha-2.jpg", "rio-fotos/mirante-prainha-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/913887484_18458172238121282_5113439981952817719_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=_NM3p72JKJcQ7kNvwEfZgw1&_nc_oc=AdrQneqD6CZeAAhVSfx9vKLPJuK0zCZozF1WMDEeG_Ldw9Y-r8JzubyeOv5b1BX6JTE&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=kbsqHPIw4imRraherz-ppw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVGHQNVpqdOUCPi2MMDopz3QVYIvovkytjISfzRvh2tOg&oe=6B1C5035"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Mirante da Prainha Recreio",
+        why: "A vista mais bonita do Rio, com moqueca e pastel de siri — ir uma vez, de carro, chegando cedo."
+      },
+      {
+        id: "maccherone", name: "Maccherone Restaurante e Pizzaria", cats: ["janta"], area: "Barra",
+        address: "Av. Lúcio Costa, 6250 — Barra da Tijuca, de frente para a praia",
+        dist: 12.5, band: "$$", price: "~R$ 150–220 o casal",
+        rating: "4,6 / 5", ratingSrc: "Google · 2.437 avaliações",
+        quote: "O restaurante é lindo e aconchegante. Almoçamos feijoada e estava maravilhosa. Jantamos pizza e tb estava perfeita!",
+        quoteSrc: "Sabrina L · Tripadvisor, out/2026",
+        hours: "Ter–dom 12h–0h · seg 18h–0h",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/624648794_18090767861102125_5960687933526076944_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=1RU1ixFoC7gQ7kNvwFJeanp&_nc_oc=AdrSgkAaD8AHOu7FczdJJRsEjsL8IEjgFZiG5mjpDeSv_THyVSqPnXDGWto3kup0SEo&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU_H8HoUrn8BY1jhrsuurICSpgbwt5XCtqYK7KvUBZHhA&oe=6B1C5F34", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/778624898_18113245303991106_7495023361203413998_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=x5TERV70L8IQ7kNvwEKUVUb&_nc_oc=Adrn8QMaGLDb7ZFJifdKV0c-aYXYvRAgtJe0ah6nWjdLXW9gQ0dhVXNTg58MTMXpA-Y&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWNERaRjQ6NnP2KzbryIFgtx1UZdHhRbinAphxFGN2gkw&oe=6B1C744C", "https://scontent-det1-1.cdninstagram.com/v/t51.75761-15/499788374_18405409726098251_2785055916632542185_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PQsSmXPdD_oQ7kNvwG9gdUg&_nc_oc=Ado2L7HNWDCdgfSY448Ay55Xee4Yuzg_t1Dlw2lZjBOQrbm06c9vLCHSI4gdWNjotNQ&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVoh6UkKAqrdNSt22BtaR-UROec58bYuQJ0LVutLxowLg&oe=6B1C8483", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/359302363_212590031749465_4264342997637942522_n.png?_nc_cat=101&ccb=1-7&_nc_sid=957871&_nc_ohc=FIKYI4gzrJAQ7kNvwENtmKg&_nc_oc=Ado2qql3wK-lckRPCE_ksoqxgOeZqF2UUGZwA9NExxzVj4NnIXLDRTFwcJ6xDtUqQV4&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&oh=00_AQVWAhMiJ1CC-MayIyiAeRA0LRILA4pLUnt9Lv5SBaHONA&oe=6B1C7F59"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Maccherone Restaurante Barra da Tijuca",
+        why: "Cantina rústica com vista para o mar — massa fresca, pizza e tiramisù para fechar o dia."
+      },
+      {
+        id: "giuseppe", name: "Giuseppe Square", cats: ["janta"], area: "Barra",
+        address: "Av. das Américas, 4666 — Barra Shopping, Barra da Tijuca",
+        dist: 13, band: "$$", price: "~R$ 150–250 o casal",
+        rating: "4,9 / 5", ratingSrc: "Tripadvisor · 1.591 avaliações",
+        quote: "Adoramos a experiência! Atendimento foi atencioso e cordial. O pedido veio bem rápido e estavam deliciosos.",
+        quoteSrc: "Tripadvisor · jul/2025",
+        hours: "Diariamente · 10h–23h",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/giuseppe-1.jpg",        photos: ["rio-fotos/giuseppe-1.jpg", "rio-fotos/giuseppe-2.jpg", "rio-fotos/giuseppe-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/621152943_18091360319083736_5920746939520497588_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=eAbD_hA5hoQQ7kNvwFUoNCx&_nc_oc=AdqXKDYqMlfcOGmJGl7Ji4U2t_z36KmDFqkepkSHwmzO5t6Duni8w0OuHMDLi279zHA&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=2bZwf91zxXPWphYIPS_A0w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWMk9bilPmV4ygwjShNKOQvh2qyw17eh-JQNgANvL8M3Q&oe=6B1C7066"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Giuseppe Square Barra Shopping",
+        why: "Seis cozinhas num lugar só — cada um pede o que quer, sem discussão, dentro do shopping."
+      },
+      {
+        id: "coco-bambu", name: "Coco Bambu Recreio", cats: ["janta"], area: "Recreio",
+        address: "Av. das Américas, 19021, 1º andar — Recreio Shopping, Recreio",
+        dist: 3.5, band: "$$", price: "~R$ 250–350 o casal",
+        rating: "4,8 / 5", ratingSrc: "Tripadvisor · 252 avaliações",
+        quote: "Atendimento sensacional, tudo organizado conforme solicitado na reserva.",
+        quoteSrc: "Tripadvisor · nov/2026",
+        hours: "Dom–qui 11h30–22h · sex–sáb 11h30–23h",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/coco-bambu-1.jpg",        photos: ["rio-fotos/coco-bambu-2.jpg", "rio-fotos/coco-bambu-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/525875143_18520730620004697_7847362853627062084_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fNg_JaQ73ugQ7kNvwEhF39D&_nc_oc=Adqru3LbtnKTNC9PHaT73t8Y2DUW2XGEUa5OSKXi9Hcvcu1sLnhFHG0bfbggY9o4aMM&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=iKqABf2yzbsKuCg0OcQLkg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQW6wIGy2i3flQft-dBxke95TEdSFSEZOfZr4HBQmnG3KQ&oe=6B1C763E", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/927122305_18660764458056113_5362313153830062844_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=lGZ1lxTqHRcQ7kNvwEIYRfF&_nc_oc=AdrzCHyf2eVIukhU0ui-HIgRCkCWsw0fLV9Bipk261RrRJmpy9x1GsQGodCucDpjQNU&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=iKqABf2yzbsKuCg0OcQLkg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUguU3xjJLSI5HDM3IkhhjZFSr2epjhfz8bkKOLJ2uIjA&oe=6B1C7728"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Coco Bambu Recreio Shopping",
+        why: "O único jantar verificado dentro do Recreio — frutos do mar para dividir, música ao vivo e happy hour."
+      },
+      {
+        id: "shiso", name: "Shiso — Grand Hyatt", cats: ["date"], area: "Barra",
+        address: "Av. Lúcio Costa, 9600 — dentro do Grand Hyatt, Barra da Tijuca",
+        dist: 11, band: "$$$", price: "~R$ 300–500 o casal, sem vinho caro",
+        rating: "Guia Michelin Rio 2017/2018", ratingSrc: "Tripadvisor · 295 avaliações",
+        quote: "Maravilhosa a experiência, fomos atendidos pelo Chef Guilherme Campos, que além de criar pratos deliciosos, nos encantou com sua sabedoria!",
+        quoteSrc: "Tripadvisor · out/2023",
+        hours: "Jantar ter–dom · 19h–23h",
+        family: false, vista: false, dateNight: true, maybe: false,
+        photo: null, photoCredit: "",
+        mapsQuery: "Shiso Grand Hyatt Barra da Tijuca",
+        why: "O candidato natural ao date principal — japonês intimista, menu degustação, para impressionar."
+      },
+      {
+        id: "merci", name: "Merci — Restaurante Lounge", cats: ["date", "bar-refinado"], area: "Barra",
+        address: "Av. das Américas, 8585, loja SS119 — Vogue Square, Barra da Tijuca",
+        dist: 8, band: "$$$", price: "Jantar ~R$ 300–450 o casal · happy hour ~R$ 160–220",
+        rating: "Nota Google não verificada", ratingSrc: "Rebranding dez/2026",
+        quote: "Lindo para um date.",
+        quoteSrc: "Instagram · comentários",
+        hours: "Seg–qua 19h–01h · qui–sáb 19h–02h · dom 19h–23h — confirmar domingo",
+        family: false, vista: false, dateNight: true, maybe: false,
+        photo: null, photoCredit: "",
+        mapsQuery: "Merci Vogue Square Barra da Tijuca",
+        why: "Lounge intimista, sushi bar e DJ — date com música, ou só drinks no happy hour. Dress code: sem chinelo, sem regata."
+      },
+      {
+        id: "gabbiano", name: "Gabbiano Ristorante", cats: ["date"], area: "Barra",
+        address: "Av. das Américas, 3255 — Shopping Barra Garden, Barra da Tijuca",
+        dist: 15, band: "$$$", price: "Preço não divulgado — confirmar cardápio",
+        rating: "4,7 / 5", ratingSrc: "Google · 1.323 avaliações",
+        quote: "Risotto de grana padano with excellent lamb, very nice and romantic atmosphere. Great service from Rodrigo.",
+        quoteSrc: "Tripadvisor · fev/2025",
+        hours: "Seg–qui 12h–23h · sex–sáb 12h–0h · dom 12h–18h — confirmar domingo",
+        family: false, vista: false, dateNight: true, maybe: false,
+        photo: "rio-fotos/gabbiano-1.jpg",        photos: ["rio-fotos/gabbiano-2.jpg", "rio-fotos/gabbiano-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/795462857_18490509559103887_7221616757982402145_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=uiLmvEWovgIQ7kNvwEwFYLB&_nc_oc=Adqx96ojX0liXgj5qpvSuixSSyUtoew5mryRx81tduBm4uwh3iaziZZq8gj4tCVYJ58&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=1IylGu5mlZ3Fny0fg6zWTA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWHQ1fskEtiGb0MOSCVwYHnXw4mMMEtYryaBuUQALyqSw&oe=6B1C5D51", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/911550188_1769623525165017_6899209295976175048_n.avif?stp=dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=957871&_nc_ohc=iuH9lyzkr5sQ7kNvwGM6bq3&_nc_oc=AdpufE-TPF2ZRYqXNKjsNtfJ9qnPbFfYMJbGJ8dABjEKPgtj_QmSj5JPhElrFYzPoLo&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=1IylGu5mlZ3Fny0fg6zWTA&oh=00_AQX_J6KC8n7iYUOBv_X73cWHUowHf9XpRHMMtWvU66jd8g&oe=6B1C5FA4"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Gabbiano Ristorante Barra Garden",
+        why: "Italiano romântico, carta de vinhos premiada — o date clássico, de varanda e massa fresca."
+      },
+      {
+        id: "r21", name: "R21 Bar & Restaurante", cats: ["bar-boemio"], area: "Recreio",
+        address: "Estrada Benvindo de Novaes, 1878 — Recreio dos Bandeirantes",
+        dist: 2, band: "$", price: "~R$ 100–200 o casal · chope happy hour R$ 10,90",
+        rating: "4,5 / 5", ratingSrc: "Google · 832 avaliações",
+        quote: "A comida estava excelente, uma porção generosa e realmente tudo gostoso. Pedi o arroz piamontese com filé de alcatra e batatas canoa.",
+        quoteSrc: "Google · via WanderBoat",
+        hours: "Dom–qui 11h30–0h · sex–sáb 11h30–2h",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/r21-1.jpg",        photos: ["rio-fotos/r21-2.jpg", "rio-fotos/r21-3.jpg", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/480483554_3569426643187762_2023695710564176754_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=957871&_nc_ohc=JADkmvOmYhIQ7kNvwG7w8Nt&_nc_oc=AdpeME4-M7oAROFudzCjN1npdKBxyXMbyiIUSO8i8CovB_DrawW6MiaI4elApWX3iWY&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=uEs6pIE2Q8xdc2ssnqJwrQ&oh=00_AQUA4C6l5cX-nOKYXPRAt9CJtJJ3_Lw7QkJLV55paCqIYw&oe=6B1C6EFD", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/872002060_18643801894042099_5659008517457375649_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=K-7faSVglIQQ7kNvwE8eI8K&_nc_oc=Adox3Z7oh7-Ssf-Pn2NderWzlFO7TlokNYtG-UtRirwnvf-oBnPyHDv0l8C075jcfog&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=uEs6pIE2Q8xdc2ssnqJwrQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXp8InjY6QaOMEFzKTJC7DTG49hWJ2qExDRq2WGtmnkmg&oe=6B1C5262"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "R21 Bar Restaurante Recreio",
+        why: "O melhor custo-benefício de bar boêmio — chope gelado, camarão elogiado e música ao vivo sem compromisso."
+      },
+      {
+        id: "oswaldo", name: "Bar do Oswaldo", cats: ["bar-boemio"], area: "Barra",
+        address: "Estrada do Joá, 3896 — Joá, Barra da Tijuca",
+        dist: 13, band: "$", price: "~R$ 100–220 o casal",
+        rating: "4,4 / 5", ratingSrc: "Google · 1.929 avaliações",
+        quote: "Exceptional bar, tasty dishes, well served, top bean broth, great snacks, dry meat cm aimpim fantastic, neighborhood tradition, amazing beatings, chopp well frozen.",
+        quoteSrc: "Marcio · Tripadvisor, ago/2024",
+        hours: "Dom–qui 12h–01h · sex–sáb 12h–03h · samba qui–dom",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/oswaldo-1.jpg",        photos: ["rio-fotos/oswaldo-2.jpg", "rio-fotos/oswaldo-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/625644558_18067212482232879_4281145990487559909_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=jZG1s9LqSu8Q7kNvwHS0oN2&_nc_oc=Ado7M4m_HwouEmPpDXkVsi8bnCnHJHHjW3bY_gbeykm5eZ5FHPDVCVtLvIXFB2U-0ks&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=6RxgMbnUu0rqMbp-kBX5XA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXEboCz4RkytbUdcWzqA6UhcB0vLGtEwGn1muiJEtowvA&oe=6B1C6A1A", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/477005932_1049530713886287_6054905269360221587_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=957871&_nc_ohc=r12b6YpptkkQ7kNvwF19xdZ&_nc_oc=AdoGapKFODPUAWOA4rNxsY6-9rXLC5QB9M--r90U6omOf62eNGBeZ_qaCQyLn4Hcud0&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=6RxgMbnUu0rqMbp-kBX5XA&oh=00_AQUro1LNLS2BF67JSqmb1_RX6pzgH8JcYEmz9On9HZs1OA&oe=6B1C7F66"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Bar do Oswaldo Joá Barra da Tijuca",
+        why: "Bar desde 1946 — batida, linguiça mineira e roda de samba. De dia, tranquilo com a família; à noite, festa."
+      },
+      {
+        id: "princesa", name: "Boteco Princesa", cats: ["bar-boemio"], area: "Barra",
+        address: "Av. das Américas, 7777 — Rio Design Barra, Barra da Tijuca",
+        dist: 11, band: "$$", price: "~R$ 160–320 o casal",
+        rating: "4,8 / 5", ratingSrc: "Google · 1,4 mil avaliações",
+        quote: "Petiscos tradicionais, muito saborosos á moda antiga. Ótimo atendimento do João Paulo. Preço justo. Chopp bem tirado e gelado.",
+        quoteSrc: "Vinicius M. · Google Maps",
+        hours: "Todos os dias · 11h30–23h",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/princesa-1.jpg",        photos: ["rio-fotos/princesa-1.jpg", "https://dynamic-media.tacdn.com/media/photo-o/2a/b5/cd/4b/caption.jpg", "rio-fotos/princesa-3.jpg", "https://dynamic-media.tacdn.com/media/photo-o/30/ae/14/e7/caption.jpg"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Boteco Princesa Rio Design Barra",
+        why: "Boteco clássico dentro do shopping — conforto, segurança e petisco para compartilhar."
+      },
+      {
+        id: "pato-laranja", name: "Pato com Laranja", cats: ["bar-refinado"], area: "Barra",
+        address: "Av. do Pepê, 780 — Jardim Oceânico, Barra da Tijuca",
+        dist: 10, band: "$$$", price: "Drinks R$ 43–65 · casal ~R$ 220–280",
+        rating: "4,6 / 5", ratingSrc: "Tripadvisor · 32 avaliações",
+        quote: "Atendimento de primeira, cardápio variado e os pratos de excelência muito saborosos! E o melhor Aperol que já tomei… drinks maravilhosos! Já levei minha mãe e minhas tias.",
+        quoteSrc: "Patricia B. · Tripadvisor, fev/2026",
+        hours: "Horários não encontrados — confirmar · música ao vivo qui–sáb",
+        family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/pato-laranja-1.jpg",        photos: ["rio-fotos/pato-laranja-1.jpg", "rio-fotos/pato-laranja-2.jpg", "rio-fotos/pato-laranja-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/935001679_18648803536030695_4088410115406106719_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KMUpkQDzhgUQ7kNvwH6JoG7&_nc_oc=AdrMn5aq_dumjGfZG3MDUF6TVwWX9ZNNYe_VJIkoKJ3qnwEiTW7qDialU_eE7DvyFao&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=oEQerAwKZkVxD7-rPSX1Kg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUwUwiSN3FZvHz3Z3AdqVwSe3t05L6CLLRzfweP01vjYQ&oe=6B1C6D61"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Pato com Laranja Barra da Tijuca",
+        why: "Listening bar na Av. do Pepê — drink autoral, empanada de pato confit e o melhor Aperol, segundo quem foi."
+      },
+      {
+        id: "bangalo", name: "Bangalô Bar e Restaurante", cats: ["bar-refinado"], area: "Barra",
+        address: "Av. Lúcio Costa, 1976, Lojas B — orla da Barra, entre os Postos 2 e 3",
+        dist: 9, band: "$$", price: "Couvert R$ 35–40 / pessoa — somar à conta",
+        rating: "4,5 / 5", ratingSrc: "Google · 1.314 avaliações",
+        quote: "We came here to have some drinks and food first time and saw there is live music. It made our day. The group is very good.",
+        quoteSrc: "Pelin Ekmen · Google",
+        hours: "Horários divergentes entre fontes — confirmar o dia",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: null, photoCredit: "",
+        mapsQuery: "Bangalô Bar Restaurante Barra da Tijuca",
+        why: "Bar rústico à beira-mar que vira pista de dança — polvo, bobó de camarão e caipirinha de cachaça Salinas."
+      },
+      {
+        id: "praia-recreio", name: "Praia do Recreio — Posto 9 / Posto 12", cats: ["praia"], area: "Recreio",
+        address: "Av. Lúcio Costa — Recreio dos Bandeirantes, ~3 km até a Pedra do Pontal",
+        dist: 1, band: "$", price: "Entrada gratuita · consumo nos quiosques",
+        rating: "4,5 / 5", ratingSrc: "Tripadvisor · 1.486 avaliações",
+        quote: "Praia muito bonita, com ótima estrutura e um excelente calçadão para caminhadas, corridas ou passeios à beira-mar.",
+        quoteSrc: "Tripadvisor · jul/2026",
+        hours: "Aberta sempre · quiosques durante o dia",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/praia-recreio-1.jpg", photoCredit: "Foto: QuintoAndar",
+        mapsQuery: "Praia do Recreio Posto 9",
+        why: "A nossa praia — Posto 9 para calma, Posto 12 para agito. Areia larga, ciclovia e o sol até o fim da tarde."
+      },
+      {
+        id: "praia-pepe", name: "Praia do Pepê + Barraca do Pepê", cats: ["praia"], area: "Barra",
+        address: "Av. do Pepê, s/n — Jardim Oceânico, Barra da Tijuca, Postos 1–2",
+        dist: 17, band: "$", price: "Entrada gratuita · consumo nos quiosques",
+        rating: "4,8 / 5", ratingSrc: "Google · ~5.136 avaliações",
+        quote: "Praia maravilhosa para ir com criança. Mar de aguas claras e temperatura agradavel. Mar calmo. Ambiente familiar. Vista linda.",
+        quoteSrc: "Tripadvisor · fev/2026",
+        hours: "Barraca do Pepê: 9h30–19h — confirmar",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/praia-pepe-1.jpg", photoCredit: "Foto: Embarque na Viagem",
+        mapsQuery: "Praia do Pepê Barra da Tijuca",
+        why: "Onde eu ficava quando estava solteiro — agora é a nossa praia de família: mar calmo, areia larga e o quiosque histórico de 1979."
+      },
+      {
+        id: "prainha", name: "Prainha", cats: ["praia", "instagramavel"], area: "Recreio",
+        address: "Av. Estado da Guanabara — entre o Recreio e Grumari",
+        dist: 7, band: "$", price: "Entrada gratuita · quiosque de madeira",
+        rating: "4,8 / 5", ratingSrc: "Google · 4.257 avaliações",
+        quote: "Melhor praia que conheci no Rio. Tranquila, segura, limpa e linda! Mar azulzinho, um verdadeiro cartão postal. Porém é uma praia pequena e se quiser curtir melhor chegar cedo.",
+        quoteSrc: "Tripadvisor",
+        hours: "Aberta sempre · estacionamento limitado, chegar cedo",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/prainha-1.jpg", photoCredit: "Foto: Travelmag",
+        mapsQuery: "Prainha Recreio Grumari",
+        why: "Setecentos metros de areia entre morros de Mata Atlântica — a foto cartão-postal, de manhã cedo, antes de encher."
+      },
+      {
+        id: "classico", name: "Clássico Beach Club", cats: ["vista"], area: "Recreio",
+        address: "Av. Lúcio Costa, 16340 — Recreio, Posto 10/11",
+        dist: 0, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
+        rating: "4,5 / 5", ratingSrc: "Google · 643 avaliações",
+        quote: "O melhor quiosque do Recreio/Barra sem dúvida. Camarão e peixe muito bons. Cerveja gelada e chope. Lugar limpo, atendimento sensacional do Giovani.",
+        quoteSrc: "Tripadvisor · out/2026",
+        hours: "Seg–qui 9h–19h · sex–dom 9h–20h — confirmar",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/classico-1.jpg",        photos: ["rio-fotos/classico-2.jpg", "rio-fotos/classico-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/923073782_18656234536027868_7289243559154073937_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=4a1CRgFSxaMQ7kNvwGWUoir&_nc_oc=Adoqy0cOVp7rePM1g2w7YxRZZu7TYPYDWNVLDN7ZT5DG-YSqA8DoPEVxBQwJiMPwhLk&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=M1xadg4ZT8FbVBBGtUR2yQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV541ShvyW-VtC34XKqwQ8GXHGrwlhasSqSQZPdYx1S5w&oe=6B1C7FAF"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Clássico Beach Club Recreio",
+        why: "O quiosque com estrutura de beach club — sem entrada e sem consumo mínimo, para passar o dia com a família."
+      },
+      {
+        id: "musa", name: "MUSA — São Conrado", cats: ["vista", "instagramavel"], area: "São Conrado",
+        address: "Av. Prefeito Mendes de Morais, Quiosque 6 — São Conrado",
+        dist: 21, band: "$$", price: "~R$ 50–90 / pessoa — estimativa, confirmar",
+        rating: "Nota Google não encontrada", ratingSrc: "Tripadvisor · 3 avaliações apenas",
+        quote: "Musa Kiosk is located on the beach of São Conrado, in Rio de Janeiro. Elegance and sophisticated space, which has several healthy food options.",
+        quoteSrc: "Tripadvisor · jun/2026",
+        hours: "Ter–dom 8h–20h — fontes divergem, confirmar",
+        family: true, vista: true, dateNight: false, maybe: true,
+        photo: "rio-fotos/musa-1.jpg",        photos: ["rio-fotos/musa-2.jpg", "rio-fotos/musa-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/861592107_18642296860044840_746571800624790810_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tq_Li_aIV5MQ7kNvwHBiTUS&_nc_oc=Adpl2aqNqg684LJ4_8g37I3plkd_RJFQdPQbCac0-RLIK0UVulKR3WxtS20_Yhy8tkY&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=-CC4aX6e-ZQq3PuF5vKcdw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXryccUWkhRRZrSiFADRg_txNolvcysAjo7FZtKVibeqQ&oe=6B1C5B3F"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "MUSA São Conrado Rio de Janeiro",
+        why: "O quiosque branco na beira da praia, com a Pedra da Gávea ao fundo — sentar, tomar um suco e ver as asas-delta pousando."
+      },
+      {
+        id: "roncador", name: "Mirante do Roncador", cats: ["instagramavel"], area: "Recreio",
+        address: "Av. Estado da Guanabara, 1334–1402 — Recreio, estrada para a Prainha",
+        dist: 3.9, band: "$", price: "Gratuito · espaço público, aberto 24h",
+        rating: "Nota Google não verificada", ratingSrc: "Tripadvisor",
+        quote: "Aqui vc terá uma vista privilegiada das praias da Macumba, pontal e recreio.",
+        quoteSrc: "Tripadvisor",
+        hours: "Aberto sempre · melhor no pôr do sol",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: "https://prefeitura.rio/wp-content/uploads/2023/07/WhatsApp-Image-2023-07-13-at-08.33.11.jpeg", photoCredit: "Foto: Prefeitura do Rio",
+        mapsQuery: "Mirante do Roncador Recreio",
+        why: "O balanço com vista de toda a curva da costa — a foto do pôr do sol da viagem, de carro, sem trilha."
+      },
+      {
+        id: "quebra-mar", name: "Quebra-Mar — Barra da Tijuca", cats: ["instagramavel"], area: "Barra",
+        address: "Fim da Av. do Pepê, 220 — Barra da Tijuca, sob o Elevado do Joá",
+        dist: 17, band: "$", price: "Gratuito · espaço público",
+        rating: "4,8 / 5", ratingSrc: "Google · não confirmado em fonte primária",
+        quote: "Wonderful place, with sensational restaurants nearby, nice environment, safe, good for children, phenomenal view, tourist spot, great for photos, privileged location.",
+        quoteSrc: "Tripadvisor · dez/2024",
+        hours: "Aberto sempre · melhor no pôr do sol",
+        family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/quebra-mar-1.jpg",        photos: ["rio-fotos/quebra-mar-2.jpg", "rio-fotos/quebra-mar-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/902825621_18350941069248196_1897714789958453716_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=NRtnf18hTjUQ7kNvwE2rnS4&_nc_oc=Ado4E-MMzEZ2sG7aATApZgyTPB1i6Ss-e2B5Vsp25hswGbb19GATHwP-RmJZvbtIe9o&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=8aGxa2S0d-kzAb9hhKhYGg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV4UitaPeKqdLAgb4euYYq11k6i7xB-L50SiGFdh4p0KQ&oe=6B1C724A"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
+        mapsQuery: "Quebra-Mar Barra da Tijuca",
+        why: "Píer plano sobre o mar, vista de 360° — o spot de foto mais acessível da lista, com a sua mãe junto."
+      }
+    ];
+
+    function rioEscape(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function rioTilePhoto(p) {
+      return p.photo || (p.photos && p.photos[0]) || null;
+    }
+
+    function rioTileHTML(p) {
+      const distText = p.dist === 0 ? "Na base · 0 km" : ("~" + String(p.dist).replace(".", ",") + " km · aprox.");
+      const mainPhoto = rioTilePhoto(p);
+      const visual = mainPhoto
+        ? '<div class="rio-tile-photo"><img src="' + rioEscape(mainPhoto) + '" alt="Foto de ' + rioEscape(p.name) + '" loading="lazy" onerror="rioPhotoFallback(this)" /></div>'
+        : '<div class="rio-tile-photo"><div class="rio-photo-missing"><em>Foto do local</em><span>A caminho — será enviada depois</span></div></div>';
+      return '' +
+        '<article class="rio-tile' + (p.dateNight ? ' is-date' : '') + '" data-place="' + p.id + '" data-band="' + p.band + '" data-dist="' + p.dist + '" data-family="' + (p.family ? '1' : '0') + '" data-vista="' + (p.vista ? '1' : '0') + '" data-date="' + (p.dateNight ? '1' : '0') + '" role="button" tabindex="0" aria-label="Ver detalhes de ' + rioEscape(p.name) + '" onclick="rioOpenDetail(\'' + p.id + '\', this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();rioOpenDetail(\'' + p.id + '\', this);}">'
+        +
+          visual +
+          '<div class="rio-tile-body">' +
+            '<h4 class="rio-tile-name">' + rioEscape(p.name) + (p.maybe ? '<span class="rio-maybe">Talvez</span>' : '') + '</h4>' +
+            '<div class="rio-tile-meta"><span>' + rioEscape(p.area) + '</span> · <span><b>' + distText + '</b></span></div>' +
+            '<div class="rio-tile-more">Ver detalhes →</div>' +
+          '</div>' +
+        '</article>';
+    }
+
+    function rioDetailGallery(p) {
+      const gallery = [];
+      if (p.photo) gallery.push(p.photo);
+      (p.photos || []).forEach(function (u) { if (gallery.indexOf(u) === -1) gallery.push(u); });
+      if (!gallery.length) {
+        return '<div class="rio-visual"><div class="rio-viewport"><div class="rio-photo-missing"><em>Foto do local</em><span>A caminho — será enviada depois</span></div></div></div>';
+      }
+      const thumbs = gallery.length > 1
+        ? '<div class="rio-thumbs">' + gallery.map(function (u, i) {
+            return '<button class="rio-thumb' + (i === 0 ? ' active' : '') + '" type="button" data-idx="' + i + '" data-full="' + rioEscape(u) + '" aria-label="Ver foto ' + (i + 1) + ' de ' + gallery.length + '" onclick="rioSwapPhoto(this)"><img src="' + rioEscape(u) + '" alt="Foto ' + (i + 1) + ' de ' + rioEscape(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'" /></button>';
+          }).join('') + '</div>'
+        : '';
+      return '<div class="rio-visual"><div class="rio-viewport"><img id="rio-detail-img" src="' + rioEscape(gallery[0]) + '" alt="Foto de ' + rioEscape(p.name) + '" onerror="rioPhotoFallback(this)" /></div>' +
+        '<div class="rio-visual-bar"><span id="rio-photo-counter">Foto 1 de ' + gallery.length + '</span><span class="rio-price-band">' + rioEscape(p.band) + '</span></div>' + thumbs + '</div>';
+    }
+
+    function rioDetailHTML(p) {
+      const distText = p.dist === 0 ? "Na base · 0 km" : ("~" + String(p.dist).replace(".", ",") + " km · aprox.");
+      const tags = [];
+      if (p.family) tags.push('<span class="rio-tag hot">Com a família</span>');
+      if (p.vista) tags.push('<span class="rio-tag">Vista</span>');
+      if (p.dateNight) tags.push('<span class="rio-tag hot">Só nós dois</span>');
+      if (p.maybe) tags.push('<span class="rio-tag hot">Talvez</span>');
+      tags.push('<span class="rio-tag">' + rioEscape(p.area) + '</span>');
+      return '' +
+        '<div class="rio-detail-top">' +
+          '<button class="rio-back-btn" id="rio-detail-back" type="button" onclick="rioCloseDetail()">← Voltar às escolhas</button>' +
+          '<button class="rio-close-btn" type="button" onclick="rioCloseDetail()" aria-label="Fechar detalhes">Fechar ✕</button>' +
+        '</div>' +
+        rioDetailGallery(p) +
+        '<div class="rio-text">' +
+          '<h4 class="rio-name">' + rioEscape(p.name) + (p.maybe ? '<span class="rio-maybe">Talvez</span>' : '') + '</h4>' +
+          '<div class="rio-meta"><span>Nota <b>' + rioEscape(p.rating) + '</b></span><span>Preço <b>' + rioEscape(p.price) + '</b></span><span>Distância <b>' + distText + '</b></span><span>' + rioEscape(p.hours) + '</span></div>' +
+          '<p class="rio-why">' + rioEscape(p.why) + '</p>' +
+          '<p class="rio-address">' + rioEscape(p.address) + '</p>' +
+          '<p class="rio-quote">“' + rioEscape(p.quote) + '”<span>' + rioEscape(p.quoteSrc) + ' · ' + rioEscape(p.ratingSrc) + '</span></p>' +
+          '<div class="rio-tags">' + tags.join('') + '</div>' +
+          '<a class="rio-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.mapsQuery) + '" target="_blank" rel="noopener">Abrir no mapa →</a>' +
+          (p.photoCredit ? '<p class="rio-address" style="margin-top:10px;">' + rioEscape(p.photoCredit) + '</p>' : '') +
+        '</div>';
+    }
+
+    function rioPhotoFallback(img) {
+      const vp = img.closest(".rio-viewport, .rio-tile-photo");
+      if (vp) vp.innerHTML = '<div class="rio-photo-missing"><em>Foto do local</em><span>A caminho — será enviada depois</span></div>';
+    }
+
+    function rioSwapPhoto(thumb) {
+      const src = thumb.getAttribute("data-full");
+      const img = document.getElementById("rio-detail-img");
+      if (!src || !img) return;
+      img.src = src;
+      document.querySelectorAll("#rio-detail .rio-thumb").forEach(function (t) { t.classList.remove("active"); });
+      thumb.classList.add("active");
+      const counter = document.getElementById("rio-photo-counter");
+      const total = document.querySelectorAll("#rio-detail .rio-thumb").length;
+      if (counter && total) counter.textContent = "Foto " + (parseInt(thumb.getAttribute("data-idx"), 10) + 1) + " de " + total;
+    }
+
+    let rioSavedScroll = 0;
+    let rioLastTile = null;
+
+    function rioOpenDetail(id, tileEl) {
+      const p = rioPlaces.find(function (x) { return x.id === id; });
+      if (!p) return;
+      rioSavedScroll = window.scrollY || document.documentElement.scrollTop || 0;
+      rioLastTile = tileEl || null;
+      const panel = document.getElementById("rio-detail-panel");
+      const overlay = document.getElementById("rio-detail");
+      if (!panel || !overlay) return;
+      panel.innerHTML = rioDetailHTML(p);
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("rio-detail-open");
+      overlay.scrollTop = 0;
+      const back = document.getElementById("rio-detail-back");
+      if (back) back.focus();
+    }
+
+    function rioCloseDetail() {
+      const overlay = document.getElementById("rio-detail");
+      const panel = document.getElementById("rio-detail-panel");
+      if (!overlay) return;
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("rio-detail-open");
+      if (panel) panel.innerHTML = "";
+      window.scrollTo(0, rioSavedScroll);
+      if (rioLastTile && rioLastTile.focus) rioLastTile.focus();
+    }
+
+    function rioRender() {
+      const guide = document.getElementById("rio-categories");
+      const dates = document.getElementById("rio-dates");
+      if (!guide || !dates) return;
+      rioCategories.forEach(function (cat) {
+        const items = rioPlaces.filter(function (p) { return p.cats.indexOf(cat.id) !== -1; });
+        if (!items.length) return;
+        const section = document.createElement("div");
+        section.className = "rio-cat";
+        section.setAttribute("data-cat", cat.id);
+        let html = '<span class="rio-cat-code">' + rioEscape(cat.code) + '</span><h3>' + rioEscape(cat.title) + '</h3><p class="rio-cat-note">' + rioEscape(cat.note) + '</p><div class="rio-cards">';
+        items.forEach(function (p) { html += rioTileHTML(p); });
+        html += '</div>';
+        section.innerHTML = html;
+        if (cat.id === "date") {
+          dates.appendChild(section);
+        } else {
+          guide.appendChild(section);
+        }
+      });
+    }
+
+    function rioApplyFilter(filter) {
+      let visible = 0;
+      document.querySelectorAll("#rio-guide .rio-tile").forEach(function (card) {
+        let show = true;
+        if (filter === "barato") show = card.dataset.band === "$";
+        else if (filter === "especial") show = card.dataset.band === "$$$";
+        else if (filter === "perto") show = parseFloat(card.dataset.dist) <= 5;
+        else if (filter === "familia") show = card.dataset.family === "1";
+        else if (filter === "vista") show = card.dataset.vista === "1";
+        else if (filter === "so-nos-dois") show = card.dataset.date === "1";
+        card.style.display = show ? "" : "none";
+        if (show) visible++;
+      });
+      document.querySelectorAll("#rio-guide .rio-cat").forEach(function (cat) {
+        const anyVisible = Array.prototype.some.call(cat.querySelectorAll(".rio-tile"), function (c) { return c.style.display !== "none"; });
+        cat.style.display = anyVisible ? "" : "none";
+      });
+      const empty = document.getElementById("rio-empty");
+      if (empty) empty.style.display = visible === 0 ? "block" : "none";
+    }
+
+    document.querySelectorAll("#rio-filters .rio-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        document.querySelectorAll("#rio-filters .rio-chip").forEach(function (c) { c.classList.remove("active"); });
+        chip.classList.add("active");
+        rioApplyFilter(chip.dataset.filter);
+      });
+    });
+
+    rioRender();
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        const overlay = document.getElementById("rio-detail");
+        if (overlay && overlay.classList.contains("open")) rioCloseDetail();
+      }
+    });
   </script>
 </body>
 </html>
