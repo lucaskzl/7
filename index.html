@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#080d0b" />
-  <title>07 — Sob a Mesma Lua</title>
+  <title>me&amp;u</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -1987,6 +1987,85 @@
       margin-bottom: 16px;
     }
 
+    /* ==================== 12. CONTADORES — PADRÃO ÚNICO, EDITORIAL ==================== */
+    /* Um só padrão para os dois contadores (relação e viagem): sem cartão de
+       estatísticas, números em Cormorant Garamond, rótulos em IBM Plex Mono
+       com tracking, divisórias finas de 1px. Vem depois das seções 10 e 11,
+       então vence os fundos de vidro e as caixas dos .time-unit. */
+    .realtime-wrapper,
+    .rio-lua {
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: none;
+      border-top: 1px solid var(--ochre-line);
+      border-radius: 0;
+      box-shadow: none;
+      padding: 30px 0 8px;
+      margin-top: 34px;
+    }
+
+    /* Contagem da viagem menor e mais discreta: coluna sempre, lua menor. */
+    .rio-lua {
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+
+    @media (min-width: 720px) {
+      .rio-lua {
+        flex-direction: column;
+        text-align: center;
+        gap: 14px;
+      }
+    }
+
+    .rio-lua-moon svg {
+      width: clamp(72px, 22vw, 92px);
+    }
+
+    .realtime-grid,
+    .rio-lua-count .realtime-grid {
+      max-width: 440px;
+      gap: 0;
+    }
+
+    .time-unit {
+      background: transparent;
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 2px 10px 0;
+    }
+
+    .time-unit + .time-unit {
+      border-left: 1px solid var(--quartz-border);
+    }
+
+    .time-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(30px, 8vw, 42px);
+      font-weight: 500;
+      color: var(--parchment);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+
+    .time-name {
+      font-size: 9px;
+      letter-spacing: 2px;
+      margin-top: 8px;
+    }
+
+    .realtime-label {
+      letter-spacing: 2.4px;
+      color: var(--ochre-earth);
+      margin-bottom: 18px;
+    }
+
   </style>
 </head>
 <body class="gate-locked">
@@ -2000,7 +2079,7 @@
   <section id="folio-gate">
     <div class="gate-frame">
       <div class="gate-numeral">07</div>
-      <h1 class="gate-title">Sob a Mesma Lua</h1>
+      <h1 class="gate-title">me&amp;u</h1>
       <p class="gate-desc">
         Sob a mesma lua, o nosso site: um lugar vivo, onde cada capítulo da gente encontra o próximo.
       </p>
@@ -2055,7 +2134,7 @@
               <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="currentColor" opacity="0.9"/>
             </svg>
           </div>
-          <span class="glass-code">07 — Sob a Mesma Lua</span>
+          <span class="glass-code">07 — me&amp;u</span>
           <h2 class="glass-title">A Homenagem</h2>
           <p class="glass-desc">As sete lâminas, o tempo que não apaga e a contagem do nosso ciclo desde 07.09.2024.</p>
           <span class="glass-meta">Fotos · Por que o sete permanece · Contagem</span>
@@ -2234,40 +2313,6 @@
         </div>
       </div>
     </div>
-    <!-- Contagem com a lua real — fase de hoje + regressiva para a ida -->
-    <div class="rio-lua" id="rio-lua">
-      <div class="rio-lua-moon">
-        <svg id="lua-svg" width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Fase atual da lua">
-          <circle cx="66" cy="66" r="62" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
-          <path id="lua-fase-path" d="" fill="#e8e2d7" opacity="0.92"/>
-        </svg>
-        <span class="rio-lua-phase" id="lua-fase-nome">—</span>
-      </div>
-      <div class="rio-lua-count">
-        <span class="realtime-label" id="lua-count-label">Faltam para o Rio</span>
-        <div class="realtime-grid" id="lua-count-grid">
-          <div class="time-unit">
-            <span class="time-value" id="lua-days">---</span>
-            <span class="time-name">Dias</span>
-          </div>
-          <div class="time-unit">
-            <span class="time-value" id="lua-hours">--</span>
-            <span class="time-name">Horas</span>
-          </div>
-          <div class="time-unit">
-            <span class="time-value" id="lua-minutes">--</span>
-            <span class="time-name">Min</span>
-          </div>
-          <div class="time-unit">
-            <span class="time-value" id="lua-seconds">--</span>
-            <span class="time-name">Seg</span>
-          </div>
-        </div>
-        <p class="rio-lua-arc" id="lua-count-arc">Na ida, quarto crescente · na volta, lua cheia — a superlua do Lobo.</p>
-        <p class="rio-lua-after" id="lua-count-after" hidden>Até a próxima lua.</p>
-      </div>
-    </div>
-
     <div class="rio-guide-body">
 
       <!-- Mapa da região -->
@@ -2317,6 +2362,40 @@
       <div class="rio-note">
         <span class="rio-note-title">Sobre os preços e as notas</span>
         <p>Preços e notas foram verificados em dezembro de 2026 e podem mudar até janeiro — alta temporada mexe nos valores de quiosques e buffets. Distâncias em linha reta. Lugares sem foto terão a foto enviada depois — nenhum link de imagem foi inventado.</p>
+      </div>
+
+      <!-- Contagem com a lua real — fase de hoje + regressiva para a ida -->
+      <div class="rio-lua" id="rio-lua">
+        <div class="rio-lua-moon">
+          <svg id="lua-svg" width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Fase atual da lua">
+            <circle cx="66" cy="66" r="62" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+            <path id="lua-fase-path" d="" fill="#e8e2d7" opacity="0.92"/>
+          </svg>
+          <span class="rio-lua-phase" id="lua-fase-nome">—</span>
+        </div>
+        <div class="rio-lua-count">
+          <span class="realtime-label" id="lua-count-label">Faltam para o Rio</span>
+          <div class="realtime-grid" id="lua-count-grid">
+            <div class="time-unit">
+              <span class="time-value" id="lua-days">---</span>
+              <span class="time-name">Dias</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="lua-hours">--</span>
+              <span class="time-name">Horas</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="lua-minutes">--</span>
+              <span class="time-name">Min</span>
+            </div>
+            <div class="time-unit">
+              <span class="time-value" id="lua-seconds">--</span>
+              <span class="time-name">Seg</span>
+            </div>
+          </div>
+          <p class="rio-lua-arc" id="lua-count-arc">Na ida, quarto crescente · na volta, lua cheia — a superlua do Lobo.</p>
+          <p class="rio-lua-after" id="lua-count-after" hidden>Até a próxima lua.</p>
+        </div>
       </div>
     </div>
     </section>
