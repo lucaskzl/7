@@ -317,9 +317,9 @@
     /* ==================== 3. CONTAINER PRINCIPAL ==================== */
     .archive-container {
       width: 100%;
-      max-width: 840px;
+      max-width: none;
       margin: 0 auto;
-      padding: clamp(28px, 6vw, 68px) clamp(16px, 5vw, 32px) calc(140px + env(safe-area-inset-bottom));
+      padding: clamp(28px, 6vw, 68px) clamp(16px, 4vw, 64px) calc(140px + env(safe-area-inset-bottom));
     }
 
     .archive-header {
@@ -1540,12 +1540,175 @@
     .rio-detail .rio-text {
       padding: 2px;
     }
+    /* ==================== 9. INÍCIO — DOIS QUADRADOS DE VIDRO ==================== */
+    /* Visões do site: só uma visível por vez (início, homenagem ou viagem). */
+    .site-view[hidden] {
+      display: none;
+    }
+
+    .view-back {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      background: transparent;
+      border: 1px solid var(--quartz-border-strong);
+      padding: 10px 16px;
+      margin-bottom: clamp(28px, 5vw, 44px);
+      cursor: pointer;
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .view-back:hover,
+    .view-back:active {
+      border-color: var(--ochre-earth);
+      color: var(--parchment);
+    }
+
+    .home-hero {
+      text-align: center;
+      padding: clamp(8px, 2vw, 20px) 0 clamp(26px, 5vw, 44px);
+    }
+
+    .home-kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 2.4px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+    }
+
+    .home-cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(18px, 4vw, 28px);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 720px) {
+      .home-cards {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .glass-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 300px;
+      padding: clamp(30px, 5vw, 44px) clamp(24px, 4vw, 36px);
+      cursor: pointer;
+      border-radius: 28px;
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+
+    @media (min-width: 720px) {
+      .glass-card {
+        aspect-ratio: 1 / 1;
+        min-height: 0;
+      }
+    }
+
+    .glass-card:hover,
+    .glass-card:focus-visible {
+      transform: translateY(-4px);
+      border-color: rgba(184, 146, 94, 0.55);
+      box-shadow: 0 32px 72px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(232, 226, 215, 0.16);
+      outline: none;
+    }
+
+    .glass-card:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+
+    .glass-icon {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 1px solid var(--quartz-border-strong);
+      background: rgba(20, 33, 27, 0.45);
+      color: var(--ochre-earth);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .glass-card:hover .glass-icon,
+    .glass-card:focus-visible .glass-icon {
+      transform: scale(1.18);
+    }
+
+    .glass-code {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      display: block;
+      margin-bottom: 10px;
+    }
+
+    .glass-title {
+      font-size: clamp(28px, 6vw, 38px);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.4px;
+      color: var(--parchment);
+      margin-bottom: 12px;
+    }
+
+    .glass-desc {
+      font-size: clamp(16px, 3.8vw, 18.5px);
+      line-height: 1.6;
+      color: var(--parchment-muted);
+      max-width: 340px;
+      margin-bottom: 16px;
+    }
+
+    .glass-meta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      display: block;
+      margin-bottom: 18px;
+    }
+
+    .glass-cta {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+    }
+
+    /* Tela cheia: o guia aproveita a largura disponível */
+    @media (min-width: 1200px) {
+      .rio-cards {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
   </style>
 </head>
 <body class="gate-locked">
 
   <!-- Áudio local no GitHub (musica.mp3 na raiz do repositório, iniciando em 8s) -->
   <audio id="bg-music" src="musica.mp3#t=8" loop preload="auto" playsinline webkit-playsinline></audio>
+  <!-- Segundo áudio — música da viagem ("Só Tinha de Ser Com Você"; ver TRIP_MUSIC_SRC no script) -->
+  <audio id="trip-music" loop preload="none" playsinline webkit-playsinline></audio>
 
   <!-- ==================== 1. CAPA DE ENTRADA ==================== -->
   <section id="folio-gate">
@@ -1553,7 +1716,7 @@
       <div class="gate-numeral">07</div>
       <h1 class="gate-title">Sob a Mesma Lua</h1>
       <p class="gate-desc">
-        Sete registros em prata e pedra sobre o que construímos em silêncio — guardados para permanecer.
+        Sob a mesma lua, o nosso site: um lugar vivo, onde cada capítulo da gente encontra o próximo.
       </p>
       <button class="enter-btn" type="button" onclick="enterArchive()">
         <span>Entrar</span>
@@ -1570,7 +1733,7 @@
           <span class="audio-status" id="audio-status">Carregando</span>
           <span class="audio-time" id="audio-time">0:08 / 0:00</span>
         </div>
-        <span class="audio-name">Neil Young — Harvest Moon</span>
+        <span class="audio-name" id="audio-name">Neil Young — Harvest Moon</span>
       </div>
       <button class="audio-btn" id="audio-toggle" type="button" onclick="toggleAudio()" aria-label="Alternar reprodução">
         <svg id="icon-pause" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" style="display:none;">
@@ -1592,6 +1755,47 @@
   <!-- ==================== 3. CONTEÚDO PRINCIPAL ==================== -->
   <main class="archive-container">
 
+    <!-- INÍCIO — dois capítulos -->
+    <div class="site-view" id="view-home">
+      <header class="home-hero">
+        <span class="home-kicker">Dois capítulos · uma mesma lua</span>
+      </header>
+      <div class="home-cards">
+        <article class="glass-card" role="button" tabindex="0" aria-label="Abrir a homenagem" onclick="showView('homenagem')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('homenagem');}">
+          <div class="glass-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36">
+              <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="1"/>
+              <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="currentColor" opacity="0.9"/>
+            </svg>
+          </div>
+          <span class="glass-code">07 — Sob a Mesma Lua</span>
+          <h2 class="glass-title">A Homenagem</h2>
+          <p class="glass-desc">As sete lâminas, o tempo que não apaga e a contagem do nosso ciclo desde 07.09.2024.</p>
+          <span class="glass-meta">Fotos · Por que o sete permanece · Contagem</span>
+          <span class="glass-cta">Abrir →</span>
+        </article>
+        <article class="glass-card" role="button" tabindex="0" aria-label="Abrir o guia da viagem" onclick="showView('rio')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('rio');}">
+          <div class="glass-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <path d="M3 12 q4.5 -5 9 0 t9 0 t9 0"/>
+              <path d="M3 19 q4.5 -5 9 0 t9 0 t9 0"/>
+              <path d="M3 26 q4.5 -5 9 0 t9 0 t9 0"/>
+            </svg>
+          </div>
+          <span class="glass-code">15 — 22 . 01 . 2027</span>
+          <h2 class="glass-title">Nosso Rio</h2>
+          <p class="glass-desc">O guia da viagem: lugares para comer, beber e ver o mar no Recreio e na Barra.</p>
+          <span class="glass-meta">Guia · Praias · Dates sob a lua</span>
+          <span class="glass-cta">Abrir →</span>
+        </article>
+      </div>
+    </div>
+
+
+    <!-- A HOMENAGEM — tudo o que já existia -->
+    <div class="site-view" id="view-homenagem" hidden>
+      <button class="view-back" type="button" onclick="showView('home')">← Voltar ao início</button>
+
     <header class="archive-header">
       <h2 class="archive-title">O que o tempo <em>não apaga</em></h2>
       <p class="archive-lead">
@@ -1600,8 +1804,99 @@
       <div class="lyric-epigraph">“Because I'm still in love with you, I want to see you dance again”</div>
     </header>
 
+
     <!-- Galeria das 7 Lâminas -->
     <section class="plates-list" id="plates-container"></section>
+
+
+    <!-- Estudo sobre o Número 07 + Contador em Tempo Real -->
+    <section class="seven-monograph">
+      <div class="seven-top">
+        <div class="seven-title-wrap">
+          <div class="seven-digit">07</div>
+          <div class="seven-heading-group">
+            <span>Fundamento do nosso laço</span>
+            <h2>Por que o sete permanece</h2>
+          </div>
+        </div>
+
+        <div class="lunar-badge">
+          <svg width="32" height="32" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+            <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="#e8e2d7" opacity="0.9"/>
+          </svg>
+          <div class="lunar-info">
+            <span>Céu de 07.09.2024</span>
+            <span>Lua Crescente • Início do ciclo</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="seven-grid">
+        <div class="seven-pillar">
+          <span class="seven-pillar-code">I • Ciclo Lunar</span>
+          <h3>A medida da lua</h3>
+          <p>
+            Sete dias marcam o compasso exato em que a lua muda de face no céu. Foi num dia <strong>07</strong> — 07 de setembro de 2024 — que o nosso próprio ciclo entrou em órbita.
+          </p>
+        </div>
+
+        <div class="seven-pillar">
+          <span class="seven-pillar-code">II • Harmonia</span>
+          <h3>As sete notas</h3>
+          <p>
+            Bastam sete notas naturais para compor todas as canções que existem. O que temos funciona da mesma forma: feito de gestos simples que constroem uma melodia inteira.
+          </p>
+        </div>
+
+        <div class="seven-pillar">
+          <span class="seven-pillar-code">III • Colheita</span>
+          <h3>Raiz profunda</h3>
+          <p>
+            Na tradição antiga, o sete simboliza o que se completa e cria raiz. Como uma colheita feita sem pressa, cada passo dado por nós ficou gravado para durar.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contador vivo em tempo real desde 07/09/2024 -->
+      <div class="realtime-wrapper">
+        <span class="realtime-label">Contagem em tempo real desde 07.09.2024</span>
+        <div class="realtime-grid">
+          <div class="time-unit">
+            <span class="time-value" id="rt-days">---</span>
+            <span class="time-name">Dias</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="rt-hours">--</span>
+            <span class="time-name">Horas</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="rt-minutes">--</span>
+            <span class="time-name">Min</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="rt-seconds">--</span>
+            <span class="time-name">Seg</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- Encerramento -->
+    <footer class="archive-colophon">
+      <p>
+        Enquanto esta página estiver no ar, este registro segue aberto — como prova simples de tudo o que eu fiz, faço e ainda quero viver ao teu lado.
+      </p>
+      <div class="colophon-stamp">07.09.2024 — ∞</div>
+      <div class="colophon-coords">15°49'55"S 47°57'21"W • BRASÍLIA, DF</div>
+    </footer>
+    </div>
+
+
+    <!-- NOSSO RIO — a viagem -->
+    <div class="site-view" id="view-rio" hidden>
+      <button class="view-back" type="button" onclick="showView('home')">← Voltar ao início</button>
 
     <!-- IV • NOSSO RIO — guia de descanso e rolê boêmio, 15 a 22 de janeiro de 2027 -->
     <section class="rio-guide" id="rio-guide">
@@ -1700,93 +1995,13 @@
       </div>
     </div>
     </section>
+    </div>
+
 
     <!-- IV • Detalhe do lugar — visão completa, conteúdo injetado por JS -->
     <div class="rio-detail" id="rio-detail" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)rioCloseDetail()">
       <div class="rio-detail-panel" id="rio-detail-panel"></div>
     </div>
-
-    <!-- Estudo sobre o Número 07 + Contador em Tempo Real -->
-    <section class="seven-monograph">
-      <div class="seven-top">
-        <div class="seven-title-wrap">
-          <div class="seven-digit">07</div>
-          <div class="seven-heading-group">
-            <span>Fundamento do nosso laço</span>
-            <h2>Por que o sete permanece</h2>
-          </div>
-        </div>
-
-        <div class="lunar-badge">
-          <svg width="32" height="32" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
-            <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="#e8e2d7" opacity="0.9"/>
-          </svg>
-          <div class="lunar-info">
-            <span>Céu de 07.09.2024</span>
-            <span>Lua Crescente • Início do ciclo</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="seven-grid">
-        <div class="seven-pillar">
-          <span class="seven-pillar-code">I • Ciclo Lunar</span>
-          <h3>A medida da lua</h3>
-          <p>
-            Sete dias marcam o compasso exato em que a lua muda de face no céu. Foi num dia <strong>07</strong> — 07 de setembro de 2024 — que o nosso próprio ciclo entrou em órbita.
-          </p>
-        </div>
-
-        <div class="seven-pillar">
-          <span class="seven-pillar-code">II • Harmonia</span>
-          <h3>As sete notas</h3>
-          <p>
-            Bastam sete notas naturais para compor todas as canções que existem. O que temos funciona da mesma forma: feito de gestos simples que constroem uma melodia inteira.
-          </p>
-        </div>
-
-        <div class="seven-pillar">
-          <span class="seven-pillar-code">III • Colheita</span>
-          <h3>Raiz profunda</h3>
-          <p>
-            Na tradição antiga, o sete simboliza o que se completa e cria raiz. Como uma colheita feita sem pressa, cada passo dado por nós ficou gravado para durar.
-          </p>
-        </div>
-      </div>
-
-      <!-- Contador vivo em tempo real desde 07/09/2024 -->
-      <div class="realtime-wrapper">
-        <span class="realtime-label">Contagem em tempo real desde 07.09.2024</span>
-        <div class="realtime-grid">
-          <div class="time-unit">
-            <span class="time-value" id="rt-days">---</span>
-            <span class="time-name">Dias</span>
-          </div>
-          <div class="time-unit">
-            <span class="time-value" id="rt-hours">--</span>
-            <span class="time-name">Horas</span>
-          </div>
-          <div class="time-unit">
-            <span class="time-value" id="rt-minutes">--</span>
-            <span class="time-name">Min</span>
-          </div>
-          <div class="time-unit">
-            <span class="time-value" id="rt-seconds">--</span>
-            <span class="time-name">Seg</span>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Encerramento -->
-    <footer class="archive-colophon">
-      <p>
-        Enquanto esta página estiver no ar, este registro segue aberto — como prova simples de tudo o que eu fiz, faço e ainda quero viver ao teu lado.
-      </p>
-      <div class="colophon-stamp">07.09.2024 — ∞</div>
-      <div class="colophon-coords">15°49'55"S 47°57'21"W • BRASÍLIA, DF</div>
-    </footer>
 
   </main>
 
@@ -2018,6 +2233,15 @@
     const timeLabel = document.getElementById("audio-time");
     const progressFill = document.getElementById("progress-fill");
     const progressHit = document.getElementById("progress-hit");
+    const audioNameEl = document.getElementById("audio-name");
+    const tripAudio = document.getElementById("trip-music");
+
+    // MÚSICA DA VIAGEM — "Só Tinha de Ser Com Você" (Elis Regina & Tom Jobim),
+    // arquivo "musica-viagem.mp3" na raiz do repositório. A troca de visão
+    // toca a música da viagem em vez de pausar a da homenagem.
+    const TRIP_MUSIC_SRC = "musica-viagem.mp3";
+    const TRIP_MUSIC_NAME = "Elis Regina & Tom Jobim — Só Tinha de Ser Com Você";
+    let inTripView = false;
     let playing = false;
     let hasJumpedToStart = false;
     let audioTriedExt = 0;
@@ -2042,6 +2266,25 @@
       playing = isPlaying;
       iconPause.style.display = isPlaying ? "block" : "none";
       iconPlay.style.display = isPlaying ? "none" : "block";
+      if (inTripView) {
+        if (TRIP_MUSIC_SRC) {
+          // Na viagem há música: o dock mostra o estado da música da viagem.
+          statusLabel.textContent = isPlaying ? "Tocando agora" : "Pausado";
+          if (tripAudio.duration) {
+            timeLabel.textContent = `${formatSeconds(tripAudio.currentTime)} / ${formatSeconds(tripAudio.duration)}`;
+            progressFill.style.width = `${(tripAudio.currentTime / tripAudio.duration) * 100}%`;
+          } else {
+            timeLabel.textContent = "— / —";
+            progressFill.style.width = "0%";
+          }
+          return;
+        }
+        // Sem música de viagem escolhida: o dock só informa.
+        statusLabel.textContent = TRIP_MUSIC_NAME;
+        timeLabel.textContent = "— / —";
+        progressFill.style.width = "0%";
+        return;
+      }
       statusLabel.textContent = customStatus || (isPlaying ? "Tocando agora" : "Pausado");
     }
 
@@ -2099,6 +2342,28 @@
       }
     });
 
+    // Eventos da música da viagem — espelham o dock enquanto ela toca.
+    tripAudio.addEventListener("loadedmetadata", () => {
+      if (inTripView) syncAudioUI(!tripAudio.paused);
+    });
+
+    tripAudio.addEventListener("playing", () => {
+      if (inTripView) syncAudioUI(true);
+    });
+
+    tripAudio.addEventListener("pause", () => {
+      if (inTripView && playing) syncAudioUI(false);
+    });
+
+    tripAudio.addEventListener("timeupdate", () => {
+      if (!inTripView) return;
+      if (tripAudio.duration) {
+        const pct = (tripAudio.currentTime / tripAudio.duration) * 100;
+        progressFill.style.width = `${pct}%`;
+        timeLabel.textContent = `${formatSeconds(tripAudio.currentTime)} / ${formatSeconds(tripAudio.duration)}`;
+      }
+    });
+
     function enterArchive() {
       document.body.classList.remove("gate-locked");
       window.scrollTo(0, 0);
@@ -2133,6 +2398,25 @@
     }
 
     function toggleAudio() {
+      if (inTripView) {
+        if (!TRIP_MUSIC_SRC) {
+          // Sem música de viagem — o botão só reforça o estado.
+          syncAudioUI(false, TRIP_MUSIC_NAME);
+          return;
+        }
+        if (!tripAudio.paused) {
+          tripAudio.pause();
+          syncAudioUI(false);
+        } else {
+          const p = tripAudio.play();
+          if (p !== undefined) {
+            p.then(function () { syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
+          } else {
+            syncAudioUI(false);
+          }
+        }
+        return;
+      }
       if (!audio.paused) {
         audio.pause();
         syncAudioUI(false);
@@ -2154,15 +2438,76 @@
     }
 
     function seekAudio(e) {
-      if (!audio.duration) return;
-      hasJumpedToStart = true;
+      const target = inTripView ? tripAudio : audio;
+      if (!target.duration) return;
+      if (!inTripView) hasJumpedToStart = true;
       const rect = progressHit.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      audio.currentTime = ratio * audio.duration;
+      target.currentTime = ratio * target.duration;
     }
 
     progressHit.addEventListener("touchstart", seekAudio, { passive: true });
+
+    // ==================== VISÕES — INÍCIO / HOMENAGEM / VIAGEM ====================
+    let currentView = "home";
+    let homageWasPlaying = false;
+
+    function showView(name) {
+      const views = { home: "view-home", homenagem: "view-homenagem", rio: "view-rio" };
+      if (!views[name]) return;
+      Object.keys(views).forEach(function (key) {
+        const el = document.getElementById(views[key]);
+        if (el) el.hidden = (key !== name);
+      });
+
+      const goingToTrip = (name === "rio");
+      if (goingToTrip && !inTripView) {
+        // Entrando na viagem: a música da homenagem pausa (nunca toca por cima).
+        homageWasPlaying = playing;
+        inTripView = true;
+        if (TRIP_MUSIC_SRC) {
+          try {
+            if (tripAudio.getAttribute("src") !== TRIP_MUSIC_SRC) tripAudio.src = TRIP_MUSIC_SRC;
+            tripAudio.volume = 0.85;
+            const tp = tripAudio.play();
+            if (tp !== undefined) {
+              tp.then(function () { syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
+            }
+          } catch (e) {}
+          audioNameEl.textContent = TRIP_MUSIC_NAME;
+        } else {
+          audioNameEl.textContent = TRIP_MUSIC_NAME;
+        }
+        if (!audio.paused) audio.pause();
+        if (TRIP_MUSIC_SRC) {
+          syncAudioUI(!tripAudio.paused);
+        } else {
+          syncAudioUI(false, TRIP_MUSIC_NAME);
+        }
+      } else if (!goingToTrip && inTripView) {
+        // Voltando: a música da viagem (se houver) para e a da homenagem retoma.
+        inTripView = false;
+        try { tripAudio.pause(); } catch (e) {}
+        audioNameEl.textContent = "Neil Young — Harvest Moon";
+        if (homageWasPlaying) {
+          const p = audio.play();
+          if (p !== undefined) {
+            p.then(function () { syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
+          } else {
+            syncAudioUI(false);
+          }
+        } else {
+          syncAudioUI(false);
+        }
+      }
+
+      currentView = name;
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    }
+
 
     // ==================== NOSSO RIO — GUIA 15 A 22 . 01 . 2027 ====================
     // Dados verificados em 07/12/2026 (rio-levantamento.md / rio-finalistas.md).
