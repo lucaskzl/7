@@ -1707,7 +1707,7 @@
 
   <!-- Áudio local no GitHub (musica.mp3 na raiz do repositório, iniciando em 8s) -->
   <audio id="bg-music" src="musica.mp3#t=8" loop preload="auto" playsinline webkit-playsinline></audio>
-  <!-- Segundo áudio — música da viagem (a escolher pelo Lucas; ver TRIP_MUSIC_SRC no script) -->
+  <!-- Segundo áudio — música da viagem ("Só Tinha de Ser Com Você"; ver TRIP_MUSIC_SRC no script) -->
   <audio id="trip-music" loop preload="none" playsinline webkit-playsinline></audio>
 
   <!-- ==================== 1. CAPA DE ENTRADA ==================== -->
@@ -2236,12 +2236,11 @@
     const audioNameEl = document.getElementById("audio-name");
     const tripAudio = document.getElementById("trip-music");
 
-    // MÚSICA DA VIAGEM — a escolher pelo Lucas.
-    // Quando ele escolher, basta colocar o nome do arquivo aqui
-    // (ex.: "musica-viagem.mp3" na raiz do repositório) e a troca
-    // de visão passa a tocar a música da viagem em vez de pausar a da homenagem.
-    const TRIP_MUSIC_SRC = "";
-    const TRIP_MUSIC_NAME = "Música da viagem — a escolher";
+    // MÚSICA DA VIAGEM — "Só Tinha de Ser Com Você" (Elis Regina & Tom Jobim),
+    // arquivo "musica-viagem.mp3" na raiz do repositório. A troca de visão
+    // toca a música da viagem em vez de pausar a da homenagem.
+    const TRIP_MUSIC_SRC = "musica-viagem.mp3";
+    const TRIP_MUSIC_NAME = "Elis Regina & Tom Jobim — Só Tinha de Ser Com Você";
     let inTripView = false;
     let playing = false;
     let hasJumpedToStart = false;
@@ -2268,7 +2267,19 @@
       iconPause.style.display = isPlaying ? "block" : "none";
       iconPlay.style.display = isPlaying ? "none" : "block";
       if (inTripView) {
-        // Na visão da viagem não há música escolhida ainda: o dock só informa.
+        if (TRIP_MUSIC_SRC) {
+          // Na viagem há música: o dock mostra o estado da música da viagem.
+          statusLabel.textContent = isPlaying ? "Tocando agora" : "Pausado";
+          if (tripAudio.duration) {
+            timeLabel.textContent = `${formatSeconds(tripAudio.currentTime)} / ${formatSeconds(tripAudio.duration)}`;
+            progressFill.style.width = `${(tripAudio.currentTime / tripAudio.duration) * 100}%`;
+          } else {
+            timeLabel.textContent = "— / —";
+            progressFill.style.width = "0%";
+          }
+          return;
+        }
+        // Sem música de viagem escolhida: o dock só informa.
         statusLabel.textContent = TRIP_MUSIC_NAME;
         timeLabel.textContent = "— / —";
         progressFill.style.width = "0%";
@@ -2331,6 +2342,28 @@
       }
     });
 
+    // Eventos da música da viagem — espelham o dock enquanto ela toca.
+    tripAudio.addEventListener("loadedmetadata", () => {
+      if (inTripView) syncAudioUI(!tripAudio.paused);
+    });
+
+    tripAudio.addEventListener("playing", () => {
+      if (inTripView) syncAudioUI(true);
+    });
+
+    tripAudio.addEventListener("pause", () => {
+      if (inTripView && playing) syncAudioUI(false);
+    });
+
+    tripAudio.addEventListener("timeupdate", () => {
+      if (!inTripView) return;
+      if (tripAudio.duration) {
+        const pct = (tripAudio.currentTime / tripAudio.duration) * 100;
+        progressFill.style.width = `${pct}%`;
+        timeLabel.textContent = `${formatSeconds(tripAudio.currentTime)} / ${formatSeconds(tripAudio.duration)}`;
+      }
+    });
+
     function enterArchive() {
       document.body.classList.remove("gate-locked");
       window.scrollTo(0, 0);
@@ -2366,8 +2399,22 @@
 
     function toggleAudio() {
       if (inTripView) {
-        // Sem música de viagem escolhida ainda — o botão só reforça o estado.
-        syncAudioUI(false, TRIP_MUSIC_NAME);
+        if (!TRIP_MUSIC_SRC) {
+          // Sem música de viagem — o botão só reforça o estado.
+          syncAudioUI(false, TRIP_MUSIC_NAME);
+          return;
+        }
+        if (!tripAudio.paused) {
+          tripAudio.pause();
+          syncAudioUI(false);
+        } else {
+          const p = tripAudio.play();
+          if (p !== undefined) {
+            p.then(function () { syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
+          } else {
+            syncAudioUI(false);
+          }
+        }
         return;
       }
       if (!audio.paused) {
@@ -2391,12 +2438,13 @@
     }
 
     function seekAudio(e) {
-      if (!audio.duration) return;
-      hasJumpedToStart = true;
+      const target = inTripView ? tripAudio : audio;
+      if (!target.duration) return;
+      if (!inTripView) hasJumpedToStart = true;
       const rect = progressHit.getBoundingClientRect();
       const clientX = e.touches ? e.touches[0].clientX : e.clientX;
       const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-      audio.currentTime = ratio * audio.duration;
+      target.currentTime = ratio * target.duration;
     }
 
     progressHit.addEventListener("touchstart", seekAudio, { passive: true });
@@ -2422,14 +2470,21 @@
           try {
             if (tripAudio.getAttribute("src") !== TRIP_MUSIC_SRC) tripAudio.src = TRIP_MUSIC_SRC;
             tripAudio.volume = 0.85;
-            tripAudio.play().catch(function () {});
+            const tp = tripAudio.play();
+            if (tp !== undefined) {
+              tp.then(function () { syncAudioUI(true); }).catch(function () { syncAudioUI(false); });
+            }
           } catch (e) {}
-          audioNameEl.textContent = "Música da viagem";
+          audioNameEl.textContent = TRIP_MUSIC_NAME;
         } else {
           audioNameEl.textContent = TRIP_MUSIC_NAME;
         }
         if (!audio.paused) audio.pause();
-        syncAudioUI(false, TRIP_MUSIC_NAME);
+        if (TRIP_MUSIC_SRC) {
+          syncAudioUI(!tripAudio.paused);
+        } else {
+          syncAudioUI(false, TRIP_MUSIC_NAME);
+        }
       } else if (!goingToTrip && inTripView) {
         // Voltando: a música da viagem (se houver) para e a da homenagem retoma.
         inTripView = false;
