@@ -1052,49 +1052,106 @@
     }
 
     .rio-cards {
-      display: flex;
-      flex-direction: column;
-      gap: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
       margin-top: 20px;
     }
 
-    .rio-card {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-      align-items: start;
-      padding-bottom: 26px;
-      border-bottom: 1px solid rgba(154, 186, 168, 0.11);
-      min-width: 0;
-    }
-
-    .rio-card:last-child {
-      border-bottom: 0;
-      padding-bottom: 0;
+    @media (min-width: 560px) {
+      .rio-cards {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (min-width: 768px) {
-      .rio-card {
-        grid-template-columns: 1.12fr 0.88fr;
-        gap: 30px;
-      }
-
-      .rio-card:nth-child(even) {
-        grid-template-columns: 0.88fr 1.12fr;
-      }
-
-      .rio-card:nth-child(even) .rio-visual {
-        order: 2;
-      }
-
-      .rio-card:nth-child(even) .rio-text {
-        order: 1;
+      .rio-cards {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
-    .rio-card.is-date .rio-visual {
+    .rio-tile {
+      cursor: pointer;
+      background: transparent;
+      border: 1px solid transparent;
+      padding: 0;
+      text-align: left;
+      min-width: 0;
+      transition: border-color 0.25s ease;
+    }
+
+    .rio-tile:hover,
+    .rio-tile:focus-visible {
       border-color: var(--ochre-line);
-      background: linear-gradient(160deg, #192922 0%, #121e19 100%);
+      outline: none;
+    }
+
+    .rio-tile-photo {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: #090e0c;
+      border: 1px solid var(--quartz-border);
+    }
+
+    .rio-tile-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(136%) brightness(95%) sepia(10%);
+    }
+
+    .rio-tile.is-date .rio-tile-photo {
+      border-color: var(--ochre-line);
+    }
+
+    .rio-tile-body {
+      padding: 10px 2px 0;
+    }
+
+    .rio-tile-name {
+      font-size: 19px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--parchment);
+    }
+
+    .rio-tile-name .rio-maybe {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      border: 1px solid var(--ochre-line);
+      padding: 3px 7px;
+      margin-left: 8px;
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    .rio-tile-meta {
+      margin-top: 4px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+    }
+
+    .rio-tile-meta b {
+      font-weight: 400;
+      color: var(--ochre-earth);
+    }
+
+    .rio-tile-more {
+      margin-top: 6px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
     }
 
     .rio-visual {
@@ -1344,6 +1401,103 @@
       text-align: center;
       padding: 22px 0 6px;
     }
+
+    /* --- Detalhe do lugar (estilo Airbnb): tela cheia sobre o grid --- */
+    .rio-detail {
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      background: rgba(8, 13, 11, 0.97);
+      overflow-y: auto;
+      display: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .rio-detail.open {
+      display: block;
+    }
+
+    body.rio-detail-open {
+      overflow: hidden;
+    }
+
+    .rio-detail-panel {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: clamp(14px, 4vw, 28px) clamp(16px, 5vw, 32px) clamp(48px, 9vw, 72px);
+    }
+
+    .rio-detail-top {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #080d0b;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--ochre-line);
+      margin-bottom: 20px;
+    }
+
+    .rio-back-btn,
+    .rio-close-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--parchment);
+      background: transparent;
+      border: 1px solid var(--ochre-line);
+      padding: 10px 14px;
+      cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .rio-back-btn:hover,
+    .rio-close-btn:hover {
+      background: var(--ochre-earth);
+      color: #080d0b;
+      border-color: var(--ochre-earth);
+    }
+
+    .rio-detail .rio-visual {
+      margin-bottom: 18px;
+    }
+
+    .rio-thumbs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .rio-thumb {
+      width: 76px;
+      height: 58px;
+      padding: 0;
+      border: 1px solid var(--quartz-border);
+      background: #090e0c;
+      cursor: pointer;
+      overflow: hidden;
+    }
+
+    .rio-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: grayscale(100%) contrast(136%) brightness(95%) sepia(10%);
+    }
+
+    .rio-thumb.active {
+      border-color: var(--ochre-earth);
+    }
+
+    .rio-detail .rio-text {
+      padding: 2px;
+    }
   </style>
 </head>
 <body class="gate-locked">
@@ -1573,6 +1727,11 @@
         <p>Preços e notas foram verificados em dezembro de 2026 e podem mudar até janeiro — alta temporada mexe nos valores de quiosques e buffets. Distâncias são aproximadas, medidas a partir do centro do Recreio; quando eu souber o endereço exato da casa da sua mãe, elas ficam exatas. Lugares sem foto terão a foto enviada depois — nenhum link de imagem foi inventado.</p>
       </div>
     </section>
+
+    <!-- IV • Detalhe do lugar — visão completa, conteúdo injetado por JS -->
+    <div class="rio-detail" id="rio-detail" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)rioCloseDetail()">
+      <div class="rio-detail-panel" id="rio-detail-panel"></div>
+    </div>
     <!-- Encerramento -->
     <footer class="archive-colophon">
       <p>
@@ -1997,7 +2156,8 @@
         quoteSrc: "Tripadvisor",
         hours: "Seg–sex 7h–20h · sáb/dom 8h–18h — confirmar",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t39.30808-6/441528892_18315655450182344_9129418649609912924_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=POZ2hje_DyEQ7kNvwGeGpSS&_nc_oc=AdquMob8eh7ytyidvyzSgkUUeD3RQWW5WyzCt_NSAEe4adda_JGV605vPJA2Jb41lyg&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=WuVI1sOnenc5GlZFeE6Pnw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVZpjb_hHsoP7lCW5ZDG2108inOg1N7ECoOty8P3CCyeg&oe=6B1C615E", "https://scontent-det1-1.cdninstagram.com/v/t39.30808-6/471275506_18343069915182344_4107961720097656287_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=hvS4wD9rpZ0Q7kNvwGm3SbX&_nc_oc=AdopKQkUUcDChqhxQ25fWp-1-jhCQAuPmgFTcxOtZONnroLKIau9Gx2dUdZ15XuSS3A&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=WuVI1sOnenc5GlZFeE6Pnw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQULa_d1Q9OmZqTBFG0E89kf5-dml1-JMYk83ZpYX9D6ag&oe=6B1C801D", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/907782416_1917873369602404_4401640139441813186_n.avif?stp=dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=957871&_nc_ohc=9knqY_3ea4EQ7kNvwEaEXLT&_nc_oc=AdqZw-tjCuHKtcuaoIKOIUMLm1dVRaPt-beodi2xQQ6o5CtnYVR4LZonJmAirsYniqQ&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=WuVI1sOnenc5GlZFeE6Pnw&oh=00_AQX0i8oYhD1ht4-dsqCWlzmuxDxychxhLxhwu4gmQMT71g&oe=6B1C6838", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/661528921_18572038057061622_3366353746102613679_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KRqyZw_E0TUQ7kNvwHMVsZD&_nc_oc=AdqwO7yY1iVPWYunxljh4JrvDnRERuYzZo3suVXdk-XosZcWgyJzeaL2ccditCqgX8Y&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=WuVI1sOnenc5GlZFeE6Pnw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUASG7tsimlOvcuT-neSC8A37ev2D_VCIASWu-Iw7SmbQ&oe=6B1C6EAF"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Empório CR Barra da Tijuca",
         why: "Bistrô e padaria com o melhor custo-benefício de brunch — e a rabanada que dizem ser a melhor do Rio."
       },
@@ -2023,7 +2183,8 @@
         quoteSrc: "Tripadvisor · ago/2026",
         hours: "Buffet sáb, dom e feriados · 8h–11h",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/912171504_18653093305042878_5908384309485996664_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=J-HAC-vabB8Q7kNvwEnNpHl&_nc_oc=AdrPXI1Fgz4fsfvN1ZrATp5B7ud_wUgLmnKPdQ4LGuO_5O5UgzIOAPSJ3hj8QuTNdGQ&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=bdLR2ZqD7wnjWHQWbrG1jg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU69Z8qiIXOLLN0pz2CL2zw-bkOG5gvE8lm9DO8vKpf-g&oe=6B1C5DA4", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/936058395_17972241225214408_7207511330008113379_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=3uIMDTovms8Q7kNvwHNl35T&_nc_oc=AdqSdFJv4LM7Orln-PPip_IRXH55jPX5ofOLLM4a89plE7jY7xjIQOvyodfkGxWbhmE&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=bdLR2ZqD7wnjWHQWbrG1jg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUGd0trcKVcjuev9S3FL-vddITJU1kUPvZGMePZufoxgw&oe=6B1C82CF", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/925333526_18605027593071042_296825098517280326_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=1zfKPLx1GkgQ7kNvwG50RgN&_nc_oc=AdqFwab8GlI2_7tqbS0SVUq7mYlD1N3U4JOphGD6RaUgvLcnl7yS6KA0VT2gFucwewA&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=bdLR2ZqD7wnjWHQWbrG1jg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWj6GAE1ssnXLvAQNkd1IwhxRYLJeYabuyO4ObDG0MFew&oe=6B1C7C6E", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/468291326_581730301207351_4323894790644586634_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=957871&_nc_ohc=AZmqMzeW_GwQ7kNvwG4QBql&_nc_oc=AdoI-omwLbMHzZ8grysLfSwlAmZRvg9pFVLwiN8fktMTLHlk15rXC06GkJWatKSDKIY&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=bdLR2ZqD7wnjWHQWbrG1jg&oh=00_AQXkaQ1fsSZB0LWuQDzzLI8o9cYHH3Y19UQbkgW5rHteAQ&oe=6B1C5599"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Salinas Arte e Sal Recreio",
         why: "O brunch especial da semana, de frente para o mar — o mais caro, por isso cabe uma vez só."
       },
@@ -2075,7 +2236,8 @@
         quoteSrc: "Tripadvisor · set/2023",
         hours: "Todos os dias · 11h30–17h — confirmar",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/629017192_18099270412909733_2089715096681013447_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=9xKzxb1l4xUQ7kNvwH9m5K4&_nc_oc=AdreywNlM6hnpSJfbXY4rNY-XYeW96-uxtNZLCmrizIew0uZ2rp3jOl4sc-6Ok6EhFM&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=kbsqHPIw4imRraherz-ppw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWZ4GXsnMdg-pw_aaQv8OiJ37XPvi2hp_2sz4Psprcw7Q&oe=6B1C6CEF", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/887228058_18285684520295416_6255151223233640305_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=aiLetfsOlrIQ7kNvwEpIXad&_nc_oc=AdoeQYj8Tw0E87BXVx5CcGHlbHp41bKmHTUuXMndzOtklEPPTw26XQRixFIt5cql6o8&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=kbsqHPIw4imRraherz-ppw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXXIVLZAOhgDBETkwBpRYerHW3tfSyteu3lpd2QNKVowg&oe=6B1C64B3", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/913887484_18458172238121282_5113439981952817719_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=_NM3p72JKJcQ7kNvwEfZgw1&_nc_oc=AdrQneqD6CZeAAhVSfx9vKLPJuK0zCZozF1WMDEeG_Ldw9Y-r8JzubyeOv5b1BX6JTE&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=kbsqHPIw4imRraherz-ppw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVGHQNVpqdOUCPi2MMDopz3QVYIvovkytjISfzRvh2tOg&oe=6B1C5035"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Mirante da Prainha Recreio",
         why: "A vista mais bonita do Rio, com moqueca e pastel de siri — ir uma vez, de carro, chegando cedo."
       },
@@ -2088,7 +2250,8 @@
         quoteSrc: "Sabrina L · Tripadvisor, out/2026",
         hours: "Ter–dom 12h–0h · seg 18h–0h",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/624648794_18090767861102125_5960687933526076944_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=1RU1ixFoC7gQ7kNvwFJeanp&_nc_oc=AdrSgkAaD8AHOu7FczdJJRsEjsL8IEjgFZiG5mjpDeSv_THyVSqPnXDGWto3kup0SEo&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU_H8HoUrn8BY1jhrsuurICSpgbwt5XCtqYK7KvUBZHhA&oe=6B1C5F34", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/778624898_18113245303991106_7495023361203413998_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=x5TERV70L8IQ7kNvwEKUVUb&_nc_oc=Adrn8QMaGLDb7ZFJifdKV0c-aYXYvRAgtJe0ah6nWjdLXW9gQ0dhVXNTg58MTMXpA-Y&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWNERaRjQ6NnP2KzbryIFgtx1UZdHhRbinAphxFGN2gkw&oe=6B1C744C", "https://scontent-det1-1.cdninstagram.com/v/t51.75761-15/499788374_18405409726098251_2785055916632542185_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PQsSmXPdD_oQ7kNvwG9gdUg&_nc_oc=Ado2L7HNWDCdgfSY448Ay55Xee4Yuzg_t1Dlw2lZjBOQrbm06c9vLCHSI4gdWNjotNQ&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVoh6UkKAqrdNSt22BtaR-UROec58bYuQJ0LVutLxowLg&oe=6B1C8483", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/359302363_212590031749465_4264342997637942522_n.png?_nc_cat=101&ccb=1-7&_nc_sid=957871&_nc_ohc=FIKYI4gzrJAQ7kNvwENtmKg&_nc_oc=Ado2qql3wK-lckRPCE_ksoqxgOeZqF2UUGZwA9NExxzVj4NnIXLDRTFwcJ6xDtUqQV4&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&oh=00_AQVWAhMiJ1CC-MayIyiAeRA0LRILA4pLUnt9Lv5SBaHONA&oe=6B1C7F59"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Maccherone Restaurante Barra da Tijuca",
         why: "Cantina rústica com vista para o mar — massa fresca, pizza e tiramisù para fechar o dia."
       },
@@ -2101,7 +2264,8 @@
         quoteSrc: "Tripadvisor · jul/2025",
         hours: "Diariamente · 10h–23h",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/620434625_18376623862082140_4534686495692404331_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=103&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=LuKBsqd1o4QQ7kNvwEolMH9&_nc_oc=AdopVpuPP3KK7LqWTF4CiyiwJ9kn8k-640yYCtsPM-giA7t16e-taMzP6_FhWzhmEuI&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=2bZwf91zxXPWphYIPS_A0w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVjZQ5uOuXJro7dBTrAFAxFGkrKr7xFgm7lum_FhCpU8A&oe=6B1C5D00", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/620465524_18376623844082140_5680036990957655413_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=100&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=3cWZUf8jdWEQ7kNvwHjVAyA&_nc_oc=AdrPwCNhFteK9pQT3Puoeugo_pdV6Mf1-TAJ3Nhsw210qk4CfxplBO2sTItwEk2ES-U&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=2bZwf91zxXPWphYIPS_A0w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVeIjKP07nMdyZlsFHXUIGdqMx7I0mCvgv2pXCDICX8ig&oe=6B1C7F7A", "https://dynamic-media.tacdn.com/media/photo-o/26/5b/7b/b7/giuseppe-sq-tudo-que.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/621152943_18091360319083736_5920746939520497588_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=eAbD_hA5hoQQ7kNvwFUoNCx&_nc_oc=AdqXKDYqMlfcOGmJGl7Ji4U2t_z36KmDFqkepkSHwmzO5t6Duni8w0OuHMDLi279zHA&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=2bZwf91zxXPWphYIPS_A0w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWMk9bilPmV4ygwjShNKOQvh2qyw17eh-JQNgANvL8M3Q&oe=6B1C7066"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Giuseppe Square Barra Shopping",
         why: "Seis cozinhas num lugar só — cada um pede o que quer, sem discussão, dentro do shopping."
       },
@@ -2114,7 +2278,8 @@
         quoteSrc: "Tripadvisor · nov/2026",
         hours: "Dom–qui 11h30–22h · sex–sáb 11h30–23h",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: "https://cocobambu.com/web/image/15709-507896e1/CB-BR-INSTI-787-01-25-%20GALV%C3%83O%20-%20INSTITUCIONAL%20-%20BANNER%20SITE%20-%20HORIZONTAL.png", photoCredit: "Foto: site oficial do Coco Bambu",
+        photo: "https://cocobambu.com/web/image/15709-507896e1/CB-BR-INSTI-787-01-25-%20GALV%C3%83O%20-%20INSTITUCIONAL%20-%20BANNER%20SITE%20-%20HORIZONTAL.png",        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/810996462_18122781566480822_5486122957416312797_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=J-F7H_HjKusQ7kNvwHvR4lU&_nc_oc=Ado98LHRZpgh1nofatQRbsxL5AuxUK4gm9WFW-FaZc9476gnSkF67sVIMtlnNcUycxs&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=iKqABf2yzbsKuCg0OcQLkg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUJsbeWPR5Dki5fDgS8s0zA-IqMpHMZ3Za56b5GImND3Q&oe=6B1C8071", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/817748789_18122779811480822_4673718287946212280_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=WbgJrYbhmTEQ7kNvwG5naU8&_nc_oc=AdoNFt-G59XTLw86-6Piy80BWOmlS__yW0D3oHYtRQF5lQv1qUDYnpWSHzQ6QOZXTpg&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=iKqABf2yzbsKuCg0OcQLkg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUCJ9aicQYd95HoxEnZ5xHGiLUdoB7zCgCxQ8RGdVIjUQ&oe=6B1C7081", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/525875143_18520730620004697_7847362853627062084_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fNg_JaQ73ugQ7kNvwEhF39D&_nc_oc=Adqru3LbtnKTNC9PHaT73t8Y2DUW2XGEUa5OSKXi9Hcvcu1sLnhFHG0bfbggY9o4aMM&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=iKqABf2yzbsKuCg0OcQLkg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQW6wIGy2i3flQft-dBxke95TEdSFSEZOfZr4HBQmnG3KQ&oe=6B1C763E", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/927122305_18660764458056113_5362313153830062844_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=lGZ1lxTqHRcQ7kNvwEIYRfF&_nc_oc=AdrzCHyf2eVIukhU0ui-HIgRCkCWsw0fLV9Bipk261RrRJmpy9x1GsQGodCucDpjQNU&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=iKqABf2yzbsKuCg0OcQLkg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUguU3xjJLSI5HDM3IkhhjZFSr2epjhfz8bkKOLJ2uIjA&oe=6B1C7728"],
+ photoCredit: "Foto: site oficial do Coco Bambu",
         mapsQuery: "Coco Bambu Recreio Shopping",
         why: "O único jantar verificado dentro do Recreio — frutos do mar para dividir, música ao vivo e happy hour."
       },
@@ -2153,7 +2318,8 @@
         quoteSrc: "Tripadvisor · fev/2025",
         hours: "Seg–qui 12h–23h · sex–sáb 12h–0h · dom 12h–18h — confirmar domingo",
         family: false, vista: false, dateNight: true, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/703414573_18468415618103887_4781195439703168563_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=105&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=MrLpMwJiwVoQ7kNvwGV0NHh&_nc_oc=AdqP0B23iNOaypx_5XSWBuzU2slVeHNFbY-Zmr1dL6QReGtcx0kstlF_7IqgKouRAgY&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=1IylGu5mlZ3Fny0fg6zWTA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVztho4xdmZ_qwASQTg1aqtjYo17094hzdrL4gN4_EnyA&oe=6B1C4D19", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/757507263_18482430970103887_4099813639043235204_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=52bkw1CA9nIQ7kNvwHpXPf6&_nc_oc=AdoT6bad9DaPFZbN9mZNelMQTCFC8ViwKA55nH0c5Ii7eMH-jyVSmtl4x7XUWK5W0bk&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=1IylGu5mlZ3Fny0fg6zWTA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXgIGWqcEI3kthFCNEkchatHUfQpNnpZmmTYc6J1lSFjA&oe=6B1C708A", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/795462857_18490509559103887_7221616757982402145_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=uiLmvEWovgIQ7kNvwEwFYLB&_nc_oc=Adqx96ojX0liXgj5qpvSuixSSyUtoew5mryRx81tduBm4uwh3iaziZZq8gj4tCVYJ58&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=1IylGu5mlZ3Fny0fg6zWTA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWHQ1fskEtiGb0MOSCVwYHnXw4mMMEtYryaBuUQALyqSw&oe=6B1C5D51", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/911550188_1769623525165017_6899209295976175048_n.avif?stp=dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=957871&_nc_ohc=iuH9lyzkr5sQ7kNvwGM6bq3&_nc_oc=AdpufE-TPF2ZRYqXNKjsNtfJ9qnPbFfYMJbGJ8dABjEKPgtj_QmSj5JPhElrFYzPoLo&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=1IylGu5mlZ3Fny0fg6zWTA&oh=00_AQX_J6KC8n7iYUOBv_X73cWHUowHf9XpRHMMtWvU66jd8g&oe=6B1C5FA4"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Gabbiano Ristorante Barra Garden",
         why: "Italiano romântico, carta de vinhos premiada — o date clássico, de varanda e massa fresca."
       },
@@ -2166,7 +2332,8 @@
         quoteSrc: "Google · via WanderBoat",
         hours: "Dom–qui 11h30–0h · sex–sáb 11h30–2h",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/858999189_3254632981404307_2836789375959561527_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=8c4ec0&_nc_ohc=6b-lrHBAGMgQ7kNvwHlwa-y&_nc_oc=Adp68G-Rvu9z0z6kJKgkdjGWwzsJ9VWIDrXSao1k46iZKkHAxy-8_L6poNkoudMAuZI&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=uEs6pIE2Q8xdc2ssnqJwrQ&oh=00_AQUWieDTm0ML6iaOq9vNIsElp5d8Mmq5QRfu_mMnwk95EA&oe=6B1C546A", "https://scontent-det1-1.cdninstagram.com/v/t39.30808-6/668815411_10231932867961707_5354185621722600000_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=p8L1KSfnISUQ7kNvwEDmL5_&_nc_oc=AdorciN25vkLs2IGgsjXq_5ulWLp4OHn2njP3vzgKQ1v1dCXWucmKT3JNNIKnGgrBws&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=uEs6pIE2Q8xdc2ssnqJwrQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUhGBxx1A_l0yLVjG96UZL_WCzXZFUV6-XNlaM0895RJA&oe=6B1C812F", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/480483554_3569426643187762_2023695710564176754_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=957871&_nc_ohc=JADkmvOmYhIQ7kNvwG7w8Nt&_nc_oc=AdpeME4-M7oAROFudzCjN1npdKBxyXMbyiIUSO8i8CovB_DrawW6MiaI4elApWX3iWY&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=uEs6pIE2Q8xdc2ssnqJwrQ&oh=00_AQUA4C6l5cX-nOKYXPRAt9CJtJJ3_Lw7QkJLV55paCqIYw&oe=6B1C6EFD", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/872002060_18643801894042099_5659008517457375649_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=K-7faSVglIQQ7kNvwE8eI8K&_nc_oc=Adox3Z7oh7-Ssf-Pn2NderWzlFO7TlokNYtG-UtRirwnvf-oBnPyHDv0l8C075jcfog&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=uEs6pIE2Q8xdc2ssnqJwrQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXp8InjY6QaOMEFzKTJC7DTG49hWJ2qExDRq2WGtmnkmg&oe=6B1C5262"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "R21 Bar Restaurante Recreio",
         why: "O melhor custo-benefício de bar boêmio — chope gelado, camarão elogiado e música ao vivo sem compromisso."
       },
@@ -2179,7 +2346,8 @@
         quoteSrc: "Marcio · Tripadvisor, ago/2024",
         hours: "Dom–qui 12h–01h · sex–sáb 12h–03h · samba qui–dom",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/742713452_18599009947005960_2406804487366426782_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=hc9pzEc5vy0Q7kNvwGtR2XZ&_nc_oc=AdovIbVbAZGtC6kOAOephmj1uz1ueRjQbZc0SLgUkqRjSJ_MhStGIwwnvxLNSxRSAcw&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=6RxgMbnUu0rqMbp-kBX5XA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWR_BWP7RRDsIb_SS2GMKg2KPquDhLUsbrKXOWwgpr3RQ&oe=6B1C7885", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/670402136_17889278358464933_1650171084509847671_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=z4xJh7YKejkQ7kNvwFGtqSv&_nc_oc=AdpA1MAwcfC8g5a0Jgwt6jpeBcMxYRNknabulYjFGrZ1nkv5BEI-7TmTG9qDiC5h8ek&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=6RxgMbnUu0rqMbp-kBX5XA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQW2Pez9UIVMY45wWzrKA3MpQ_3fNwwoYHujLVcLELd8ug&oe=6B1C7A02", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/625644558_18067212482232879_4281145990487559909_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=jZG1s9LqSu8Q7kNvwHS0oN2&_nc_oc=Ado7M4m_HwouEmPpDXkVsi8bnCnHJHHjW3bY_gbeykm5eZ5FHPDVCVtLvIXFB2U-0ks&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=6RxgMbnUu0rqMbp-kBX5XA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXEboCz4RkytbUdcWzqA6UhcB0vLGtEwGn1muiJEtowvA&oe=6B1C6A1A", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/477005932_1049530713886287_6054905269360221587_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=957871&_nc_ohc=r12b6YpptkkQ7kNvwF19xdZ&_nc_oc=AdoGapKFODPUAWOA4rNxsY6-9rXLC5QB9M--r90U6omOf62eNGBeZ_qaCQyLn4Hcud0&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=6RxgMbnUu0rqMbp-kBX5XA&oh=00_AQUro1LNLS2BF67JSqmb1_RX6pzgH8JcYEmz9On9HZs1OA&oe=6B1C7F66"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Bar do Oswaldo Joá Barra da Tijuca",
         why: "Bar desde 1946 — batida, linguiça mineira e roda de samba. De dia, tranquilo com a família; à noite, festa."
       },
@@ -2192,7 +2360,8 @@
         quoteSrc: "Vinicius M. · Google Maps",
         hours: "Todos os dias · 11h30–23h",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/630084550_17911716816313860_2330401204944374764_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Hu2ssko5LggQ7kNvwFW-bwW&_nc_oc=AdodPZZEEUJs_EKcCc4wwj3x7JSRTC1DY5TQJ9sd55C-MqqGKsaeiiKO-Zsje9Cj3Cc&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=uRXVGdHv2FQ8RLLGUTnCIQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVIQcnTpmmOD8EoHYk1LiBpWxVPcFxdtso-9jnoHCdQYg&oe=6B1C6337", "https://dynamic-media.tacdn.com/media/photo-o/2a/b5/cd/4b/caption.jpg", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/444920327_122109947120319329_2995792498049141792_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=eed8e3&_nc_ohc=vRFq0grhuo0Q7kNvwF_8pOr&_nc_oc=AdpvZ4EtGzKxxLQR0TrMMFdThvYO26LT-wTPzyR44N3tfP6F5QyQ7X-vOfPi5gXX-VQ&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=uRXVGdHv2FQ8RLLGUTnCIQ&oh=00_AQVWEWeFASuInPF4_1_0IW10VAKl_qODBuJYiqd0m87ylQ&oe=6B1C56DF", "https://dynamic-media.tacdn.com/media/photo-o/30/ae/14/e7/caption.jpg"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Boteco Princesa Rio Design Barra",
         why: "Boteco clássico dentro do shopping — conforto, segurança e petisco para compartilhar."
       },
@@ -2205,7 +2374,8 @@
         quoteSrc: "Patricia B. · Tripadvisor, fev/2026",
         hours: "Horários não encontrados — confirmar · música ao vivo qui–sáb",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/937047496_18403545172205322_4765104005907045524_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=pdUAGoIJPIgQ7kNvwHFeST8&_nc_oc=Ado0uFWUKHz9JmMGTNEi6Kc7Cf2cfyO244dpdJjf-I47XzSwwLj-z2szkcogHFW-F0s&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=oEQerAwKZkVxD7-rPSX1Kg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXCLsLiqVvrSX1bvDnZh2nMCASJGbeC_yN8Pj5bAIgviA&oe=6B1C72A5", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/937095848_18403545148205322_6625002561390866653_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=Q_EvYrp5Cz8Q7kNvwE17O1v&_nc_oc=AdoUCQliK04OsZysRRlXiW3-3Wkjp_7LVyOqVmFtcJrYIPGNyVId3SkAwXJYNpEYGJA&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=oEQerAwKZkVxD7-rPSX1Kg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXS__XMEi9SE7H3CyRV-ZhAJarO_to-wS0aeMS_oJcn_Q&oe=6B1C4EA2", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/937522497_18648803527030695_7076489487877926522_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=836ukXobAHkQ7kNvwHGkA1E&_nc_oc=Adr0O4A_a0d75mLaJvbR-N8zU2izQhPGsj7zE95rQCLQNNo5EwXHiwX5otnLW3pk-ZU&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=oEQerAwKZkVxD7-rPSX1Kg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXrOhPdnod24aBjQv6-P_6M48uuZPil86EMU60wBg0p-A&oe=6B1C7E6C", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/935001679_18648803536030695_4088410115406106719_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KMUpkQDzhgUQ7kNvwH6JoG7&_nc_oc=AdrMn5aq_dumjGfZG3MDUF6TVwWX9ZNNYe_VJIkoKJ3qnwEiTW7qDialU_eE7DvyFao&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=oEQerAwKZkVxD7-rPSX1Kg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUwUwiSN3FZvHz3Z3AdqVwSe3t05L6CLLRzfweP01vjYQ&oe=6B1C6D61"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Pato com Laranja Barra da Tijuca",
         why: "Listening bar na Av. do Pepê — drink autoral, empanada de pato confit e o melhor Aperol, segundo quem foi."
       },
@@ -2270,7 +2440,8 @@
         quoteSrc: "Tripadvisor · out/2026",
         hours: "Seg–qui 9h–19h · sex–dom 9h–20h — confirmar",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/937841949_18103694183659466_7945446584705534385_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=105&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=3TvkO40LkeoQ7kNvwFxPSCT&_nc_oc=Ado5-dDJ2CNx0l8d8BwFT4nHTY5SD0gNxBCvsOVwUxtMfdO3Q00ZUmEwpLCNY7Qui1g&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=M1xadg4ZT8FbVBBGtUR2yQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQW3qu_2nieDF1HYb3MQzvFQBcW1IprGPOlcIrsS9xWWEQ&oe=6B1C6BF1", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/828677812_18215195890347831_7150444126753199775_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=lNI1PhW9oUcQ7kNvwEyRf9h&_nc_oc=Adq_ia4JYxZjaqgirEiM5dkFHvbU-JXYcmu7PnnToDHm_25CaqNijRa6_zLEBI8bZPI&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=M1xadg4ZT8FbVBBGtUR2yQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXNRJttK1NzPbA_C6KriIJzD3heEC5di0FgpssHslP1kA&oe=6B1C6682", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/923073782_18656234536027868_7289243559154073937_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=4a1CRgFSxaMQ7kNvwGWUoir&_nc_oc=Adoqy0cOVp7rePM1g2w7YxRZZu7TYPYDWNVLDN7ZT5DG-YSqA8DoPEVxBQwJiMPwhLk&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=M1xadg4ZT8FbVBBGtUR2yQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV541ShvyW-VtC34XKqwQ8GXHGrwlhasSqSQZPdYx1S5w&oe=6B1C7FAF"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Clássico Beach Club Recreio",
         why: "O quiosque com estrutura de beach club — sem entrada e sem consumo mínimo, para passar o dia com a família."
       },
@@ -2283,7 +2454,8 @@
         quoteSrc: "Tripadvisor · jun/2026",
         hours: "Ter–dom 8h–20h — fontes divergem, confirmar",
         family: true, vista: true, dateNight: false, maybe: true,
-        photo: "https://www.touristmaker.com/wp-content/uploads/2026/02/Pedra-da-Gavea-and-Sao-Conrado-Rio-de-Janeiro-2048x1364.jpg", photoCredit: "Foto: Touristmaker",
+        photo: "https://www.touristmaker.com/wp-content/uploads/2026/02/Pedra-da-Gavea-and-Sao-Conrado-Rio-de-Janeiro-2048x1364.jpg",        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/884422821_18641000113057467_404189254006018665_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=104&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=3Y3llVmd1ekQ7kNvwH3K6pU&_nc_oc=AdrWqBfzAYDAXpWLjJ_H5_vmEt5RVtZi19m7CmDKpBSzR0E-0whQ2KthLqBZAqP80Hk&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=-CC4aX6e-ZQq3PuF5vKcdw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXe8vZl62DHNBo1biP8jNMNmOzyT-RK8PaMNzH12aVeUw&oe=6B1C57E0", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/691230880_18584922880038592_5930101592865300454_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=110&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=3yiRLX7gNL8Q7kNvwFFAK3U&_nc_oc=AdocLZjLd1tkotQ2malqnVVC5ABLm_x3_yiJJyzWHuuW9qObCrntXKlAYST6aeLD1Wg&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=-CC4aX6e-ZQq3PuF5vKcdw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU_0wLCgqJoPlXuhBl0N-zhz0wYJ2dzeDXX9OCAA-B4ww&oe=6B1C67E6", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/861592107_18642296860044840_746571800624790810_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tq_Li_aIV5MQ7kNvwHBiTUS&_nc_oc=Adpl2aqNqg684LJ4_8g37I3plkd_RJFQdPQbCac0-RLIK0UVulKR3WxtS20_Yhy8tkY&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=-CC4aX6e-ZQq3PuF5vKcdw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXryccUWkhRRZrSiFADRg_txNolvcysAjo7FZtKVibeqQ&oe=6B1C5B3F"],
+ photoCredit: "Foto: Touristmaker",
         mapsQuery: "MUSA São Conrado Rio de Janeiro",
         why: "O quiosque branco na beira da praia, com a Pedra da Gávea ao fundo — sentar, tomar um suco e ver as asas-delta pousando."
       },
@@ -2309,7 +2481,8 @@
         quoteSrc: "Tripadvisor · dez/2024",
         hours: "Aberto sempre · melhor no pôr do sol",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: null, photoCredit: "",
+        photo: null,        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/889841793_18080359886744074_1348804000370783095_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=rnRdmGmhdqcQ7kNvwHuBcGJ&_nc_oc=AdoJzc8B5bUZr4oopOMyKFG6fyLTNVsn6vFKILZq_FyI820GuagM-PhRNu1I8hj50Vs&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=8aGxa2S0d-kzAb9hhKhYGg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVo1iC7ZzF9cCMN6mvQ8SnH0YJq3-ZQkNK_VcKuTNzdFA&oe=6B1C6D3E", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/924345759_18649439932050463_6191132973105326510_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=6NonvbLFyt4Q7kNvwH7fRzt&_nc_oc=Adr-okoo0I6WpVIvqchpbhDe-coJqoERrlE3bCN03otugJVIHMzUFT1lWqihG7YPvMM&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=8aGxa2S0d-kzAb9hhKhYGg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVTyhjlerkb0lNi3dlr8HKzaqnI4OMBMtVR2YMXc1AEcw&oe=6B1C4FA1", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/902825621_18350941069248196_1897714789958453716_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=NRtnf18hTjUQ7kNvwE2rnS4&_nc_oc=Ado4E-MMzEZ2sG7aATApZgyTPB1i6Ss-e2B5Vsp25hswGbb19GATHwP-RmJZvbtIe9o&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=8aGxa2S0d-kzAb9hhKhYGg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV4UitaPeKqdLAgb4euYYq11k6i7xB-L50SiGFdh4p0KQ&oe=6B1C724A"],
+ photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Quebra-Mar Barra da Tijuca",
         why: "Píer plano sobre o mar, vista de 360° — o spot de foto mais acessível da lista, com a sua mãe junto."
       }
@@ -2319,11 +2492,46 @@
       return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
     }
 
-    function rioCardHTML(p, catId) {
+    function rioTilePhoto(p) {
+      return p.photo || (p.photos && p.photos[0]) || null;
+    }
+
+    function rioTileHTML(p) {
       const distText = p.dist === 0 ? "Na base · 0 km" : ("~" + String(p.dist).replace(".", ",") + " km · aprox.");
-      const visual = p.photo
-        ? '<div class="rio-viewport"><img src="' + rioEscape(p.photo) + '" alt="Foto de ' + rioEscape(p.name) + '" loading="lazy" /></div>'
-        : '<div class="rio-viewport"><div class="rio-photo-missing"><em>Foto do local</em><span>A caminho — será enviada depois</span></div></div>';
+      const mainPhoto = rioTilePhoto(p);
+      const visual = mainPhoto
+        ? '<div class="rio-tile-photo"><img src="' + rioEscape(mainPhoto) + '" alt="Foto de ' + rioEscape(p.name) + '" loading="lazy" onerror="rioPhotoFallback(this)" /></div>'
+        : '<div class="rio-tile-photo"><div class="rio-photo-missing"><em>Foto do local</em><span>A caminho — será enviada depois</span></div></div>';
+      return '' +
+        '<article class="rio-tile' + (p.dateNight ? ' is-date' : '') + '" data-place="' + p.id + '" data-band="' + p.band + '" data-dist="' + p.dist + '" data-family="' + (p.family ? '1' : '0') + '" data-vista="' + (p.vista ? '1' : '0') + '" data-date="' + (p.dateNight ? '1' : '0') + '" role="button" tabindex="0" aria-label="Ver detalhes de ' + rioEscape(p.name) + '" onclick="rioOpenDetail(\'' + p.id + '\', this)" onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();rioOpenDetail(\'' + p.id + '\', this);}">'
+        +
+          visual +
+          '<div class="rio-tile-body">' +
+            '<h4 class="rio-tile-name">' + rioEscape(p.name) + (p.maybe ? '<span class="rio-maybe">Talvez</span>' : '') + '</h4>' +
+            '<div class="rio-tile-meta"><span>' + rioEscape(p.area) + '</span> · <span><b>' + distText + '</b></span></div>' +
+            '<div class="rio-tile-more">Ver detalhes →</div>' +
+          '</div>' +
+        '</article>';
+    }
+
+    function rioDetailGallery(p) {
+      const gallery = [];
+      if (p.photo) gallery.push(p.photo);
+      (p.photos || []).forEach(function (u) { if (gallery.indexOf(u) === -1) gallery.push(u); });
+      if (!gallery.length) {
+        return '<div class="rio-visual"><div class="rio-viewport"><div class="rio-photo-missing"><em>Foto do local</em><span>A caminho — será enviada depois</span></div></div></div>';
+      }
+      const thumbs = gallery.length > 1
+        ? '<div class="rio-thumbs">' + gallery.map(function (u, i) {
+            return '<button class="rio-thumb' + (i === 0 ? ' active' : '') + '" type="button" data-idx="' + i + '" data-full="' + rioEscape(u) + '" aria-label="Ver foto ' + (i + 1) + ' de ' + gallery.length + '" onclick="rioSwapPhoto(this)"><img src="' + rioEscape(u) + '" alt="Foto ' + (i + 1) + ' de ' + rioEscape(p.name) + '" loading="lazy" onerror="this.style.display=\'none\'" /></button>';
+          }).join('') + '</div>'
+        : '';
+      return '<div class="rio-visual"><div class="rio-viewport"><img id="rio-detail-img" src="' + rioEscape(gallery[0]) + '" alt="Foto de ' + rioEscape(p.name) + '" onerror="rioPhotoFallback(this)" /></div>' +
+        '<div class="rio-visual-bar"><span id="rio-photo-counter">Foto 1 de ' + gallery.length + '</span><span class="rio-price-band">' + rioEscape(p.band) + '</span></div>' + thumbs + '</div>';
+    }
+
+    function rioDetailHTML(p) {
+      const distText = p.dist === 0 ? "Na base · 0 km" : ("~" + String(p.dist).replace(".", ",") + " km · aprox.");
       const tags = [];
       if (p.family) tags.push('<span class="rio-tag hot">Com a família</span>');
       if (p.vista) tags.push('<span class="rio-tag">Vista</span>');
@@ -2331,20 +2539,70 @@
       if (p.maybe) tags.push('<span class="rio-tag hot">Talvez</span>');
       tags.push('<span class="rio-tag">' + rioEscape(p.area) + '</span>');
       return '' +
-        '<article class="rio-card' + (p.dateNight ? ' is-date' : '') + '" data-band="' + p.band + '" data-dist="' + p.dist + '" data-family="' + (p.family ? '1' : '0') + '" data-vista="' + (p.vista ? '1' : '0') + '" data-date="' + (p.dateNight ? '1' : '0') + '">' +
-          '<div class="rio-visual">' + visual +
-            '<div class="rio-visual-bar"><span>' + rioEscape(p.area) + ' · ' + distText + '</span><span class="rio-price-band">' + rioEscape(p.band) + '</span></div>' +
-          '</div>' +
-          '<div class="rio-text">' +
-            '<h4 class="rio-name">' + rioEscape(p.name) + (p.maybe ? '<span class="rio-maybe">Talvez</span>' : '') + '</h4>' +
-            '<div class="rio-meta"><span>Nota <b>' + rioEscape(p.rating) + '</b></span><span>Preço <b>' + rioEscape(p.price) + '</b></span><span>Distância <b>' + distText + '</b></span><span>' + rioEscape(p.hours) + '</span></div>' +
-            '<p class="rio-why">' + rioEscape(p.why) + '</p>' +
-            '<p class="rio-address">' + rioEscape(p.address) + '</p>' +
-            '<p class="rio-quote">“' + rioEscape(p.quote) + '”<span>' + rioEscape(p.quoteSrc) + ' · ' + rioEscape(p.ratingSrc) + '</span></p>' +
-            '<div class="rio-tags">' + tags.join('') + '</div>' +
-            '<a class="rio-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.mapsQuery) + '" target="_blank" rel="noopener">Abrir no mapa →</a>' +
-          '</div>' +
-        '</article>';
+        '<div class="rio-detail-top">' +
+          '<button class="rio-back-btn" id="rio-detail-back" type="button" onclick="rioCloseDetail()">← Voltar às escolhas</button>' +
+          '<button class="rio-close-btn" type="button" onclick="rioCloseDetail()" aria-label="Fechar detalhes">Fechar ✕</button>' +
+        '</div>' +
+        rioDetailGallery(p) +
+        '<div class="rio-text">' +
+          '<h4 class="rio-name">' + rioEscape(p.name) + (p.maybe ? '<span class="rio-maybe">Talvez</span>' : '') + '</h4>' +
+          '<div class="rio-meta"><span>Nota <b>' + rioEscape(p.rating) + '</b></span><span>Preço <b>' + rioEscape(p.price) + '</b></span><span>Distância <b>' + distText + '</b></span><span>' + rioEscape(p.hours) + '</span></div>' +
+          '<p class="rio-why">' + rioEscape(p.why) + '</p>' +
+          '<p class="rio-address">' + rioEscape(p.address) + '</p>' +
+          '<p class="rio-quote">“' + rioEscape(p.quote) + '”<span>' + rioEscape(p.quoteSrc) + ' · ' + rioEscape(p.ratingSrc) + '</span></p>' +
+          '<div class="rio-tags">' + tags.join('') + '</div>' +
+          '<a class="rio-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.mapsQuery) + '" target="_blank" rel="noopener">Abrir no mapa →</a>' +
+          (p.photoCredit ? '<p class="rio-address" style="margin-top:10px;">' + rioEscape(p.photoCredit) + '</p>' : '') +
+        '</div>';
+    }
+
+    function rioPhotoFallback(img) {
+      const vp = img.closest(".rio-viewport, .rio-tile-photo");
+      if (vp) vp.innerHTML = '<div class="rio-photo-missing"><em>Foto do local</em><span>A caminho — será enviada depois</span></div>';
+    }
+
+    function rioSwapPhoto(thumb) {
+      const src = thumb.getAttribute("data-full");
+      const img = document.getElementById("rio-detail-img");
+      if (!src || !img) return;
+      img.src = src;
+      document.querySelectorAll("#rio-detail .rio-thumb").forEach(function (t) { t.classList.remove("active"); });
+      thumb.classList.add("active");
+      const counter = document.getElementById("rio-photo-counter");
+      const total = document.querySelectorAll("#rio-detail .rio-thumb").length;
+      if (counter && total) counter.textContent = "Foto " + (parseInt(thumb.getAttribute("data-idx"), 10) + 1) + " de " + total;
+    }
+
+    let rioSavedScroll = 0;
+    let rioLastTile = null;
+
+    function rioOpenDetail(id, tileEl) {
+      const p = rioPlaces.find(function (x) { return x.id === id; });
+      if (!p) return;
+      rioSavedScroll = window.scrollY || document.documentElement.scrollTop || 0;
+      rioLastTile = tileEl || null;
+      const panel = document.getElementById("rio-detail-panel");
+      const overlay = document.getElementById("rio-detail");
+      if (!panel || !overlay) return;
+      panel.innerHTML = rioDetailHTML(p);
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.classList.add("rio-detail-open");
+      overlay.scrollTop = 0;
+      const back = document.getElementById("rio-detail-back");
+      if (back) back.focus();
+    }
+
+    function rioCloseDetail() {
+      const overlay = document.getElementById("rio-detail");
+      const panel = document.getElementById("rio-detail-panel");
+      if (!overlay) return;
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.classList.remove("rio-detail-open");
+      if (panel) panel.innerHTML = "";
+      window.scrollTo(0, rioSavedScroll);
+      if (rioLastTile && rioLastTile.focus) rioLastTile.focus();
     }
 
     function rioRender() {
@@ -2358,7 +2616,7 @@
         section.className = "rio-cat";
         section.setAttribute("data-cat", cat.id);
         let html = '<span class="rio-cat-code">' + rioEscape(cat.code) + '</span><h3>' + rioEscape(cat.title) + '</h3><p class="rio-cat-note">' + rioEscape(cat.note) + '</p><div class="rio-cards">';
-        items.forEach(function (p) { html += rioCardHTML(p, cat.id); });
+        items.forEach(function (p) { html += rioTileHTML(p); });
         html += '</div>';
         section.innerHTML = html;
         if (cat.id === "date") {
@@ -2371,7 +2629,7 @@
 
     function rioApplyFilter(filter) {
       let visible = 0;
-      document.querySelectorAll("#rio-guide .rio-card").forEach(function (card) {
+      document.querySelectorAll("#rio-guide .rio-tile").forEach(function (card) {
         let show = true;
         if (filter === "barato") show = card.dataset.band === "$";
         else if (filter === "especial") show = card.dataset.band === "$$$";
@@ -2383,7 +2641,7 @@
         if (show) visible++;
       });
       document.querySelectorAll("#rio-guide .rio-cat").forEach(function (cat) {
-        const anyVisible = Array.prototype.some.call(cat.querySelectorAll(".rio-card"), function (c) { return c.style.display !== "none"; });
+        const anyVisible = Array.prototype.some.call(cat.querySelectorAll(".rio-tile"), function (c) { return c.style.display !== "none"; });
         cat.style.display = anyVisible ? "" : "none";
       });
       const empty = document.getElementById("rio-empty");
@@ -2399,6 +2657,13 @@
     });
 
     rioRender();
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        const overlay = document.getElementById("rio-detail");
+        if (overlay && overlay.classList.contains("open")) rioCloseDetail();
+      }
+    });
   </script>
 </body>
 </html>
