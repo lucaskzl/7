@@ -1887,6 +1887,106 @@
     .audio-progress-track {
       border-radius: 999px;
     }
+    /* ==================== 11. CONTAGEM COM A LUA — NOSSO RIO ==================== */
+    /* Reaproveita o estilo do contador da monografia (.realtime-grid,
+       .time-unit, .time-value, .time-name, .realtime-label). */
+    .rio-lua {
+      margin-top: 26px;
+      padding: clamp(22px, 5vw, 32px) clamp(16px, 4vw, 28px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
+      -webkit-backdrop-filter: blur(18px) saturate(140%);
+      backdrop-filter: blur(18px) saturate(140%);
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      border-radius: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+    }
+
+    @media (min-width: 720px) {
+      .rio-lua {
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(28px, 5vw, 48px);
+        text-align: left;
+      }
+    }
+
+    .rio-lua-moon {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+
+    .rio-lua-moon svg {
+      width: clamp(104px, 30vw, 132px);
+      height: auto;
+      filter: drop-shadow(0 0 16px rgba(184, 146, 94, 0.35));
+    }
+
+    .rio-lua-phase {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+    }
+
+    .rio-lua-count {
+      flex: 1 1 auto;
+      min-width: 0;
+      max-width: 460px;
+      width: 100%;
+    }
+
+    .rio-lua-count .realtime-grid {
+      max-width: 440px;
+    }
+
+    .rio-lua-arc {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      color: var(--parchment-muted);
+      margin-top: 14px;
+      line-height: 1.7;
+    }
+
+    .rio-lua-after {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: clamp(19px, 4.5vw, 22px);
+      color: var(--parchment);
+      margin-top: 6px;
+    }
+
+    /* Rótulo discreto do capítulo — camada de navegação (I / II). */
+    .view-chapter {
+      display: block;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      margin-bottom: 20px;
+    }
+
+    .glass-chapter {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 2.2px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      display: block;
+      margin-bottom: 16px;
+    }
+
   </style>
 </head>
 <body class="gate-locked">
@@ -1948,6 +2048,7 @@
       </header>
       <div class="home-cards">
         <article class="glass-card" role="button" tabindex="0" aria-label="Abrir a homenagem" onclick="showView('homenagem')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('homenagem');}">
+          <span class="glass-chapter">Capítulo I</span>
           <div class="glass-icon" aria-hidden="true">
             <svg width="34" height="34" viewBox="0 0 36 36">
               <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="1"/>
@@ -1961,6 +2062,7 @@
           <span class="glass-cta">Abrir →</span>
         </article>
         <article class="glass-card" role="button" tabindex="0" aria-label="Abrir o guia da viagem" onclick="showView('rio')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('rio');}">
+          <span class="glass-chapter">Capítulo II</span>
           <div class="glass-icon" aria-hidden="true">
             <svg width="34" height="34" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <path d="M3 12 q4.5 -5 9 0 t9 0 t9 0"/>
@@ -1981,6 +2083,8 @@
     <!-- A HOMENAGEM — tudo o que já existia -->
     <div class="site-view" id="view-homenagem" hidden>
       <button class="view-back" type="button" onclick="goHome()">← Voltar ao início</button>
+
+    <span class="view-chapter">I · A Homenagem</span>
 
     <header class="archive-header">
       <h2 class="archive-title">O que o tempo <em>não apaga</em></h2>
@@ -2084,6 +2188,8 @@
     <div class="site-view" id="view-rio" hidden>
       <button class="view-back" type="button" onclick="goHome()">← Voltar ao início</button>
 
+    <span class="view-chapter">II · Nosso Rio</span>
+
     <!-- IV • NOSSO RIO — guia de descanso e rolê boêmio, 15 a 22 de janeiro de 2027 -->
     <section class="rio-guide" id="rio-guide">
     <div class="rio-guide-head">
@@ -2128,6 +2234,40 @@
         </div>
       </div>
     </div>
+    <!-- Contagem com a lua real — fase de hoje + regressiva para a ida -->
+    <div class="rio-lua" id="rio-lua">
+      <div class="rio-lua-moon">
+        <svg id="lua-svg" width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="Fase atual da lua">
+          <circle cx="66" cy="66" r="62" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+          <path id="lua-fase-path" d="" fill="#e8e2d7" opacity="0.92"/>
+        </svg>
+        <span class="rio-lua-phase" id="lua-fase-nome">—</span>
+      </div>
+      <div class="rio-lua-count">
+        <span class="realtime-label" id="lua-count-label">Faltam para o Rio</span>
+        <div class="realtime-grid" id="lua-count-grid">
+          <div class="time-unit">
+            <span class="time-value" id="lua-days">---</span>
+            <span class="time-name">Dias</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="lua-hours">--</span>
+            <span class="time-name">Horas</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="lua-minutes">--</span>
+            <span class="time-name">Min</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="lua-seconds">--</span>
+            <span class="time-name">Seg</span>
+          </div>
+        </div>
+        <p class="rio-lua-arc" id="lua-count-arc">Na ida, quarto crescente · na volta, lua cheia — a superlua do Lobo.</p>
+        <p class="rio-lua-after" id="lua-count-after" hidden>Até a próxima lua.</p>
+      </div>
+    </div>
+
     <div class="rio-guide-body">
 
       <!-- Mapa da região -->
@@ -2408,6 +2548,81 @@
 
     updateRealtimeCounter();
     setInterval(updateRealtimeCounter, 1000);
+    // ==================== CONTAGEM COM A LUA REAL — NOSSO RIO ====================
+    // Reaproveita a lógica e o estilo do contador da monografia
+    // (updateRealtimeCounter + .realtime-grid/.time-unit): a lua mostra a
+    // fase real de hoje e a contagem regressiva vai até a ida (15/01/2027
+    // 05:25, horário de Brasília), depois até a volta (22/01/2027 21:20).
+    const LUA_SYNODIC_DAYS = 29.530588853;
+    // Lua nova de referência: 06/01/2000 18:14 UTC.
+    const LUA_REF_NEW_MOON = Date.UTC(2000, 0, 6, 18, 14, 0);
+    const LUA_PHASE_NAMES = ["Lua Nova", "Lua Crescente", "Quarto Crescente", "Gibosa Crescente", "Lua Cheia", "Gibosa Minguante", "Quarto Minguante", "Lua Minguante"];
+    const RIO_DEPARTURE = new Date("2027-01-15T05:25:00-03:00");
+    const RIO_RETURN = new Date("2027-01-22T21:20:00-03:00");
+
+    function luaPhaseInfo(date) {
+      const age = (((date.getTime() - LUA_REF_NEW_MOON) / 86400000) % LUA_SYNODIC_DAYS + LUA_SYNODIC_DAYS) % LUA_SYNODIC_DAYS;
+      const phase = age / LUA_SYNODIC_DAYS;
+      // Nomes centrados nos instantes exatos (nova, quarto, cheia, minguante):
+      // cada nome vale ~3,69 dias ao redor do seu instante.
+      const index = Math.floor(phase * 8 + 0.5) % 8;
+      return { age: age, phase: phase, name: LUA_PHASE_NAMES[index] };
+    }
+
+    // Desenha a parte iluminada da lua: o arco externo é o limbo iluminado
+    // (direito na crescente, esquerdo na minguante) e o arco interno é o
+    // terminador, uma elipse cujo raio horizontal é r·|cos(2π·fase)|.
+    function luaPhasePath(phase) {
+      const cx = 66, cy = 66, r = 58;
+      const rx = Math.max(0.01, r * Math.abs(Math.cos(phase * 2 * Math.PI)));
+      const waxing = phase < 0.5;
+      const outerSweep = waxing ? 1 : 0;
+      const termSweep = waxing ? (phase < 0.25 ? 0 : 1) : (phase < 0.75 ? 0 : 1);
+      return "M " + cx + " " + (cy - r) +
+        " A " + r + " " + r + " 0 0 " + outerSweep + " " + cx + " " + (cy + r) +
+        " A " + rx.toFixed(2) + " " + r + " 0 0 " + termSweep + " " + cx + " " + (cy - r) + " Z";
+    }
+
+    function updateLuaCountdown(now) {
+      now = now || new Date();
+      const info = luaPhaseInfo(now);
+      const path = document.getElementById("lua-fase-path");
+      if (path) path.setAttribute("d", luaPhasePath(info.phase));
+      const nameEl = document.getElementById("lua-fase-nome");
+      if (nameEl) nameEl.textContent = info.name + " hoje";
+      const label = document.getElementById("lua-count-label");
+      const grid = document.getElementById("lua-count-grid");
+      const arc = document.getElementById("lua-count-arc");
+      const after = document.getElementById("lua-count-after");
+      if (!label || !grid || !arc || !after) return;
+      let target = null;
+      let state = "after";
+      if (now < RIO_DEPARTURE) { target = RIO_DEPARTURE; state = "before"; }
+      else if (now < RIO_RETURN) { target = RIO_RETURN; state = "during"; }
+      if (state === "after") {
+        label.textContent = "A viagem ficou na memória";
+        grid.style.display = "none";
+        arc.style.display = "none";
+        after.hidden = false;
+        return;
+      }
+      after.hidden = true;
+      grid.style.display = "";
+      arc.style.display = "";
+      label.textContent = state === "before" ? "Faltam para o Rio" : "Estamos no Rio — faltam para a volta";
+      arc.textContent = state === "before"
+        ? "Na ida, quarto crescente · na volta, lua cheia — a superlua do Lobo."
+        : "A volta é na lua cheia — a superlua do Lobo, 22 . 01 . 2027.";
+      const totalSeconds = Math.max(0, Math.floor((target - now) / 1000));
+      document.getElementById("lua-days").textContent = String(Math.floor(totalSeconds / 86400));
+      document.getElementById("lua-hours").textContent = String(Math.floor((totalSeconds % 86400) / 3600)).padStart(2, "0");
+      document.getElementById("lua-minutes").textContent = String(Math.floor((totalSeconds % 3600) / 60)).padStart(2, "0");
+      document.getElementById("lua-seconds").textContent = String(totalSeconds % 60).padStart(2, "0");
+    }
+
+    updateLuaCountdown();
+    setInterval(updateLuaCountdown, 1000);
+
 
     // ==================== PLAYER DE ÁUDIO (MOBILE + DESKTOP INSTANTÂNEO EM 8S) ====================
     const AUDIO_START_SECONDS = 8;
