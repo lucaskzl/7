@@ -2769,7 +2769,8 @@
       { id: "bar-refinado", code: "IV.I · 06", title: "Bar refinado", note: "Drinks e coquetelaria, um pouco mais arrumado." },
       { id: "praia", code: "IV.I · 07", title: "Praias", note: "Areia, mar e quiosque — entrada gratuita." },
       { id: "vista", code: "IV.I · 08", title: "Vistas estilo Musa", note: "Sentar com vista, tomar um suco — sem trilha." },
-      { id: "instagramavel", code: "IV.I · 09", title: "Lugares instagramáveis", note: "A foto boa, sem esforço e sem trilha." }
+      { id: "instagramavel", code: "IV.I · 09", title: "Lugares instagramáveis", note: "A foto boa, sem esforço e sem trilha." },
+      { id: "beach-club", code: "IV.I · 10", title: "Beach Club", note: "O dia inteiro na areia, com estrutura — bangalô, drinks e DJ." }
     ];
 
     const rioPlaces = [
@@ -3075,7 +3076,7 @@
         why: "Setecentos metros de areia entre morros de Mata Atlântica — a foto cartão-postal, de manhã cedo, antes de encher."
       },
       {
-        id: "classico", name: "Clássico Beach Club", cats: ["vista"], area: "Recreio",
+        id: "classico", name: "Clássico Beach Club", cats: ["vista", "beach-club"], area: "Recreio",
         address: "Av. Lúcio Costa, 16340 — Recreio, Posto 10/11",
         dist: 1.1, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
         rating: "4,5 / 5", ratingSrc: "Google · 643 avaliações",
@@ -3128,6 +3129,162 @@
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Quebra-Mar Barra da Tijuca",
         why: "Píer plano sobre o mar, vista de 360° — o spot de foto mais acessível da lista, para ir em família."
+      },
+      {
+        id: "downwind", name: "Clássico Beach Club DownWind", cats: ["beach-club"], area: "Barra",
+        address: "Av. Lúcio Costa, 5.200 — Posto 7, Barra da Tijuca",
+        dist: 11, band: "$$$", price: "Entradas R$ 53–57 · drinks R$ 49",
+        rating: "4,9 / 5", ratingSrc: "Tripadvisor · 1.114 avaliações",
+        quote: "Beautiful place, wonderful food and drinks, and impeccable service!",
+        quoteSrc: "Tripadvisor · nov/2026",
+        hours: "Seg–qui 9h–19h · sex–dom 9h–20h", family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/downwind-1.jpg",        photos: ["rio-fotos/downwind-2.jpg", "rio-fotos/downwind-3.jpg"],
+ photoCredit: "Fotos do local · via Tripadvisor",
+        mapsQuery: "Clássico Beach Club DownWind Barra da Tijuca",
+        why: "O beach club da Barra com DJ, drinks e bangalôs — o dia inteiro de frente para o mar, do café da manhã ao pôr do sol."
+      },
+      {
+        id: "postinho", name: "Clássico Beach Club Postinho", cats: ["beach-club"], area: "Barra",
+        address: "Av. do Pepê, s/n, K09 — Posto 2, Barra da Tijuca",
+        dist: 15, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
+        rating: "4,7 / 5", ratingSrc: "Google · 471 avaliações",
+        quote: "The best experience in Rio de Janeiro. Best structure, wonderful food and fair price. We went to spend only the morning and we stayed all day and we will definitely come back.",
+        quoteSrc: "Tripadvisor",
+        hours: "Dom 9h–20h · seg–qui 9h–19h · sex–sáb 9h–20h", family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/postinho-1.jpg",        photos: ["rio-fotos/postinho-2.jpg", "rio-fotos/postinho-3.jpg"],
+ photoCredit: "Fotos do local · via Tripadvisor",
+        mapsQuery: "Clássico Beach Club Postinho Barra da Tijuca",
+        why: "O Clássico do Pepê — kitesurf, música ao vivo e vista para as Ilhas Tijucas. O pôr do sol mais bonito da Barra."
+      },
+      {
+        id: "classico-grumari", name: "Clássico Beach Club Grumari", cats: ["beach-club"], area: "Grumari",
+        address: "Av. Estado da Guanabara, 289 — Grumari",
+        dist: 7.1, band: "$$$", price: "Preço não divulgado — confirmar",
+        rating: "4,9 / 5", ratingSrc: "Tripadvisor · 1.241 avaliações",
+        quote: "Wonderful place, excellent food and a comfortable atmosphere and great service from Cláudia",
+        quoteSrc: "Tripadvisor · nov/2026",
+        hours: "Todos os dias · 10h–18h", family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/classico-grumari-1.jpg",        photos: ["rio-fotos/classico-grumari-2.jpg", "rio-fotos/classico-grumari-3.jpg"],
+ photoCredit: "Fotos do local · via Tripadvisor",
+        mapsQuery: "Clássico Beach Club Grumari",
+        why: "O Clássico mais bem avaliado da orla — estrutura de primeira no fim da estrada, entre Grumari e Abricó. Vale saber: a praia vizinha é de nudismo."
+      },
+      {
+        id: "krabi", name: "Krabi Beach Club", cats: ["beach-club"], area: "Barra",
+        address: "Av. do Pepê, em frente ao 930, Quiosque 07 — Barra da Tijuca",
+        dist: 15, band: "$$$", price: "Mesa na areia: consumação mín. R$ 100 / pessoa",
+        rating: "4,4 / 5", ratingSrc: "Google · 148 avaliações",
+        quote: "Live music and a DJ playing good house music, perfect for watching the sunset in Barra da Tijuca.",
+        quoteSrc: "Beto.rio · guia do Rio",
+        hours: "Todos os dias · 10h–20h — confirmar", family: false, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/krabi-1.jpg",        photos: ["rio-fotos/krabi-3.jpg"],
+ photoCredit: "Fotos do local · via Instagram",
+        mapsQuery: "Krabi Beach Club Barra da Tijuca",
+        why: "O beach club tailandês do Pepê — DJ, drinks e pôr do sol. A mesa na areia tem consumação mínima, vale planejar o dia."
+      },
+      {
+        id: "vaibe", name: "VaiBE Beach Lounge", cats: ["beach-club"], area: "Barra",
+        address: "Av. do Pepê, 1.234 — Quiosque 10, antes do Posto 2, Barra da Tijuca",
+        dist: 15, band: "$$", price: "Café da manhã p/ 2 R$ 178",
+        rating: "4,0 / 5", ratingSrc: "Google · 225 avaliações",
+        quote: "O VaiBe Lounge foi uma super descoberta na praia da Barra da Tijuca, RJ: um daqueles lugares em que você chega para tomar um café da manhã… e acaba ficando muito mais tempo do que planejava.",
+        quoteSrc: "Instagram",
+        hours: "Seg–sex 9h–20h · sáb/dom 10h–21h", family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/vaibe-2.jpg",        photos: ["rio-fotos/vaibe-1.jpg"],
+ photoCredit: "Fotos do local · via Instagram",
+        mapsQuery: "VaiBE Beach Lounge Barra da Tijuca",
+        why: "O quiosque mais badalado do Pepê — café da manhã na areia, puff, música e pôr do sol. Chegar cedo para pegar mesa boa."
+      },
+      {
+        id: "k08", name: "K08 Kite Surf Club", cats: ["beach-club"], area: "Barra",
+        address: "Av. do Pepê, Quiosque 8A/8B — Posto 2, Barra da Tijuca",
+        dist: 15, band: "$$$", price: "Café da manhã buffet (fim de semana) — preço não divulgado",
+        rating: "Nota Google não verificada", ratingSrc: "Sem nota pública verificada",
+        quote: "É um dos favoritos para quem vai à praia em família.",
+        quoteSrc: "Tesouros do Brasil",
+        hours: "Dom 7h–22h · seg–sex 7h–20h · sáb 7h–22h", family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/k08-3.jpg",
+ photoCredit: "Foto do local · via Instagram",
+        mapsQuery: "K08 Kite Surf Club Barra da Tijuca",
+        why: "O clube do kitesurf — café da manhã com o pé na areia no fim de semana e pôr do sol no Posto 2. Para ir em família, com calma."
+      },
+      {
+        id: "mane", name: "Mané Recreio", cats: ["bar-boemio"], area: "Recreio",
+        address: "R. Carlos Galhardo, 85 — Recreio dos Bandeirantes",
+        dist: 0.8, band: "$$", price: "Petiscos a partir de R$ 18 — preço atual a confirmar",
+        rating: "Nota Google não verificada", ratingSrc: "Sem nota pública verificada",
+        quote: "Shrimp and fish are very good.",
+        quoteSrc: "Google · avaliação de cliente",
+        hours: "Dom–qui 12h–23h · sex 12h–1h · sáb 12h–0h", family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/mane-2.jpg",        photos: ["rio-fotos/mane-1.jpg"],
+ photoCredit: "Fotos do local · via Instagram",
+        mapsQuery: "Mané Recreio Rio de Janeiro",
+        why: "O boteco do Recreio com espaço kids, música ao vivo e chope gelado — o esquenta antes de voltar para casa."
+      },
+      {
+        id: "vizinho", name: "Vizinho Gastrobar", cats: ["bar-refinado"], area: "Barra",
+        address: "Av. das Américas, 8.585, Quiosques 3 e 4 — Vogue Square, Barra da Tijuca",
+        dist: 6.2, band: "$$", price: "Menu R$ 73,90 (almoço) · R$ 94,90 (jantar) — Restaurant Week 2026",
+        rating: "5,0 / 5", ratingSrc: "Google · 119 avaliações",
+        quote: "O Vizinho Gastrobar é um lugar super descolado para tomar coquetéis deliciosos, criados pela premiada Mixologista Jéssica Sanchez.",
+        quoteSrc: "Tripadvisor",
+        hours: "Dom–qua 18h–0h · qui 18h–1h · sex–sáb 18h–2h", family: false, vista: false, dateNight: true, maybe: false,
+        photo: "rio-fotos/vizinho-1.jpg",        photos: ["rio-fotos/vizinho-2.jpg", "rio-fotos/vizinho-3.jpg"],
+ photoCredit: "Fotos do local · via Tripadvisor",
+        mapsQuery: "Vizinho Gastrobar Vogue Square Barra da Tijuca",
+        why: "O balcão mais charmoso do Rio — coquetelaria premiada num espaço pequeno, perfeito para um esquenta a dois antes da noite."
+      },
+      {
+        id: "cafe-da-carol", name: "Café da Carol", cats: ["cafe", "brunch"], area: "Joá",
+        address: "Estr. Sorimã, 347 — Joá, Barra da Tijuca",
+        dist: 16, band: "$$$", price: "Café p/ 2 R$ 145 · degustação R$ 185",
+        rating: "4,7 / 5", ratingSrc: "TripSapien · 1,9 mil avaliações",
+        quote: "Fui ao Café da Carol duas vezes na mesma semana, na primeira vez fui de manhã, tomar um expresso, com bolo de laranja e pão de queijo, todos muito bons.",
+        quoteSrc: "Tripadvisor",
+        hours: "Seg–sex 7h–18h · sáb/dom 8h–18h — confirmar", family: true, vista: false, dateNight: false, maybe: false,
+        photo: "rio-fotos/carol-2.jpg",        photos: ["rio-fotos/carol-1.jpg", "rio-fotos/carol-3.jpg"],
+ photoCredit: "Fotos do local · via web",
+        mapsQuery: "Café da Carol Joá Rio de Janeiro",
+        why: "O brunch mais bonito do Joá — casinha rústica cercada de verde, com pão de queijo gigante e café para dois."
+      },
+      {
+        id: "praia-grumari", name: "Praia do Grumari", cats: ["praia", "instagramavel"], area: "Grumari",
+        address: "Av. Estado da Guanabara — Grumari",
+        dist: 8.1, band: "$", price: "Gratuito — levar água e comida",
+        rating: "4,7 / 5", ratingSrc: "Tripadvisor · 3.615 avaliações",
+        quote: "Praia de Grumari é um paraíso tranquilo com cristal — ondas claras, areias limpas e colinas verdes exuberantes.",
+        quoteSrc: "Tripadvisor",
+        hours: "Praia pública · chegar cedo, sem estrutura", family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/grumari-1.jpg",        photos: ["rio-fotos/grumari-3.jpg"],
+ photoCredit: "Fotos: Invexo · QuintoAndar",
+        mapsQuery: "Praia do Grumari Rio de Janeiro",
+        why: "A praia mais selvagem da orla — mar cristalino, mata ao redor e o melhor pôr do sol do trecho. De carro, com água e comida na bolsa, e de preferência no fim de semana, com movimento."
+      },
+      {
+        id: "praia-macumba", name: "Praia da Macumba", cats: ["praia"], area: "Recreio",
+        address: "Av. Estado da Guanabara — Praia da Macumba, Recreio",
+        dist: 2.7, band: "$", price: "Gratuito — consumo nos quiosques",
+        rating: "4,2 / 5", ratingSrc: "rio.rj.gov.br · 6 avaliações",
+        quote: "Praia segura, com boa estrutura e kiosques com preço justo. MAR AGITADO, convém sempre respeitar as orientações dos bombeiros sobre onde se banhar.",
+        quoteSrc: "Tripadvisor",
+        hours: "Praia pública · 24h", family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/macumba-2.jpg",        photos: ["rio-fotos/macumba-3.jpg"],
+ photoCredit: "Fotos do local · via Instagram",
+        mapsQuery: "Praia da Macumba Recreio Rio de Janeiro",
+        why: "A capital do longboard — quiosques, ciclovia e o Rico Point na areia. Mar agitado: banho só perto dos bombeiros."
+      },
+      {
+        id: "praia-reserva", name: "Praia da Reserva — Ilha 6", cats: ["praia", "instagramavel"], area: "Barra",
+        address: "Av. Lúcio Costa, Ilha 6 — Praia da Reserva, Barra da Tijuca",
+        dist: 6.2, band: "$", price: "Gratuito — levar água e comida",
+        rating: "4,6 / 5", ratingSrc: "Tripadvisor · 1.499 avaliações",
+        quote: "Wonderful beach, very clean, cold water for hot days and with fewer tourists than the other beaches of Rio de Janeiro due to distance mainly.",
+        quoteSrc: "Tripadvisor · abr/2025",
+        hours: "Praia pública · chegar cedo", family: true, vista: true, dateNight: false, maybe: false,
+        photo: "rio-fotos/reserva-4.jpg",        photos: ["rio-fotos/reserva-2.jpg"],
+ photoCredit: "Foto: Freepik · pôr do sol via Instagram",
+        mapsQuery: "Praia da Reserva Barra da Tijuca",
+        why: "Oito quilômetros de praia protegida entre a Barra e o Recreio — areia limpa, pouca gente e silêncio. Levar água e comida: quiosque só até a Ilha 04."
       }
     ];
 
