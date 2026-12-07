@@ -920,6 +920,48 @@
       position: relative;
     }
 
+    /* Sanfona do guia — cabeçalho clicável, corpo recolhido por padrão */
+    .rio-accordion-head {
+      cursor: pointer;
+    }
+
+    .rio-accordion-head:focus-visible {
+      outline: 1px solid var(--ochre-earth);
+      outline-offset: 6px;
+    }
+
+    .rio-accordion-toggle {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--quartz-border);
+    }
+
+    .rio-accordion-hint {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+    }
+
+    .rio-accordion-chevron {
+      color: var(--ochre-earth);
+      font-size: 18px;
+      line-height: 1;
+      transition: transform 0.3s ease;
+    }
+
+    .rio-guide.open .rio-accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .rio-accordion-body[hidden] {
+      display: none;
+    }
+
     .rio-code {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
@@ -1561,6 +1603,109 @@
     <!-- Galeria das 7 Lâminas -->
     <section class="plates-list" id="plates-container"></section>
 
+    <!-- IV • NOSSO RIO — guia de descanso e rolê boêmio, 15 a 22 de janeiro de 2027 -->
+    <section class="rio-guide" id="rio-guide">
+    <div class="rio-accordion-head" id="rio-accordion-head" role="button" tabindex="0" aria-expanded="false" aria-controls="rio-accordion-body" onclick="rioToggleAccordion()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rioToggleAccordion();}">
+      <span class="rio-code">IV • Nosso Rio — 15 — 22 . 01 . 2027 • Recreio dos Bandeirantes</span>
+      <h2 class="rio-title">Sob a lua do <em>Recreio</em></h2>
+      <p class="rio-lead">
+        Sete dias de descanso, sem compromisso e sem roteiro turístico. Esta é a nossa sessão de escolhas: lugares para comer, beber e ver o mar — para decidir juntos, na hora, sem pressa.
+      </p>
+      <div class="lyric-epigraph">“A lua que começou no nosso dia 07 cresce com a gente até ficar cheia no dia de voltar.”</div>
+
+      <!-- O ciclo da viagem, em três luas -->
+      <div class="rio-moon-row">
+        <div class="lunar-badge">
+          <svg width="32" height="32" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+            <circle cx="18" cy="18" r="11" fill="#080d0b" stroke="rgba(232, 226, 215, 0.35)" stroke-width="1"/>
+          </svg>
+          <div class="lunar-info">
+            <span>Lua Nova • 07 . 01 . 2027</span>
+            <span>O ciclo recomeça no nosso dia 07</span>
+          </div>
+        </div>
+        <div class="lunar-badge">
+          <svg width="32" height="32" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+            <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="#e8e2d7" opacity="0.9"/>
+          </svg>
+          <div class="lunar-info">
+            <span>Quarto Crescente • 15 . 01 . 2027</span>
+            <span>A viagem começa com a lua crescendo</span>
+          </div>
+        </div>
+        <div class="lunar-badge">
+          <svg width="32" height="32" viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
+            <circle cx="18" cy="18" r="11" fill="#e8e2d7" opacity="0.9"/>
+          </svg>
+          <div class="lunar-info">
+            <span>Lua Cheia • Superlua do Lobo • 22 . 01 . 2027</span>
+            <span>A maior lua cheia de 2027, no dia de voltar</span>
+          </div>
+        </div>
+      </div>
+      <div class="rio-accordion-toggle"><span class="rio-accordion-hint" id="rio-accordion-hint">Ver os lugares</span><span class="rio-accordion-chevron" aria-hidden="true">▾</span></div>
+    </div>
+    <div class="rio-accordion-body" id="rio-accordion-body" hidden>
+
+      <!-- Mapa da região -->
+      <div class="rio-map-frame">
+        <iframe title="Mapa — Recreio dos Bandeirantes e Barra da Tijuca" src="https://maps.google.com/maps?q=Recreio%20dos%20Bandeirantes%2C%20Rio%20de%20Janeiro&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias aproximadas a partir do Recreio</div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="rio-filters" id="rio-filters" role="group" aria-label="Filtrar lugares">
+        <button class="rio-chip active" type="button" data-filter="todos">Todos</button>
+        <button class="rio-chip" type="button" data-filter="barato">Barato</button>
+        <button class="rio-chip" type="button" data-filter="especial">Especial</button>
+        <button class="rio-chip" type="button" data-filter="perto">Perto · até 5 km</button>
+        <button class="rio-chip" type="button" data-filter="familia">Com a família</button>
+        <button class="rio-chip" type="button" data-filter="vista">Vista</button>
+        <button class="rio-chip" type="button" data-filter="so-nos-dois">Só nós dois</button>
+      </div>
+      <p class="rio-empty" id="rio-empty">Nenhum lugar nesta seleção — tente outro filtro.</p>
+
+      <!-- IV.I — Guia, renderizado por JS a partir de rioPlaces -->
+      <div id="rio-categories"></div>
+
+      <!-- IV.II — Dates sob a lua, renderizado por JS a partir de rioPlaces -->
+      <div id="rio-dates"></div>
+
+      <!-- Orçamento -->
+      <div class="rio-note">
+        <span class="rio-note-title">O nosso orçamento — R$ 2.000 para o casal, 7 dias</span>
+        <table class="rio-budget-table">
+          <tr><td>Comer fora 1× por dia + o resto em casa</td><td>~R$ 1.690</td></tr>
+          <tr><td>Sobra para um especial, o Musa, ou imprevistos</td><td>~R$ 310</td></tr>
+          <tr class="total"><td>Orçamento total do casal</td><td>R$ 2.000</td></tr>
+        </table>
+        <p>Cada um paga a sua parte — a divisão é de tudo, inclusive quando a sua mãe vai junto. Transporte (Uber, carro, estacionamento) não entra nesta conta.</p>
+        <p><strong>Nos dates, gastar um pouco a mais não tem importância.</strong> O teto é da semana, não da noite especial — se o jantar pedir mais, a gente tira de outro dia, não do date.</p>
+      </div>
+
+      <!-- Clima -->
+      <div class="rio-note">
+        <span class="rio-note-title">O tempo por lá — janeiro no Rio</span>
+        <p>Média de janeiro: máxima de <strong>~30,5 °C</strong>, mínima de <strong>~24 °C</strong>. Janeiro é o mês mais chuvoso do ano, mas a chuva costuma vir em temporais fortes e curtos no fim da tarde — manhã de sol, aguaceiro às 17h, e o céu abre de novo. Praia de manhã, bar e restaurante no fim da tarde.</p>
+        <p>A previsão real dos dias 15 a 22 de janeiro só existe a partir de ~01/01/2027 — este quadro será atualizado na semana da viagem.</p>
+      </div>
+
+      <!-- Nota sobre os dados -->
+      <div class="rio-note">
+        <span class="rio-note-title">Sobre os preços e as notas</span>
+        <p>Preços e notas foram verificados em dezembro de 2026 e podem mudar até janeiro — alta temporada mexe nos valores de quiosques e buffets. Distâncias são aproximadas, medidas a partir do centro do Recreio; quando eu souber o endereço exato da casa da sua mãe, elas ficam exatas. Lugares sem foto terão a foto enviada depois — nenhum link de imagem foi inventado.</p>
+      </div>
+    </div>
+    </section>
+
+    <!-- IV • Detalhe do lugar — visão completa, conteúdo injetado por JS -->
+    <div class="rio-detail" id="rio-detail" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)rioCloseDetail()">
+      <div class="rio-detail-panel" id="rio-detail-panel"></div>
+    </div>
+
     <!-- Estudo sobre o Número 07 + Contador em Tempo Real -->
     <section class="seven-monograph">
       <div class="seven-top">
@@ -1634,104 +1779,6 @@
       </div>
     </section>
 
-
-    <!-- IV • NOSSO RIO — guia de descanso e rolê boêmio, 15 a 22 de janeiro de 2027 -->
-    <section class="rio-guide" id="rio-guide">
-      <span class="rio-code">IV • Nosso Rio — 15 — 22 . 01 . 2027 • Recreio dos Bandeirantes</span>
-      <h2 class="rio-title">Sob a lua do <em>Recreio</em></h2>
-      <p class="rio-lead">
-        Sete dias de descanso, sem compromisso e sem roteiro turístico. Esta é a nossa sessão de escolhas: lugares para comer, beber e ver o mar — para decidir juntos, na hora, sem pressa.
-      </p>
-      <div class="lyric-epigraph">“A lua que começou no nosso dia 07 cresce com a gente até ficar cheia no dia de voltar.”</div>
-
-      <!-- O ciclo da viagem, em três luas -->
-      <div class="rio-moon-row">
-        <div class="lunar-badge">
-          <svg width="32" height="32" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
-            <circle cx="18" cy="18" r="11" fill="#080d0b" stroke="rgba(232, 226, 215, 0.35)" stroke-width="1"/>
-          </svg>
-          <div class="lunar-info">
-            <span>Lua Nova • 07 . 01 . 2027</span>
-            <span>O ciclo recomeça no nosso dia 07</span>
-          </div>
-        </div>
-        <div class="lunar-badge">
-          <svg width="32" height="32" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
-            <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="#e8e2d7" opacity="0.9"/>
-          </svg>
-          <div class="lunar-info">
-            <span>Quarto Crescente • 15 . 01 . 2027</span>
-            <span>A viagem começa com a lua crescendo</span>
-          </div>
-        </div>
-        <div class="lunar-badge">
-          <svg width="32" height="32" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
-            <circle cx="18" cy="18" r="11" fill="#e8e2d7" opacity="0.9"/>
-          </svg>
-          <div class="lunar-info">
-            <span>Lua Cheia • Superlua do Lobo • 22 . 01 . 2027</span>
-            <span>A maior lua cheia de 2027, no dia de voltar</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Mapa da região -->
-      <div class="rio-map-frame">
-        <iframe title="Mapa — Recreio dos Bandeirantes e Barra da Tijuca" src="https://maps.google.com/maps?q=Recreio%20dos%20Bandeirantes%2C%20Rio%20de%20Janeiro&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias aproximadas a partir do Recreio</div>
-      </div>
-
-      <!-- Filtros -->
-      <div class="rio-filters" id="rio-filters" role="group" aria-label="Filtrar lugares">
-        <button class="rio-chip active" type="button" data-filter="todos">Todos</button>
-        <button class="rio-chip" type="button" data-filter="barato">Barato</button>
-        <button class="rio-chip" type="button" data-filter="especial">Especial</button>
-        <button class="rio-chip" type="button" data-filter="perto">Perto · até 5 km</button>
-        <button class="rio-chip" type="button" data-filter="familia">Com a família</button>
-        <button class="rio-chip" type="button" data-filter="vista">Vista</button>
-        <button class="rio-chip" type="button" data-filter="so-nos-dois">Só nós dois</button>
-      </div>
-      <p class="rio-empty" id="rio-empty">Nenhum lugar nesta seleção — tente outro filtro.</p>
-
-      <!-- IV.I — Guia, renderizado por JS a partir de rioPlaces -->
-      <div id="rio-categories"></div>
-
-      <!-- IV.II — Dates sob a lua, renderizado por JS a partir de rioPlaces -->
-      <div id="rio-dates"></div>
-
-      <!-- Orçamento -->
-      <div class="rio-note">
-        <span class="rio-note-title">O nosso orçamento — R$ 2.000 para o casal, 7 dias</span>
-        <table class="rio-budget-table">
-          <tr><td>Comer fora 1× por dia + o resto em casa</td><td>~R$ 1.690</td></tr>
-          <tr><td>Sobra para um especial, o Musa, ou imprevistos</td><td>~R$ 310</td></tr>
-          <tr class="total"><td>Orçamento total do casal</td><td>R$ 2.000</td></tr>
-        </table>
-        <p>Cada um paga a sua parte — a divisão é de tudo, inclusive quando a sua mãe vai junto. Transporte (Uber, carro, estacionamento) não entra nesta conta.</p>
-        <p><strong>Nos dates, gastar um pouco a mais não tem importância.</strong> O teto é da semana, não da noite especial — se o jantar pedir mais, a gente tira de outro dia, não do date.</p>
-      </div>
-
-      <!-- Clima -->
-      <div class="rio-note">
-        <span class="rio-note-title">O tempo por lá — janeiro no Rio</span>
-        <p>Média de janeiro: máxima de <strong>~30,5 °C</strong>, mínima de <strong>~24 °C</strong>. Janeiro é o mês mais chuvoso do ano, mas a chuva costuma vir em temporais fortes e curtos no fim da tarde — manhã de sol, aguaceiro às 17h, e o céu abre de novo. Praia de manhã, bar e restaurante no fim da tarde.</p>
-        <p>A previsão real dos dias 15 a 22 de janeiro só existe a partir de ~01/01/2027 — este quadro será atualizado na semana da viagem.</p>
-      </div>
-
-      <!-- Nota sobre os dados -->
-      <div class="rio-note">
-        <span class="rio-note-title">Sobre os preços e as notas</span>
-        <p>Preços e notas foram verificados em dezembro de 2026 e podem mudar até janeiro — alta temporada mexe nos valores de quiosques e buffets. Distâncias são aproximadas, medidas a partir do centro do Recreio; quando eu souber o endereço exato da casa da sua mãe, elas ficam exatas. Lugares sem foto terão a foto enviada depois — nenhum link de imagem foi inventado.</p>
-      </div>
-    </section>
-
-    <!-- IV • Detalhe do lugar — visão completa, conteúdo injetado por JS -->
-    <div class="rio-detail" id="rio-detail" role="dialog" aria-modal="true" aria-hidden="true" onclick="if(event.target===this)rioCloseDetail()">
-      <div class="rio-detail-panel" id="rio-detail-panel"></div>
-    </div>
     <!-- Encerramento -->
     <footer class="archive-colophon">
       <p>
@@ -2655,6 +2702,24 @@
         rioApplyFilter(chip.dataset.filter);
       });
     });
+
+    function rioToggleAccordion() {
+      const guide = document.getElementById("rio-guide");
+      const body = document.getElementById("rio-accordion-body");
+      const head = document.getElementById("rio-accordion-head");
+      const hint = document.getElementById("rio-accordion-hint");
+      if (!guide || !body || !head) return;
+      const willOpen = body.hasAttribute("hidden");
+      if (willOpen) {
+        body.removeAttribute("hidden");
+        guide.classList.add("open");
+      } else {
+        body.setAttribute("hidden", "");
+        guide.classList.remove("open");
+      }
+      head.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      if (hint) hint.textContent = willOpen ? "Fechar o guia" : "Ver os lugares";
+    }
 
     rioRender();
 
