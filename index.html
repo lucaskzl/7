@@ -899,48 +899,6 @@
       position: relative;
     }
 
-    /* Sanfona do guia — cabeçalho clicável, corpo recolhido por padrão */
-    .rio-accordion-head {
-      cursor: pointer;
-    }
-
-    .rio-accordion-head:focus-visible {
-      outline: 1px solid var(--ochre-earth);
-      outline-offset: 6px;
-    }
-
-    .rio-accordion-toggle {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 22px;
-      padding-top: 16px;
-      border-top: 1px solid var(--quartz-border);
-    }
-
-    .rio-accordion-hint {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 1.8px;
-      text-transform: uppercase;
-      color: var(--ochre-earth);
-    }
-
-    .rio-accordion-chevron {
-      color: var(--ochre-earth);
-      font-size: 18px;
-      line-height: 1;
-      transition: transform 0.3s ease;
-    }
-
-    .rio-guide.open .rio-accordion-chevron {
-      transform: rotate(180deg);
-    }
-
-    .rio-accordion-body[hidden] {
-      display: none;
-    }
-
     .rio-code {
       font-family: 'IBM Plex Mono', monospace;
       font-size: 10px;
@@ -1688,10 +1646,21 @@
       background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
       -webkit-backdrop-filter: blur(18px) saturate(140%);
       backdrop-filter: blur(18px) saturate(140%);
-      border: 1px solid rgba(232, 226, 215, 0.18);
+      border: 1px solid rgba(184, 146, 94, 0.45);
       border-radius: 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(232, 226, 215, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45), 0 0 42px rgba(184, 146, 94, 0.16), inset 0 1px 0 rgba(232, 226, 215, 0.12);
     }
+    /* Detalhe dourado ao redor do portão — moldura fina ocre com brilho suave */
+    .gate-frame::before {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border: 1px solid rgba(184, 146, 94, 0.55);
+      border-radius: 36px;
+      pointer-events: none;
+      box-shadow: 0 0 32px rgba(184, 146, 94, 0.16), inset 0 0 18px rgba(184, 146, 94, 0.08);
+    }
+
 
     .seven-monograph {
       background: linear-gradient(135deg, rgba(232, 226, 215, 0.10) 0%, rgba(232, 226, 215, 0.04) 45%, rgba(20, 33, 27, 0.55) 100%);
@@ -2117,7 +2086,7 @@
 
     <!-- IV • NOSSO RIO — guia de descanso e rolê boêmio, 15 a 22 de janeiro de 2027 -->
     <section class="rio-guide" id="rio-guide">
-    <div class="rio-accordion-head" id="rio-accordion-head" role="button" tabindex="0" aria-expanded="false" aria-controls="rio-accordion-body" onclick="rioToggleAccordion()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();rioToggleAccordion();}">
+    <div class="rio-guide-head">
       <span class="rio-code">IV • Nosso Rio — 15 — 22 . 01 . 2027 • Recreio dos Bandeirantes</span>
       <h2 class="rio-title">Sob a lua do <em>Recreio</em></h2>
       <p class="rio-lead">
@@ -2158,9 +2127,8 @@
           </div>
         </div>
       </div>
-      <div class="rio-accordion-toggle"><span class="rio-accordion-hint" id="rio-accordion-hint">Ver os lugares</span><span class="rio-accordion-chevron" aria-hidden="true">▾</span></div>
     </div>
-    <div class="rio-accordion-body" id="rio-accordion-body" hidden>
+    <div class="rio-guide-body">
 
       <!-- Mapa da região -->
       <div class="rio-map-frame">
@@ -2590,7 +2558,6 @@
       document.body.scrollTop = 0;
 
       document.getElementById("folio-gate").classList.add("dismissed");
-      document.getElementById("audio-dock").style.display = "flex";
 
       // Na tela inicial (escolha dos capítulos) nenhuma música toca:
       // o player fica neutro, pausado, até entrar num capítulo.
@@ -2693,7 +2660,8 @@
       // Passou do portão: garante que a capa esteja dispensada.
       document.getElementById("folio-gate").classList.add("dismissed");
       document.body.classList.remove("gate-locked");
-      document.getElementById("audio-dock").style.display = "flex";
+      // O dock do player só aparece dentro de um capítulo (homenagem ou Rio).
+      document.getElementById("audio-dock").style.display = (name === "homenagem" || name === "rio") ? "flex" : "none";
       Object.keys(views).forEach(function (key) {
         const el = document.getElementById(views[key]);
         if (el) el.hidden = (key !== name);
@@ -2707,6 +2675,10 @@
       if (!wantTrip) { try { tripAudio.pause(); } catch (e) {} }
       if (wantHomage) {
         audioNameEl.textContent = "Neil Young — Harvest Moon";
+        // Reentrar no capítulo recomeça a música do zero (e toca): a pausa
+        // manual vale só dentro da visita atual ao capítulo.
+        manualPause = false;
+        try { audio.currentTime = AUDIO_START_SECONDS; hasJumpedToStart = true; } catch (e) {}
         if (!manualPause) {
           audio.volume = 0.85;
           const p = audio.play();
@@ -2718,6 +2690,9 @@
         }
       } else if (wantTrip) {
         audioNameEl.textContent = TRIP_MUSIC_NAME;
+        // Reentrar no capítulo recomeça a música do zero (e toca).
+        manualPause = false;
+        try { tripAudio.currentTime = 0; } catch (e) {}
         if (TRIP_MUSIC_SRC && !manualPause) {
           try {
             if (tripAudio.getAttribute("src") !== TRIP_MUSIC_SRC) tripAudio.src = TRIP_MUSIC_SRC;
@@ -3323,24 +3298,6 @@
         rioApplyFilter(chip.dataset.filter);
       });
     });
-
-    function rioToggleAccordion() {
-      const guide = document.getElementById("rio-guide");
-      const body = document.getElementById("rio-accordion-body");
-      const head = document.getElementById("rio-accordion-head");
-      const hint = document.getElementById("rio-accordion-hint");
-      if (!guide || !body || !head) return;
-      const willOpen = body.hasAttribute("hidden");
-      if (willOpen) {
-        body.removeAttribute("hidden");
-        guide.classList.add("open");
-      } else {
-        body.setAttribute("hidden", "");
-        guide.classList.remove("open");
-      }
-      head.setAttribute("aria-expanded", willOpen ? "true" : "false");
-      if (hint) hint.textContent = willOpen ? "Fechar o guia" : "Ver os lugares";
-    }
 
     rioRender();
 
