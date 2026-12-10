@@ -7,8 +7,8 @@
   <title>CL — Camilla e Lucas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.18.0/dist/maplibre-gl.css" />
   <style>
     :root {
       /* Paleta Escura: Quartzo Verde Profundo, Pedra Bruta e Linho */
@@ -167,8 +167,9 @@
       color: var(--parchment);
       border: 1px solid var(--ochre-earth);
       padding: 13px 34px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 13px;
       letter-spacing: 2.4px;
       text-transform: uppercase;
       cursor: pointer;
@@ -199,7 +200,8 @@
       background: rgba(8, 13, 11, 0.55);
       border: 1px solid var(--quartz-border-strong);
       color: var(--parchment);
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
       font-size: 14px;
       letter-spacing: 3px;
       text-align: center;
@@ -210,14 +212,10 @@
       border-color: var(--ochre-earth);
     }
 
-    .gate-pass::placeholder {
-      color: var(--parchment-muted);
-      letter-spacing: 2px;
-    }
-
     .gate-error {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12.5px;
       letter-spacing: 1.2px;
       color: #d98a7a;
       max-width: 295px;
@@ -277,16 +275,18 @@
     }
 
     .audio-status {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--ochre-earth);
     }
 
     .audio-time {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1px;
       color: var(--parchment-muted);
       font-variant-numeric: tabular-nums;
@@ -385,8 +385,9 @@
     .lyric-epigraph {
       display: inline-block;
       max-width: 100%;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: clamp(10px, 2.7vw, 11px);
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: clamp(12px, 3vw, 13px);
       line-height: 1.6;
       letter-spacing: 1.1px;
       color: var(--ochre-earth);
@@ -494,8 +495,9 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 10px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.6px;
       color: var(--parchment-muted);
       text-transform: uppercase;
@@ -514,8 +516,9 @@
     }
 
     .plate-index {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 13px;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -587,8 +590,9 @@
 
     .seven-heading-group span {
       display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -624,8 +628,9 @@
     }
 
     .lunar-info span:first-child {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -656,8 +661,9 @@
     }
 
     .seven-pillar-code {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.8px;
       color: var(--ochre-earth);
       text-transform: uppercase;
@@ -688,8 +694,9 @@
 
     .realtime-label {
       display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -716,7 +723,7 @@
     }
 
     .time-value {
-      font-family: 'IBM Plex Mono', monospace;
+      font-family: 'EB Garamond', Georgia, serif;
       font-size: clamp(18px, 4.8vw, 24px);
       font-weight: 400;
       color: var(--ochre-earth);
@@ -725,8 +732,9 @@
     }
 
     .time-name {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -753,8 +761,9 @@
     }
 
     .colophon-stamp {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 13px;
       letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -763,8 +772,9 @@
 
     .colophon-coords {
       margin-top: 8px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9.5px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11.5px;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -888,8 +898,9 @@
       padding: 24px;
       text-align: center;
       color: var(--parchment-muted);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 13px;
       line-height: 1.5;
       gap: 10px;
     }
@@ -914,8 +925,9 @@
 
     .lightbox-code {
       display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -941,8 +953,9 @@
       text-align: center;
       background: #0d1411;
       color: var(--parchment-muted);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 13px;
       gap: 8px;
     }
 
@@ -956,8 +969,9 @@
     }
 
     .rio-code {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.8px;
       color: var(--ochre-earth);
       text-transform: uppercase;
@@ -987,17 +1001,12 @@
       margin-bottom: 18px;
     }
 
-    .rio-moon-row {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    @media (min-width: 640px) {
-      .rio-moon-row {
-        grid-template-columns: repeat(3, 1fr);
-      }
+    .rio-moon-strip {
+      font-size: 15px;
+      font-style: italic;
+      color: var(--parchment-muted);
+      margin-top: 2px;
+      line-height: 1.6;
     }
 
     .rio-map-frame {
@@ -1008,75 +1017,96 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
     }
 
-    .rio-map-frame .rio-leaflet-map {
+    .rio-map-frame .rio-map {
       position: relative;
       width: 100%;
-      height: 320px;
+      height: 360px;
       display: block;
-      background: #0e1713;
+      background: #ececea;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    @media (min-width: 640px) {
+      .rio-map-frame .rio-map {
+        height: 440px;
+      }
     }
 
     .rio-map-note {
       margin-top: 10px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9.5px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11.5px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--parchment-muted);
       text-align: center;
     }
-    /* Mapa interativo (Leaflet) — pontos por categoria e rotas */
-    .rio-map-frame .leaflet-container {
-      font-family: 'IBM Plex Mono', monospace;
-      background: #0e1713;
+    /* Mapa interativo (MapLibre) — pins com foto e prédios 3D */
+    .rio-map-frame .maplibregl-map {
+      font-family: 'EB Garamond', Georgia, serif;
     }
-    .rio-map-frame .leaflet-div-icon {
-      background: transparent;
-      border: none;
+    .rio-map-frame .maplibregl-ctrl-attrib {
+      background: rgba(255, 255, 255, 0.78);
+      color: rgba(0, 0, 0, 0.55);
+      font-size: 10px;
     }
-    .rio-map-frame .leaflet-control-attribution {
-      background: rgba(8, 13, 11, 0.72);
-      color: rgba(232, 226, 215, 0.65);
-      font-size: 9px;
+    .rio-map-frame .maplibregl-ctrl-attrib a {
+      color: rgba(0, 0, 0, 0.65);
     }
-    .rio-map-frame .leaflet-control-attribution a {
-      color: rgba(232, 226, 215, 0.8);
+    .rio-map-frame .maplibregl-ctrl-group {
+      background: rgba(255, 255, 255, 0.94);
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
     }
-    .rio-map-frame .leaflet-control-zoom a {
-      background: rgba(20, 33, 27, 0.92);
-      color: #e8e2d7;
-      border-color: rgba(154, 186, 168, 0.28);
-    }
-    .rio-pin span {
-      display: block;
-      width: 14px;
-      height: 14px;
-      border-radius: 50%;
-      border: 2px solid #e8e2d7;
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+    /* Pin em forma de gota vermelha (ref. enviada) com a foto de capa no círculo. */
+    .rio-photo-pin {
+      width: 38px;
+      height: 38px;
       cursor: pointer;
+      position: relative;
     }
-    .rio-map-legend {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px 14px;
-      justify-content: center;
-      margin-top: 12px;
+    .rio-photo-pin-shape {
+      position: absolute;
+      inset: 0;
+      background: #e8443a;
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
     }
-    .rio-map-legend span {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9.5px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--parchment-muted);
-      white-space: nowrap;
-    }
-    .rio-map-legend i {
-      display: inline-block;
-      width: 9px;
-      height: 9px;
+    .rio-photo-pin-img {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      margin: -12px 0 0 -12px;
       border-radius: 50%;
-      margin-right: 5px;
+      border: 2px solid #ffffff;
+      background-color: #e8e2d7;
+      background-size: cover;
+      background-position: center;
+    }
+    .rio-pin-popup,
+    .rio-pin-popup .maplibregl-popup-content,
+    .rio-pin-popup .maplibregl-popup-tip {
+      pointer-events: none;
+    }
+    .rio-pin-popup .maplibregl-popup-content {
+      background: rgba(20, 33, 27, 0.94);
+      color: #e8e2d7;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 7px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(232, 226, 215, 0.18);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
+    .rio-pin-popup .maplibregl-popup-tip {
+      display: none;
     }
     .rio-route {
       margin-top: 12px;
@@ -1086,8 +1116,9 @@
       background: rgba(20, 33, 27, 0.55);
     }
     .rio-route-hint {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -1107,8 +1138,9 @@
       margin-top: 10px;
     }
     .rio-route-mode {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12.5px;
       letter-spacing: 0.6px;
       color: var(--parchment);
       background: transparent;
@@ -1126,8 +1158,9 @@
       display: block;
       text-align: center;
       margin-top: 10px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12.5px;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1141,8 +1174,9 @@
       text-align: center;
     }
     .rio-route-btn {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10.5px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12.5px;
       letter-spacing: 1px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1154,57 +1188,75 @@
       cursor: pointer;
     }
 
-    .rio-filters {
+    /* Guia por categoria — sanfona (uma aberta por vez; filtra o mapa). */
+    .rio-acc {
+      margin-top: 26px;
+      border-top: 1px solid var(--ochre-line);
+    }
+
+    .rio-acc-head {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 26px;
-    }
-
-    .rio-chip {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 1.6px;
-      text-transform: uppercase;
-      color: var(--parchment);
+      align-items: baseline;
+      gap: 4px 10px;
+      width: 100%;
+      padding: 18px 2px 14px;
       background: transparent;
-      border: 1px solid var(--ochre-line);
-      padding: 8px 12px;
+      border: none;
       cursor: pointer;
-      transition: background 0.25s ease, color 0.25s ease;
+      text-align: left;
+      color: var(--parchment);
+      -webkit-appearance: none;
+      appearance: none;
     }
 
-    .rio-chip:hover {
-      border-color: var(--ochre-earth);
-    }
-
-    .rio-chip.active {
-      background: var(--ochre-earth);
-      border-color: var(--ochre-earth);
-      color: #080d0b;
-    }
-
-    .rio-cat {
-      margin-top: 36px;
-      border-top: 1px solid var(--ochre-line);
-      padding-top: 20px;
-    }
-
-    .rio-cat-code {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+    .rio-acc-code {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 12px;
+      font-weight: 500;
       letter-spacing: 1.8px;
       color: var(--ochre-earth);
       text-transform: uppercase;
-      display: block;
-      margin-bottom: 6px;
+      white-space: nowrap;
     }
 
-    .rio-cat h3 {
+    .rio-acc-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: clamp(22px, 5.5vw, 26px);
       font-weight: 500;
-      color: var(--parchment);
-      margin-bottom: 4px;
+      line-height: 1.2;
+    }
+
+    .rio-acc-count {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      white-space: nowrap;
+    }
+
+    .rio-acc-chev {
+      margin-left: auto;
+      font-size: 16px;
+      line-height: 1;
+      color: var(--ochre-earth);
+      transition: transform 0.25s ease;
+      flex: 0 0 auto;
+    }
+
+    .rio-acc.open .rio-acc-chev {
+      transform: rotate(180deg);
+    }
+
+    .rio-acc-body {
+      display: none;
+      padding-bottom: 8px;
+    }
+
+    .rio-acc.open .rio-acc-body {
+      display: block;
     }
 
     .rio-cat-note {
@@ -1282,8 +1334,9 @@
     }
 
     .rio-tile-name .rio-maybe {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1296,8 +1349,9 @@
 
     .rio-tile-meta {
       margin-top: 4px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -1310,8 +1364,9 @@
 
     .rio-tile-more {
       margin-top: 6px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9.5px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11.5px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1351,8 +1406,9 @@
       padding: 20px;
       text-align: center;
       gap: 8px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 13px;
       letter-spacing: 1.2px;
       color: var(--parchment-muted);
       background: #0d1411;
@@ -1371,8 +1427,9 @@
       justify-content: space-between;
       align-items: center;
       padding-top: 10px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.6px;
       color: var(--parchment-muted);
       text-transform: uppercase;
@@ -1396,8 +1453,9 @@
     }
 
     .rio-name .rio-maybe {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1412,8 +1470,9 @@
       display: flex;
       flex-wrap: wrap;
       gap: 4px 16px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.2px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -1453,8 +1512,9 @@
     .rio-quote span {
       display: block;
       margin-top: 6px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       font-style: normal;
@@ -1470,8 +1530,9 @@
     }
 
     .rio-tag {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1.4px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -1485,8 +1546,9 @@
     }
 
     .rio-link {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1496,20 +1558,39 @@
     }
 
     .rio-note {
-      margin-top: 30px;
+      margin-top: 14px;
       background: var(--bg-base);
       border: 1px solid var(--quartz-border);
-      padding: 20px clamp(16px, 4vw, 24px);
+      padding: 12px clamp(16px, 4vw, 24px);
     }
 
-    .rio-note-title {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+    .rio-note-summary {
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 13px;
+      font-weight: 500;
       letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--ochre-earth);
-      display: block;
-      margin-bottom: 12px;
+      cursor: pointer;
+      list-style: none;
+      padding: 2px 0;
+    }
+
+    .rio-note-summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .rio-note-summary::after {
+      content: " +";
+      color: var(--parchment-muted);
+    }
+
+    .rio-note[open] .rio-note-summary::after {
+      content: " −";
+    }
+
+    .rio-note p:first-of-type {
+      margin-top: 10px;
     }
 
     .rio-note p {
@@ -1526,15 +1607,6 @@
     .rio-note strong {
       color: var(--parchment);
       font-weight: 500;
-    }
-
-    .rio-empty {
-      display: none;
-      font-size: 17px;
-      font-style: italic;
-      color: var(--parchment-muted);
-      text-align: center;
-      padding: 22px 0 6px;
     }
 
     /* --- Detalhe do lugar (estilo Airbnb): tela cheia sobre o grid --- */
@@ -1578,8 +1650,9 @@
 
     .rio-back-btn,
     .rio-close-btn {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--parchment);
@@ -1640,8 +1713,9 @@
     }
 
     .view-back {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1665,8 +1739,9 @@
     }
 
     .home-kicker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 2.4px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1744,8 +1819,9 @@
     }
 
     .glass-code {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -1771,8 +1847,9 @@
     }
 
     .glass-meta {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 1.6px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -1781,8 +1858,9 @@
     }
 
     .glass-cta {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -2002,13 +2080,6 @@
       border-radius: 12px;
     }
 
-    .rio-chip {
-      background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
-      -webkit-backdrop-filter: blur(12px) saturate(130%);
-      backdrop-filter: blur(12px) saturate(130%);
-      border: 1px solid rgba(232, 226, 215, 0.18);
-      border-radius: 999px;
-    }
 
     .rio-tag {
       background: linear-gradient(135deg, rgba(232, 226, 215, 0.08) 0%, rgba(232, 226, 215, 0.03) 50%, rgba(20, 33, 27, 0.45) 100%);
@@ -2027,7 +2098,7 @@
       border-color: rgba(232, 226, 215, 0.18);
     }
 
-    .lightbox-media-wrap, .rio-map-frame .rio-leaflet-map {
+    .lightbox-media-wrap, .rio-map-frame .rio-map {
       border-radius: 12px;
     }
 
@@ -2087,8 +2158,9 @@
     }
 
     .rio-lua-phase {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 12px;
       letter-spacing: 1.8px;
       text-transform: uppercase;
       color: var(--ochre-earth);
@@ -2106,11 +2178,12 @@
     }
 
     .rio-lua-arc {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 10px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-size: 12px;
+      font-weight: 500;
       letter-spacing: 1.2px;
       color: var(--parchment-muted);
-      margin-top: 14px;
+      margin-top: 8px;
       line-height: 1.7;
     }
 
@@ -2125,8 +2198,9 @@
     /* Rótulo discreto do capítulo — camada de navegação (I / II). */
     .view-chapter {
       display: block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -2134,8 +2208,9 @@
     }
 
     .glass-chapter {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 9px;
+      font-family: 'EB Garamond', Georgia, serif;
+      font-weight: 500;
+      font-size: 11px;
       letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--parchment-muted);
@@ -2145,7 +2220,7 @@
 
     /* ==================== 12. CONTADORES — PADRÃO ÚNICO, EDITORIAL ==================== */
     /* Um só padrão para os dois contadores (relação e viagem): sem cartão de
-       estatísticas, números em Cormorant Garamond, rótulos em IBM Plex Mono
+       estatísticas, números em Cormorant Garamond, rótulos em EB Garamond
        com tracking, divisórias finas de 1px. Vem depois das seções 10 e 11,
        então vence os fundos de vidro e as caixas dos .time-unit. */
     .realtime-wrapper,
@@ -2178,7 +2253,7 @@
     }
 
     .rio-lua-moon svg {
-      width: clamp(72px, 22vw, 92px);
+      width: clamp(56px, 16vw, 72px);
     }
 
     .realtime-grid,
@@ -2210,8 +2285,13 @@
       line-height: 1;
     }
 
+    /* Contagem da lua (Nosso Rio): numeros um pouco menores, mais discretos. */
+    .rio-lua .time-value {
+      font-size: clamp(24px, 6.5vw, 32px);
+    }
+
     .time-name {
-      font-size: 9px;
+      font-size: 11px;
       letter-spacing: 2px;
       margin-top: 8px;
     }
@@ -2237,10 +2317,10 @@
       <div class="gate-numeral">07</div>
       <h1 class="gate-title">Camilla e Lucas</h1>
       <p class="gate-desc">
-        Sob a mesma lua, o nosso site: um lugar vivo, onde cada capítulo da gente encontra o próximo.
+        Sob a mesma lua, um lugar vivo, onde cada capítulo da gente encontra o próximo.
       </p>
       <p class="gate-phrase">Um lugar só nosso. Digite a palavra para entrar.</p>
-      <input class="gate-pass" id="gate-pass" type="password" placeholder="Palavra" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palavra para entrar" onkeydown="if(event.key==='Enter'){event.preventDefault();tryGateEnter();}" />
+      <input class="gate-pass" id="gate-pass" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palavra para entrar" onkeydown="if(event.key==='Enter'){event.preventDefault();tryGateEnter();}" />
       <p class="gate-error" id="gate-error" role="alert" hidden>Palavra incorreta, tente de novo.</p>
       <button class="enter-btn" type="button" onclick="tryGateEnter()">
         <span>Entrar</span>
@@ -2433,87 +2513,37 @@
     <div class="rio-guide-head">
       <span class="rio-code">IV • Nosso Rio — 15 — 22 . 01 . 2027 • Recreio dos Bandeirantes</span>
       <h2 class="rio-title">Sob a lua do <em>Recreio</em></h2>
-      <p class="rio-lead">
-        Sete dias de descanso, sem compromisso e sem roteiro turístico. Esta é a nossa sessão de escolhas: lugares para comer, beber e ver o mar — para decidir juntos, na hora, sem pressa.
-      </p>
-      <div class="lyric-epigraph">“A lua que começou no nosso dia 07 cresce com a gente até ficar cheia no dia de voltar.”</div>
+      <p class="rio-lead">Sete dias para comer, beber e ver o mar — escolhidos juntos, sem pressa.</p>
 
-      <!-- O ciclo da viagem, em três luas -->
-      <div class="rio-moon-row">
-        <div class="lunar-badge">
-          <svg width="32" height="32" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
-            <circle cx="18" cy="18" r="11" fill="#080d0b" stroke="rgba(232, 226, 215, 0.35)" stroke-width="1"/>
-          </svg>
-          <div class="lunar-info">
-            <span>Lua Nova • 07 . 01 . 2027</span>
-            <span>O ciclo recomeça no nosso dia 07</span>
-          </div>
-        </div>
-        <div class="lunar-badge">
-          <svg width="32" height="32" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
-            <path d="M18 3 A15 15 0 0 1 18 33 A10 15 0 0 0 18 3 Z" fill="#e8e2d7" opacity="0.9"/>
-          </svg>
-          <div class="lunar-info">
-            <span>Quarto Crescente • 15 . 01 . 2027</span>
-            <span>A viagem começa com a lua crescendo</span>
-          </div>
-        </div>
-        <div class="lunar-badge">
-          <svg width="32" height="32" viewBox="0 0 36 36">
-            <circle cx="18" cy="18" r="15" fill="#080d0b" stroke="rgba(184, 146, 94, 0.45)" stroke-width="1"/>
-            <circle cx="18" cy="18" r="11" fill="#e8e2d7" opacity="0.9"/>
-          </svg>
-          <div class="lunar-info">
-            <span>Lua Cheia • Superlua do Lobo • 22 . 01 . 2027</span>
-            <span>A maior lua cheia de 2027, no dia de voltar</span>
-          </div>
-        </div>
-      </div>
+      <!-- O ciclo da viagem, em uma faixa compacta -->
+      <p class="rio-moon-strip">07 . 01 — lua nova · 15 . 01 — quarto crescente, a ida · 22 . 01 — lua cheia, a superlua do Lobo, a volta</p>
     </div>
     <div class="rio-guide-body">
 
       <!-- Mapa da região -->
       <div class="rio-map-frame">
-        <div id="rio-leaflet-map" class="rio-leaflet-map" role="application" aria-label="Mapa interativo com os lugares do guia"></div>
-        <div class="rio-map-legend" id="rio-map-legend" aria-label="Legenda do mapa"></div>
+        <div id="rio-map" class="rio-map" role="application" aria-label="Mapa interativo com os lugares do guia"></div>
         <div class="rio-route" id="rio-route">
           <div class="rio-route-hint">Toque num ponto do mapa para ver a rota a partir do Recreio dos Bandeirantes.</div>
         </div>
         <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias em linha reta</div>
       </div>
 
-      <!-- Filtros -->
-      <div class="rio-filters" id="rio-filters" role="group" aria-label="Filtrar lugares">
-        <button class="rio-chip active" type="button" data-filter="todos">Todos</button>
-        <button class="rio-chip" type="button" data-filter="barato">Barato</button>
-        <button class="rio-chip" type="button" data-filter="especial">Especial</button>
-        <button class="rio-chip" type="button" data-filter="perto">Perto · até 5 km</button>
-        <button class="rio-chip" type="button" data-filter="familia">Com a família</button>
-        <button class="rio-chip" type="button" data-filter="vista">Vista</button>
-        <button class="rio-chip" type="button" data-filter="so-nos-dois">Só nós dois</button>
-      </div>
-      <p class="rio-empty" id="rio-empty">Nenhum lugar nesta seleção — tente outro filtro.</p>
-
-      <!-- IV.I — Guia, renderizado por JS a partir de rioPlaces -->
+      <!-- Guia por categoria (sanfona), renderizado por JS a partir de rioPlaces -->
       <div id="rio-categories"></div>
 
-      <!-- IV.II — Dates sob a lua, renderizado por JS a partir de rioPlaces -->
-      <div id="rio-dates"></div>
-
       <!-- Clima -->
-      <div class="rio-note">
-        <span class="rio-note-title">O tempo por lá — janeiro no Rio</span>
+      <details class="rio-note">
+        <summary class="rio-note-summary">O tempo por lá — janeiro no Rio</summary>
         <p>Média de janeiro: máxima de <strong>~30,5 °C</strong>, mínima de <strong>~24 °C</strong>. Janeiro é o mês mais chuvoso do ano, mas a chuva costuma vir em temporais fortes e curtos no fim da tarde — manhã de sol, aguaceiro às 17h, e o céu abre de novo. Praia de manhã, bar e restaurante no fim da tarde.</p>
         <p>A previsão real dos dias 15 a 22 de janeiro só existe a partir de ~01/01/2027 — este quadro será atualizado na semana da viagem.</p>
-      </div>
+      </details>
 
       <!-- Nota sobre os dados -->
-      <div class="rio-note">
-        <span class="rio-note-title">Sobre os preços e as notas</span>
+      <details class="rio-note">
+        <summary class="rio-note-summary">Sobre os preços e as notas</summary>
         <p>Preços e notas foram verificados em dezembro de 2026 e podem mudar até janeiro — alta temporada mexe nos valores de quiosques e buffets. Distâncias em linha reta.</p>
-      </div>
+      </details>
 
       <!-- Contagem com a lua real — fase de hoje + regressiva para a ida -->
       <div class="rio-lua" id="rio-lua">
@@ -2571,7 +2601,7 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@5.18.0/dist/maplibre-gl.js"></script>
   <script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
@@ -3249,8 +3279,8 @@
       { id: "bar-refinado", code: "IV.I · 06", title: "Bar refinado", note: "Drinks e coquetelaria, um pouco mais arrumado." },
       { id: "praia", code: "IV.I · 07", title: "Praias", note: "Areia, mar e quiosque — entrada gratuita." },
       { id: "vista", code: "IV.I · 08", title: "Vistas estilo Musa", note: "Sentar com vista, tomar um suco — sem trilha." },
-      { id: "instagramavel", code: "IV.I · 09", title: "Lugares instagramáveis", note: "A foto boa, sem esforço e sem trilha." },
-      { id: "beach-club", code: "IV.I · 10", title: "Beach Club", note: "O dia inteiro na areia, com estrutura — bangalô, drinks e DJ." }
+      { id: "beach-club", code: "IV.I · 09", title: "Beach Club", note: "O dia inteiro na areia, com estrutura — bangalô, drinks e DJ." },
+      { id: "instagramavel", code: "IV.I · 10", title: "Lugares instagramáveis", note: "A foto boa, sem esforço e sem trilha." }
     ];
 
     const rioPlaces = [
@@ -3886,81 +3916,66 @@
       if (rioLastTile && rioLastTile.focus) rioLastTile.focus();
     }
 
+    var rioAccOpen = "cafe";
+
     function rioRender() {
       const guide = document.getElementById("rio-categories");
-      const dates = document.getElementById("rio-dates");
-      if (!guide || !dates) return;
+      if (!guide) return;
       rioCategories.forEach(function (cat) {
         const items = rioPlaces.filter(function (p) { return p.cats.indexOf(cat.id) !== -1; });
         if (!items.length) return;
-        const section = document.createElement("div");
-        section.className = "rio-cat";
+        const section = document.createElement("section");
+        section.className = "rio-acc" + (cat.id === rioAccOpen ? " open" : "");
         section.setAttribute("data-cat", cat.id);
-        let html = '<span class="rio-cat-code">' + rioEscape(cat.code) + '</span><h3>' + rioEscape(cat.title) + '</h3><p class="rio-cat-note">' + rioEscape(cat.note) + '</p><div class="rio-cards">';
+        const count = items.length + (items.length === 1 ? " lugar" : " lugares");
+        let html = '<button type="button" class="rio-acc-head" aria-expanded="' + (cat.id === rioAccOpen ? "true" : "false") + '">' +
+          '<span class="rio-acc-code">' + rioEscape(cat.code) + '</span>' +
+          '<span class="rio-acc-title">' + rioEscape(cat.title) + '</span>' +
+          '<span class="rio-acc-count">' + rioEscape(count) + '</span>' +
+          '<span class="rio-acc-chev" aria-hidden="true">▾</span>' +
+          '</button>' +
+          '<div class="rio-acc-body"><p class="rio-cat-note">' + rioEscape(cat.note) + '</p><div class="rio-cards">';
         items.forEach(function (p) { html += rioTileHTML(p); });
-        html += '</div>';
+        html += '</div></div>';
         section.innerHTML = html;
-        if (cat.id === "date") {
-          dates.appendChild(section);
-        } else {
-          guide.appendChild(section);
-        }
+        section.querySelector(".rio-acc-head").addEventListener("click", function () {
+          rioAccToggle(cat.id);
+        });
+        guide.appendChild(section);
       });
     }
 
-    function rioApplyFilter(filter) {
-      let visible = 0;
-      document.querySelectorAll("#rio-guide .rio-tile").forEach(function (card) {
-        let show = true;
-        if (filter === "barato") show = card.dataset.band === "$";
-        else if (filter === "especial") show = card.dataset.band === "$$$";
-        else if (filter === "perto") show = parseFloat(card.dataset.dist) <= 5;
-        else if (filter === "familia") show = card.dataset.family === "1";
-        else if (filter === "vista") show = card.dataset.vista === "1";
-        else if (filter === "so-nos-dois") show = card.dataset.date === "1";
-        card.style.display = show ? "" : "none";
-        if (show) visible++;
-      });
-      document.querySelectorAll("#rio-guide .rio-cat").forEach(function (cat) {
-        const anyVisible = Array.prototype.some.call(cat.querySelectorAll(".rio-tile"), function (c) { return c.style.display !== "none"; });
-        cat.style.display = anyVisible ? "" : "none";
-      });
-      const empty = document.getElementById("rio-empty");
-      if (empty) empty.style.display = visible === 0 ? "block" : "none";
+    function rioAccToggle(catId) {
+      rioAccSet(catId === rioAccOpen ? null : catId, true);
     }
 
-    document.querySelectorAll("#rio-filters .rio-chip").forEach(function (chip) {
-      chip.addEventListener("click", function () {
-        document.querySelectorAll("#rio-filters .rio-chip").forEach(function (c) { c.classList.remove("active"); });
-        chip.classList.add("active");
-        rioApplyFilter(chip.dataset.filter);
-        rioMapApplyFilter(chip.dataset.filter);
+    function rioAccSet(catId, scroll) {
+      rioAccOpen = catId;
+      document.querySelectorAll("#rio-categories .rio-acc").forEach(function (sec) {
+        var open = sec.getAttribute("data-cat") === catId;
+        sec.classList.toggle("open", open);
+        var head = sec.querySelector(".rio-acc-head");
+        if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
       });
-    });
+      rioMapApplyCategory(catId);
+      if (scroll && catId) {
+        var sec = document.querySelector('#rio-categories .rio-acc[data-cat="' + catId + '"]');
+        if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    }
 
     // ==================== MAPA INTERATIVO — NOSSO RIO ====================
-    // Leaflet + OpenStreetMap. Origem das rotas: Recreio dos Bandeirantes.
-    // (As coordenadas da origem vivem só no código; o número da casa nunca
-    // aparece em texto visível do site.)
+    // MapLibre GL + CARTO Positron (claro, com prédios 3D). Origem das rotas:
+    // Recreio dos Bandeirantes. (As coordenadas da origem vivem só no código;
+    // o número da casa nunca aparece em texto visível do site.)
     var RIO_ORIGIN = { lat: -23.01475, lon: -43.45455, label: "Recreio dos Bandeirantes" };
-    var RIO_CAT_COLORS = {
-      cafe: "#c98f2e", brunch: "#e07856", almoco: "#7fae7a", janta: "#5b8c8a",
-      date: "#c05f7a", "bar-boemio": "#d9c25a", "bar-refinado": "#8f7cc0",
-      praia: "#4fa3c7", vista: "#a3b86b", "beach-club": "#e08a3c", instagramavel: "#d16ba5"
-    };
+    var RIO_MAP_STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
     var rioMap = null;
     var rioMapMarkers = [];
     var rioRouteLayers = { car: null, foot: null };
     var rioRouteInfo = null;
     var rioRouteMode = "car";
-
-    function rioCatColor(p) {
-      var cats = p.cats || [];
-      for (var i = 0; i < cats.length; i++) {
-        if (RIO_CAT_COLORS[cats[i]]) return RIO_CAT_COLORS[cats[i]];
-      }
-      return "#b8925e";
-    }
+    var rioPinPopup = null;
 
     function rioFormatKm(meters) {
       return (meters / 1000).toFixed(1).replace(".", ",") + " km";
@@ -3977,49 +3992,94 @@
         "&destination=" + p.lat + "," + p.lon + "&travelmode=driving";
     }
 
+    function rioPinElement(p) {
+      var el = document.createElement("div");
+      el.className = "rio-photo-pin";
+      el.setAttribute("role", "button");
+      el.setAttribute("aria-label", p.name);
+      var shape = document.createElement("div");
+      shape.className = "rio-photo-pin-shape";
+      var img = document.createElement("div");
+      img.className = "rio-photo-pin-img";
+      if (p.photo) img.style.backgroundImage = 'url("' + p.photo + '")';
+      shape.appendChild(img);
+      el.appendChild(shape);
+      el.addEventListener("click", function () {
+        if (rioPinPopup) { rioPinPopup.remove(); rioPinPopup = null; }
+        rioMapShowRoute(p);
+        rioOpenDetail(p.id);
+      });
+      el.addEventListener("mouseenter", function () {
+        if (!rioMap || typeof maplibregl === "undefined") return;
+        if (rioPinPopup) rioPinPopup.remove();
+        rioPinPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 16, className: "rio-pin-popup" })
+          .setLngLat([p.lon, p.lat])
+          .setHTML(rioEscape(p.name))
+          .addTo(rioMap);
+      });
+      el.addEventListener("mouseleave", function () {
+        if (rioPinPopup) { rioPinPopup.remove(); rioPinPopup = null; }
+      });
+      return el;
+    }
+
     function rioMapInit() {
-      var el = document.getElementById("rio-leaflet-map");
+      var el = document.getElementById("rio-map");
       if (!el) return;
-      if (rioMap) { try { rioMap.invalidateSize(); } catch (e) {} return; }
-      if (typeof L === "undefined") {
+      if (rioMap) { try { rioMap.resize(); } catch (e) {} return; }
+      if (typeof maplibregl === "undefined") {
         el.innerHTML = '<div class="rio-route-hint" style="padding:120px 16px;">Mapa indisponível no momento — <a class="rio-route-gmaps" href="https://www.google.com/maps/search/?api=1&query=Recreio+dos+Bandeirantes+Rio+de+Janeiro" target="_blank" rel="noopener">abrir no Google Maps →</a></div>';
         return;
       }
-      rioMap = L.map(el, { scrollWheelZoom: false });
-      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-      }).addTo(rioMap);
-      var bounds = [];
+      try {
+        rioMap = new maplibregl.Map({
+          container: el,
+          style: RIO_MAP_STYLE,
+          center: [RIO_ORIGIN.lon, RIO_ORIGIN.lat],
+          zoom: 12,
+          pitch: 45,
+          bearing: 0,
+          maxPitch: 60,
+          scrollZoom: false,
+          attributionControl: true
+        });
+      } catch (e) {
+        el.innerHTML = '<div class="rio-route-hint" style="padding:120px 16px;">Mapa indisponível no momento — <a class="rio-route-gmaps" href="https://www.google.com/maps/search/?api=1&query=Recreio+dos+Bandeirantes+Rio+de+Janeiro" target="_blank" rel="noopener">abrir no Google Maps →</a></div>';
+        return;
+      }
+      rioMap.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: true }), "top-right");
+      rioMap.on("load", function () {
+        try {
+          var layers = rioMap.getStyle().layers || [];
+          var firstSymbol = null;
+          for (var i = 0; i < layers.length; i++) {
+            if (layers[i].type === "symbol") { firstSymbol = layers[i].id; break; }
+          }
+          var bld = {
+            id: "rio-3d-buildings",
+            type: "fill-extrusion",
+            source: "protomaps",
+            "source-layer": "buildings",
+            minzoom: 14,
+            paint: {
+              "fill-extrusion-color": "#e2e2e2",
+              "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["get", "height"], 8],
+              "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
+              "fill-extrusion-opacity": 0.85
+            }
+          };
+          if (firstSymbol) rioMap.addLayer(bld, firstSymbol);
+          else rioMap.addLayer(bld);
+        } catch (e) { /* sem prédios 3D, o mapa claro continua valendo */ }
+      });
       rioPlaces.forEach(function (p) {
         if (typeof p.lat !== "number" || typeof p.lon !== "number") return;
-        var color = rioCatColor(p);
-        var marker = L.marker([p.lat, p.lon], {
-          icon: L.divIcon({
-            className: "rio-pin",
-            html: '<span style="background:' + color + '"></span>',
-            iconSize: [18, 18],
-            iconAnchor: [9, 9]
-          }),
-          title: p.name
-        });
-        marker.on("click", function () {
-          rioMapShowRoute(p);
-          rioOpenDetail(p.id);
-        });
-        marker.addTo(rioMap);
+        var marker = new maplibregl.Marker({ element: rioPinElement(p), anchor: "bottom", offset: [0, -8] })
+          .setLngLat([p.lon, p.lat])
+          .addTo(rioMap);
         rioMapMarkers.push({ marker: marker, place: p });
-        bounds.push([p.lat, p.lon]);
       });
-      if (bounds.length) rioMap.fitBounds(bounds, { padding: [24, 24] });
-      else rioMap.setView([RIO_ORIGIN.lat, RIO_ORIGIN.lon], 12);
-      var legend = document.getElementById("rio-map-legend");
-      if (legend) {
-        legend.innerHTML = rioCategories.map(function (cat) {
-          var color = RIO_CAT_COLORS[cat.id] || "#b8925e";
-          return '<span><i style="background:' + color + '"></i>' + rioEscape(cat.title) + '</span>';
-        }).join("");
-      }
+      rioMapApplyCategory(rioAccOpen);
     }
 
     function rioRoutePanelHTML(p) {
@@ -4047,8 +4107,10 @@
     }
 
     function rioRouteClear() {
+      if (!rioMap) { rioRouteLayers = { car: null, foot: null }; return; }
       ["car", "foot"].forEach(function (mode) {
-        if (rioRouteLayers[mode] && rioMap) { try { rioMap.removeLayer(rioRouteLayers[mode]); } catch (e) {} }
+        if (rioMap.getLayer("rio-route-" + mode)) { try { rioMap.removeLayer("rio-route-" + mode); } catch (e) {} }
+        if (rioMap.getSource("rio-route-" + mode)) { try { rioMap.removeSource("rio-route-" + mode); } catch (e) {} }
         rioRouteLayers[mode] = null;
       });
     }
@@ -4057,10 +4119,28 @@
       if (!rioMap || !rioRouteInfo || !rioRouteInfo[mode] || !rioRouteInfo[mode].geometry) return;
       rioRouteClear();
       var isFoot = (mode === "foot");
-      rioRouteLayers[mode] = L.geoJSON(rioRouteInfo[mode].geometry, {
-        style: { color: isFoot ? "#e8e2d7" : "#b8925e", weight: 4, opacity: 0.9, dashArray: isFoot ? "2 8" : null }
-      }).addTo(rioMap);
-      try { rioMap.fitBounds(rioRouteLayers[mode].getBounds(), { padding: [30, 30] }); } catch (e) {}
+      try {
+        rioMap.addSource("rio-route-" + mode, { type: "geojson", data: rioRouteInfo[mode].geometry });
+        var paint = {
+          "line-color": isFoot ? "#3f4f47" : "#a97f3d",
+          "line-width": 4,
+          "line-opacity": 0.9
+        };
+        if (isFoot) paint["line-dasharray"] = [0.5, 2];
+        rioMap.addLayer({
+          id: "rio-route-" + mode,
+          type: "line",
+          source: "rio-route-" + mode,
+          layout: { "line-join": "round", "line-cap": "round" },
+          paint: paint
+        });
+        rioRouteLayers[mode] = true;
+        var coords = rioRouteInfo[mode].geometry.coordinates;
+        if (coords && coords.length) {
+          var b = coords.reduce(function (bb, c) { return bb.extend(c); }, new maplibregl.LngLatBounds(coords[0], coords[0]));
+          rioMap.fitBounds(b, { padding: 40 });
+        }
+      } catch (e) {}
     }
 
     function rioRouteSetMode(mode) {
@@ -4118,20 +4198,18 @@
       if (frame && frame.scrollIntoView) frame.scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
-    function rioMapApplyFilter(filter) {
+    function rioMapApplyCategory(catId) {
       if (!rioMap) return;
+      var visible = [];
       rioMapMarkers.forEach(function (entry) {
-        var p = entry.place;
-        var show = true;
-        if (filter === "barato") show = p.band === "$";
-        else if (filter === "especial") show = p.band === "$$$";
-        else if (filter === "perto") show = p.dist <= 5;
-        else if (filter === "familia") show = !!p.family;
-        else if (filter === "vista") show = !!p.vista;
-        else if (filter === "so-nos-dois") show = !!p.dateNight;
-        if (show) entry.marker.addTo(rioMap);
-        else rioMap.removeLayer(entry.marker);
+        var show = !catId || (entry.place.cats || []).indexOf(catId) !== -1;
+        if (show) { entry.marker.addTo(rioMap); visible.push([entry.place.lon, entry.place.lat]); }
+        else { entry.marker.remove(); }
       });
+      if (visible.length) {
+        var b = visible.reduce(function (bb, c) { return bb.extend(c); }, new maplibregl.LngLatBounds(visible[0], visible[0]));
+        try { rioMap.fitBounds(b, { padding: 40, maxZoom: 15 }); } catch (e) {}
+      }
     }
 
     document.addEventListener("click", function (e) {
