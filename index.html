@@ -8,6 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
   <style>
     :root {
       /* Paleta Escura: Quartzo Verde Profundo, Pedra Bruta e Linho */
@@ -179,6 +180,54 @@
     .enter-btn:active {
       background: var(--ochre-earth);
       color: var(--bg-base);
+    }
+    .gate-phrase {
+      font-size: clamp(15px, 4vw, 16.5px);
+      font-style: italic;
+      color: var(--parchment);
+      max-width: 295px;
+      margin: 0 auto 16px;
+      line-height: 1.55;
+    }
+
+    .gate-pass {
+      display: block;
+      width: 100%;
+      max-width: 295px;
+      margin: 0 auto 12px;
+      padding: 12px 14px;
+      background: rgba(8, 13, 11, 0.55);
+      border: 1px solid var(--quartz-border-strong);
+      color: var(--parchment);
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      letter-spacing: 3px;
+      text-align: center;
+      outline: none;
+    }
+
+    .gate-pass:focus {
+      border-color: var(--ochre-earth);
+    }
+
+    .gate-pass::placeholder {
+      color: var(--parchment-muted);
+      letter-spacing: 2px;
+    }
+
+    .gate-error {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1.2px;
+      color: #d98a7a;
+      max-width: 295px;
+      margin: 0 auto 12px;
+    }
+
+    #folio-gate.gate-unlocked .gate-phrase,
+    #folio-gate.gate-unlocked .gate-pass,
+    #folio-gate.gate-unlocked .gate-error {
+      display: none;
     }
 
     /* ==================== 2. PLAYER FLUTUANTE (BARRA INFERIOR) ==================== */
@@ -690,6 +739,9 @@
       text-align: center;
       padding-top: 34px;
       border-top: 1px solid var(--quartz-border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
     .archive-colophon p {
@@ -706,6 +758,7 @@
       letter-spacing: 2.2px;
       text-transform: uppercase;
       color: var(--ochre-earth);
+      text-align: center;
     }
 
     .colophon-coords {
@@ -716,6 +769,7 @@
       text-transform: uppercase;
       color: var(--parchment-muted);
       opacity: 0.72;
+      text-align: center;
     }
 
     /* ==================== 7. LIGHTBOX SOMENTE COM X TRANSLÚCIDO NA FOTO ==================== */
@@ -954,12 +1008,12 @@
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.48);
     }
 
-    .rio-map-frame iframe {
+    .rio-map-frame .rio-leaflet-map {
+      position: relative;
       width: 100%;
       height: 320px;
-      border: 0;
       display: block;
-      filter: grayscale(100%) contrast(108%) brightness(96%);
+      background: #0e1713;
     }
 
     .rio-map-note {
@@ -970,6 +1024,134 @@
       text-transform: uppercase;
       color: var(--parchment-muted);
       text-align: center;
+    }
+    /* Mapa interativo (Leaflet) — pontos por categoria e rotas */
+    .rio-map-frame .leaflet-container {
+      font-family: 'IBM Plex Mono', monospace;
+      background: #0e1713;
+    }
+    .rio-map-frame .leaflet-div-icon {
+      background: transparent;
+      border: none;
+    }
+    .rio-map-frame .leaflet-control-attribution {
+      background: rgba(8, 13, 11, 0.72);
+      color: rgba(232, 226, 215, 0.65);
+      font-size: 9px;
+    }
+    .rio-map-frame .leaflet-control-attribution a {
+      color: rgba(232, 226, 215, 0.8);
+    }
+    .rio-map-frame .leaflet-control-zoom a {
+      background: rgba(20, 33, 27, 0.92);
+      color: #e8e2d7;
+      border-color: rgba(154, 186, 168, 0.28);
+    }
+    .rio-pin span {
+      display: block;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 2px solid #e8e2d7;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+      cursor: pointer;
+    }
+    .rio-map-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .rio-map-legend span {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 9.5px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      white-space: nowrap;
+    }
+    .rio-map-legend i {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+    .rio-route {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--quartz-border);
+      border-radius: 12px;
+      background: rgba(20, 33, 27, 0.55);
+    }
+    .rio-route-hint {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--parchment-muted);
+      text-align: center;
+    }
+    .rio-route-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 19px;
+      color: var(--parchment);
+      text-align: center;
+    }
+    .rio-route-modes {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .rio-route-mode {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.6px;
+      color: var(--parchment);
+      background: transparent;
+      border: 1px solid var(--quartz-border-strong);
+      border-radius: 999px;
+      padding: 7px 12px;
+      cursor: pointer;
+    }
+    .rio-route-mode.active {
+      background: var(--ochre-earth);
+      border-color: var(--ochre-earth);
+      color: #080d0b;
+    }
+    .rio-route-gmaps {
+      display: block;
+      text-align: center;
+      margin-top: 10px;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      text-decoration: none;
+    }
+    .rio-route-fallback {
+      margin-top: 8px;
+      font-size: 14px;
+      font-style: italic;
+      color: var(--parchment-muted);
+      text-align: center;
+    }
+    .rio-route-btn {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 10.5px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--ochre-earth);
+      background: transparent;
+      border: 1px solid var(--quartz-border-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      margin-top: 12px;
+      cursor: pointer;
     }
 
     .rio-filters {
@@ -1845,7 +2027,7 @@
       border-color: rgba(232, 226, 215, 0.18);
     }
 
-    .lightbox-media-wrap, .rio-map-frame iframe {
+    .lightbox-media-wrap, .rio-map-frame .rio-leaflet-map {
       border-radius: 12px;
     }
 
@@ -2057,7 +2239,10 @@
       <p class="gate-desc">
         Sob a mesma lua, o nosso site: um lugar vivo, onde cada capítulo da gente encontra o próximo.
       </p>
-      <button class="enter-btn" type="button" onclick="enterArchive()">
+      <p class="gate-phrase">Um lugar só nosso. Digite a palavra para entrar.</p>
+      <input class="gate-pass" id="gate-pass" type="password" placeholder="Palavra" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Palavra para entrar" onkeydown="if(event.key==='Enter'){event.preventDefault();tryGateEnter();}" />
+      <p class="gate-error" id="gate-error" role="alert" hidden>Palavra incorreta, tente de novo.</p>
+      <button class="enter-btn" type="button" onclick="tryGateEnter()">
         <span>Entrar</span>
         <span aria-hidden="true">→</span>
       </button>
@@ -2094,10 +2279,10 @@
   <!-- ==================== 3. CONTEÚDO PRINCIPAL ==================== -->
   <main class="archive-container">
 
-    <!-- INÍCIO — dois capítulos -->
+    <!-- INÍCIO — vários capítulos -->
     <div class="site-view" id="view-home">
       <header class="home-hero">
-        <span class="home-kicker">Dois capítulos · uma mesma lua</span>
+        <span class="home-kicker">Vários capítulos · uma mesma lua</span>
       </header>
       <div class="home-cards">
         <article class="glass-card" role="button" tabindex="0" aria-label="Abrir a homenagem" onclick="showView('homenagem')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showView('homenagem');}">
@@ -2291,7 +2476,11 @@
 
       <!-- Mapa da região -->
       <div class="rio-map-frame">
-        <iframe title="Mapa — Recreio dos Bandeirantes e Barra da Tijuca" src="https://maps.google.com/maps?q=Rua%20Jorge%20Em%C3%ADlio%20Fontenelle%2C%20Recreio%20dos%20Bandeirantes%2C%20Rio%20de%20Janeiro&t=&z=12&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div id="rio-leaflet-map" class="rio-leaflet-map" role="application" aria-label="Mapa interativo com os lugares do guia"></div>
+        <div class="rio-map-legend" id="rio-map-legend" aria-label="Legenda do mapa"></div>
+        <div class="rio-route" id="rio-route">
+          <div class="rio-route-hint">Toque num ponto do mapa para ver a rota a partir do Recreio dos Bandeirantes.</div>
+        </div>
         <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias em linha reta</div>
       </div>
 
@@ -2382,6 +2571,7 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
   <script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
@@ -2807,6 +2997,34 @@
       }
     });
 
+    var GATE_PASSWORD = "CL070924";
+    var GATE_STORAGE_KEY = "sobMesmaLuaUnlocked";
+
+    function gateIsUnlocked() {
+      try { return sessionStorage.getItem(GATE_STORAGE_KEY) === "1"; } catch (e) { return false; }
+    }
+
+    function gateMarkUnlocked() {
+      try { sessionStorage.setItem(GATE_STORAGE_KEY, "1"); } catch (e) {}
+      var gate = document.getElementById("folio-gate");
+      if (gate) gate.classList.add("gate-unlocked");
+    }
+
+    function tryGateEnter() {
+      if (gateIsUnlocked()) { enterArchive(); return; }
+      var input = document.getElementById("gate-pass");
+      var error = document.getElementById("gate-error");
+      var value = input ? input.value.trim() : "";
+      if (value === GATE_PASSWORD) {
+        gateMarkUnlocked();
+        if (error) error.hidden = true;
+        enterArchive();
+      } else {
+        if (error) error.hidden = false;
+        if (input) { input.focus(); input.select(); }
+      }
+    }
+
     function enterArchive() {
       document.body.classList.remove("gate-locked");
       window.scrollTo(0, 0);
@@ -2969,6 +3187,7 @@
         syncAudioUI(false);
       }
 
+      if (name === "rio") rioMapInit();
       currentView = name;
       window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
@@ -3038,7 +3257,7 @@
       {
         id: "artesanos", name: "Artesanos Bakery", cats: ["cafe"], area: "Recreio",
         address: "Av. Genaro de Carvalho, 1.435 — Recreio dos Bandeirantes",
-        dist: 0.5, band: "$", price: "R$ 30–50 / pessoa",
+        dist: 0.5, lat: -23.01679, lon: -43.45896, band: "$", price: "R$ 30–50 / pessoa",
         rating: "3,7 / 5", ratingSrc: "Tripadvisor · 66 avaliações",
         quote: "Excelente atendimento e café da manhã top. Pães artesanais e super macios e recheados, porções grandes. Capuccino delicioso!",
         quoteSrc: "Tripadvisor · visita em família, dez/2022",
@@ -3051,7 +3270,7 @@
       {
         id: "emporio-cr", name: "Empório CR", cats: ["cafe", "brunch"], area: "Barra",
         address: "Av. Ayrton Senna, 2.541 — Barra da Tijuca",
-        dist: 9.5, band: "$$", price: "Buffet R$ 69,90 / pessoa (fim de semana)",
+        dist: 9.5, lat: -22.98915, lon: -43.3664, band: "$$", price: "Buffet R$ 69,90 / pessoa (fim de semana)",
         rating: "4,6 / 5", ratingSrc: "Google · 1.224 avaliações",
         quote: "Café da manhã variado e muito gostoso. Valeu a pena pelo ambiente, simpatia e boa comida.",
         quoteSrc: "Tripadvisor",
@@ -3065,7 +3284,7 @@
       {
         id: "carambola", name: "Carambola Café", cats: ["cafe"], area: "Recreio",
         address: "Estr. do Pontal, 2.277 — Recreio dos Bandeirantes",
-        dist: 6.6, band: "$", price: "Preço atual não divulgado — confirmar",
+        dist: 6.6, lat: -23.02775, lon: -43.51796, band: "$", price: "Preço atual não divulgado — confirmar",
         rating: "Nota Google não verificada", ratingSrc: "Site oficial",
         quote: "Café de manhã a lá carte em um lugar rústico com opções deliciosas, destaque para o bolo de laranja que era o bolo do dia, muito gostoso! Recomendo muito!!!",
         quoteSrc: "Ingrid Façanha · Google",
@@ -3078,7 +3297,7 @@
       {
         id: "salinas", name: "Salinas Arte e Sal", cats: ["brunch"], area: "Recreio",
         address: "Av. Lúcio Costa, 16.580 — Recreio, em frente ao Posto 10",
-        dist: 1.2, band: "$$$", price: "Buffet R$ 79,90 / pessoa",
+        dist: 1.2, lat: -23.02502, lon: -43.45787, band: "$$$", price: "Buffet R$ 79,90 / pessoa",
         rating: "3,7 / 5", ratingSrc: "Tripadvisor · 35 avaliações",
         quote: "Tudo simplesmente incrível, desde a beleza do restaurante, sua decoração, os ambientes para fotos incríveis, e a gastronomia maravilhosa e os drinks!",
         quoteSrc: "Tripadvisor · ago/2026",
@@ -3092,7 +3311,7 @@
       {
         id: "green-garden", name: "Green Garden — Cidade das Artes", cats: ["brunch"], area: "Barra",
         address: "Av. das Américas, 5.300 — Cidade das Artes, Barra da Tijuca",
-        dist: 9.3, band: "$$$", price: "Combos p/ 2: R$ 159–249",
+        dist: 9.3, lat: -22.99975, lon: -43.37179, band: "$$$", price: "Combos p/ 2: R$ 159–249",
         rating: "Nota Google não verificada", ratingSrc: "Unidade nova, fev/2026",
         quote: "Esse cantinho na Cidade das Artes é um ACHADO!",
         quoteSrc: "@cariocandocomanutri · Instagram",
@@ -3105,7 +3324,7 @@
       {
         id: "baixo-tijuquinha", name: "Baixo Tijuquinha Barra", cats: ["almoco"], area: "Barra",
         address: "Praça Euvaldo Lodi, 15, Lj A — Jardim Oceânico, Barra da Tijuca",
-        dist: 15, band: "$", price: "R$ 25–35 / pessoa",
+        dist: 15, lat: -23.00867, lon: -43.30459, band: "$", price: "R$ 25–35 / pessoa",
         rating: "Nota Google não verificada", ratingSrc: "Vídeo mar/2026",
         quote: "Bom e barato — vários clientes confirmam nos comentários.",
         quoteSrc: "Comentários · Instagram, mar/2026",
@@ -3118,7 +3337,7 @@
       {
         id: "casuarina", name: "Casuarina", cats: ["almoco"], area: "Recreio",
         address: "Av. Lúcio Costa, 16.410 — Recreio, orla do Posto 10",
-        dist: 1.1, band: "$$", price: "R$ 70–100 / pessoa dividindo",
+        dist: 1.1, lat: -23.02462, lon: -43.45706, band: "$$", price: "R$ 70–100 / pessoa dividindo",
         rating: "4,7 / 5", ratingSrc: "Google · +1.500 avaliações",
         quote: "Espetacular, bonito e delicioso.",
         quoteSrc: "Instagram · @casuarinarestaurante",
@@ -3132,7 +3351,7 @@
       {
         id: "mirante-prainha", name: "Mirante da Prainha", cats: ["almoco", "vista"], area: "Recreio",
         address: "Av. Estado da Guanabara, 689 — Praia da Prainha, Recreio",
-        dist: 6.3, band: "$$", price: "~R$ 220 o casal",
+        dist: 6.3, lat: -23.04304, lon: -43.50763, band: "$$", price: "~R$ 220 o casal",
         rating: "4,6 / 5", ratingSrc: "Google · 2.636 avaliações",
         quote: "Sem dúvidas, a vista do local é espetacular. Ficaria ali horas apreciando o mar.",
         quoteSrc: "Tripadvisor · set/2023",
@@ -3146,7 +3365,7 @@
       {
         id: "maccherone", name: "Maccherone Restaurante e Pizzaria", cats: ["janta"], area: "Barra",
         address: "Av. Lúcio Costa, 6250 — Barra da Tijuca, de frente para a praia",
-        dist: 9.8, band: "$$", price: "~R$ 150–220 o casal",
+        dist: 9.8, lat: -23.01027, lon: -43.35787, band: "$$", price: "~R$ 150–220 o casal",
         rating: "4,6 / 5", ratingSrc: "Google · 2.437 avaliações",
         quote: "O restaurante é lindo e aconchegante. Almoçamos feijoada e estava maravilhosa. Jantamos pizza e tb estava perfeita!",
         quoteSrc: "Sabrina L · Tripadvisor, out/2026",
@@ -3160,7 +3379,7 @@
       {
         id: "giuseppe", name: "Giuseppe Square", cats: ["janta"], area: "Barra",
         address: "Av. das Américas, 4666 — Barra Shopping, Barra da Tijuca",
-        dist: 10, band: "$$", price: "~R$ 150–250 o casal",
+        dist: 10, lat: -22.99945, lon: -43.35615, band: "$$", price: "~R$ 150–250 o casal",
         rating: "4,9 / 5", ratingSrc: "Tripadvisor · 1.591 avaliações",
         quote: "Adoramos a experiência! Atendimento foi atencioso e cordial. O pedido veio bem rápido e estavam deliciosos.",
         quoteSrc: "Tripadvisor · jul/2025",
@@ -3174,7 +3393,7 @@
       {
         id: "coco-bambu", name: "Coco Bambu Recreio", cats: ["janta"], area: "Recreio",
         address: "Av. das Américas, 19021, 1º andar — Recreio Shopping, Recreio",
-        dist: 3.6, band: "$$", price: "~R$ 250–350 o casal",
+        dist: 3.6, lat: -23.02057, lon: -43.48911, band: "$$", price: "~R$ 250–350 o casal",
         rating: "4,8 / 5", ratingSrc: "Tripadvisor · 252 avaliações",
         quote: "Atendimento sensacional, tudo organizado conforme solicitado na reserva.",
         quoteSrc: "Tripadvisor · nov/2026",
@@ -3188,7 +3407,7 @@
       {
         id: "shiso", name: "Shiso — Grand Hyatt", cats: ["date"], area: "Barra",
         address: "Av. Lúcio Costa, 9600 — dentro do Grand Hyatt, Barra da Tijuca",
-        dist: 8.5, band: "$$$", price: "~R$ 300–500 o casal, sem vinho caro",
+        dist: 8.5, lat: -23.00997, lon: -43.3724, band: "$$$", price: "~R$ 300–500 o casal, sem vinho caro",
         rating: "Guia Michelin Rio 2017/2018", ratingSrc: "Tripadvisor · 295 avaliações",
         quote: "Maravilhosa a experiência, fomos atendidos pelo Chef Guilherme Campos, que além de criar pratos deliciosos, nos encantou com sua sabedoria!",
         quoteSrc: "Tripadvisor · out/2023",
@@ -3202,7 +3421,7 @@
       {
         id: "merci", name: "Merci — Restaurante Lounge", cats: ["date", "bar-refinado"], area: "Barra",
         address: "Av. das Américas, 8585, loja SS119 — Vogue Square, Barra da Tijuca",
-        dist: 6.2, band: "$$$", price: "Jantar ~R$ 300–450 o casal · happy hour ~R$ 160–220",
+        dist: 6.2, lat: -23.00086, lon: -43.39608, band: "$$$", price: "Jantar ~R$ 300–450 o casal · happy hour ~R$ 160–220",
         rating: "Nota Google não verificada", ratingSrc: "Rebranding dez/2026",
         quote: "Lindo para um date.",
         quoteSrc: "Instagram · comentários",
@@ -3216,7 +3435,7 @@
       {
         id: "gabbiano", name: "Gabbiano Ristorante", cats: ["date"], area: "Barra",
         address: "Av. das Américas, 3255 — Shopping Barra Garden, Barra da Tijuca",
-        dist: 12, band: "$$$", price: "Preço não divulgado — confirmar cardápio",
+        dist: 12, lat: -23.001, lon: -43.34282, band: "$$$", price: "Preço não divulgado — confirmar cardápio",
         rating: "4,7 / 5", ratingSrc: "Google · 1.323 avaliações",
         quote: "Risotto de grana padano with excellent lamb, very nice and romantic atmosphere. Great service from Rodrigo.",
         quoteSrc: "Tripadvisor · fev/2025",
@@ -3230,7 +3449,7 @@
       {
         id: "r21", name: "R21 Bar & Restaurante", cats: ["bar-boemio"], area: "Recreio",
         address: "Estrada Benvindo de Novaes, 1878 — Recreio dos Bandeirantes",
-        dist: 0.9, band: "$", price: "~R$ 100–200 o casal · chope happy hour R$ 10,90",
+        dist: 0.9, lat: -23.01438, lon: -43.4636, band: "$", price: "~R$ 100–200 o casal · chope happy hour R$ 10,90",
         rating: "4,5 / 5", ratingSrc: "Google · 832 avaliações",
         quote: "A comida estava excelente, uma porção generosa e realmente tudo gostoso. Pedi o arroz piamontese com filé de alcatra e batatas canoa.",
         quoteSrc: "Google · via WanderBoat",
@@ -3244,7 +3463,7 @@
       {
         id: "oswaldo", name: "Bar do Oswaldo", cats: ["bar-boemio"], area: "Barra",
         address: "Estrada do Joá, 3896 — Joá, Barra da Tijuca",
-        dist: 16, band: "$", price: "~R$ 100–220 o casal",
+        dist: 16, lat: -23.01028, lon: -43.2967, band: "$", price: "~R$ 100–220 o casal",
         rating: "4,4 / 5", ratingSrc: "Google · 1.929 avaliações",
         quote: "Exceptional bar, tasty dishes, well served, top bean broth, great snacks, dry meat cm aimpim fantastic, neighborhood tradition, amazing beatings, chopp well frozen.",
         quoteSrc: "Marcio · Tripadvisor, ago/2024",
@@ -3258,7 +3477,7 @@
       {
         id: "princesa", name: "Boteco Princesa", cats: ["bar-boemio"], area: "Barra",
         address: "Av. das Américas, 7777 — Rio Design Barra, Barra da Tijuca",
-        dist: 6.8, band: "$$", price: "~R$ 160–320 o casal",
+        dist: 6.8, lat: -23.00115, lon: -43.39005, band: "$$", price: "~R$ 160–320 o casal",
         rating: "4,8 / 5", ratingSrc: "Google · 1,4 mil avaliações",
         quote: "Petiscos tradicionais, muito saborosos á moda antiga. Ótimo atendimento do João Paulo. Preço justo. Chopp bem tirado e gelado.",
         quoteSrc: "Vinicius M. · Google Maps",
@@ -3272,7 +3491,7 @@
       {
         id: "pato-laranja", name: "Pato com Laranja", cats: ["bar-refinado"], area: "Barra",
         address: "Av. do Pepê, 780 — Jardim Oceânico, Barra da Tijuca",
-        dist: 15, band: "$$$", price: "Drinks R$ 43–65 · casal ~R$ 220–280",
+        dist: 15, lat: -23.01524, lon: -43.30572, band: "$$$", price: "Drinks R$ 43–65 · casal ~R$ 220–280",
         rating: "4,6 / 5", ratingSrc: "Tripadvisor · 32 avaliações",
         quote: "Atendimento de primeira, cardápio variado e os pratos de excelência muito saborosos! E o melhor Aperol que já tomei… drinks maravilhosos!",
         quoteSrc: "Patricia B. · Tripadvisor, fev/2026",
@@ -3286,7 +3505,7 @@
       {
         id: "bangalo", name: "Bangalô Bar e Restaurante", cats: ["bar-refinado"], area: "Barra",
         address: "Av. Lúcio Costa, 1976, Lojas B — orla da Barra, entre os Postos 2 e 3",
-        dist: 14, band: "$$", price: "Couvert R$ 35–40 / pessoa — somar à conta",
+        dist: 14, lat: -23.01296, lon: -43.31649, band: "$$", price: "Couvert R$ 35–40 / pessoa — somar à conta",
         rating: "4,5 / 5", ratingSrc: "Google · 1.314 avaliações",
         quote: "We came here to have some drinks and food first time and saw there is live music. It made our day. The group is very good.",
         quoteSrc: "Pelin Ekmen · Google",
@@ -3300,7 +3519,7 @@
       {
         id: "praia-recreio", name: "Praia do Recreio — Posto 9 / Posto 12", cats: ["praia"], area: "Recreio",
         address: "Av. Lúcio Costa — Recreio dos Bandeirantes, ~3 km até a Pedra do Pontal",
-        dist: 1.0, band: "$", price: "Entrada gratuita · consumo nos quiosques",
+        dist: 1.0, lat: -23.02165, lon: -43.45852, band: "$", price: "Entrada gratuita · consumo nos quiosques",
         rating: "4,5 / 5", ratingSrc: "Tripadvisor · 1.486 avaliações",
         quote: "Praia muito bonita, com ótima estrutura e um excelente calçadão para caminhadas, corridas ou passeios à beira-mar.",
         quoteSrc: "Tripadvisor · jul/2026",
@@ -3313,7 +3532,7 @@
       {
         id: "praia-pepe", name: "Praia do Pepê + Barraca do Pepê", cats: ["praia"], area: "Barra",
         address: "Av. do Pepê, s/n — Jardim Oceânico, Barra da Tijuca, Postos 1–2",
-        dist: 15, band: "$", price: "Entrada gratuita · consumo nos quiosques",
+        dist: 15, lat: -23.01417, lon: -43.3118, band: "$", price: "Entrada gratuita · consumo nos quiosques",
         rating: "4,8 / 5", ratingSrc: "Google · ~5.136 avaliações",
         quote: "Praia maravilhosa para ir com criança. Mar de aguas claras e temperatura agradavel. Mar calmo. Ambiente familiar. Vista linda.",
         quoteSrc: "Tripadvisor · fev/2026",
@@ -3326,7 +3545,7 @@
       {
         id: "prainha", name: "Prainha", cats: ["praia", "instagramavel"], area: "Recreio",
         address: "Av. Estado da Guanabara — entre o Recreio e Grumari",
-        dist: 6.0, band: "$", price: "Entrada gratuita · quiosque de madeira",
+        dist: 6.0, lat: -23.04077, lon: -43.50555, band: "$", price: "Entrada gratuita · quiosque de madeira",
         rating: "4,8 / 5", ratingSrc: "Google · 4.257 avaliações",
         quote: "Melhor praia que conheci no Rio. Tranquila, segura, limpa e linda! Mar azulzinho, um verdadeiro cartão postal. Porém é uma praia pequena e se quiser curtir melhor chegar cedo.",
         quoteSrc: "Tripadvisor",
@@ -3339,7 +3558,7 @@
       {
         id: "classico", name: "Clássico Beach Club", cats: ["vista", "beach-club"], area: "Recreio",
         address: "Av. Lúcio Costa, 16340 — Recreio, Posto 10/11",
-        dist: 1.1, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
+        dist: 1.1, lat: -23.02489, lon: -43.45619, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
         rating: "4,5 / 5", ratingSrc: "Google · 643 avaliações",
         quote: "O melhor quiosque do Recreio/Barra sem dúvida. Camarão e peixe muito bons. Cerveja gelada e chope. Lugar limpo, atendimento sensacional do Giovani.",
         quoteSrc: "Tripadvisor · out/2026",
@@ -3353,7 +3572,7 @@
       {
         id: "musa", name: "MUSA — São Conrado", cats: ["vista", "instagramavel"], area: "São Conrado",
         address: "Av. Prefeito Mendes de Morais, Quiosque 6 — São Conrado",
-        dist: 19, band: "$$", price: "~R$ 50–90 / pessoa — estimativa, confirmar",
+        dist: 19, lat: -23.00019, lon: -43.26906, band: "$$", price: "~R$ 50–90 / pessoa — estimativa, confirmar",
         rating: "Nota Google não encontrada", ratingSrc: "Tripadvisor · 3 avaliações apenas",
         quote: "Musa Kiosk is located on the beach of São Conrado, in Rio de Janeiro. Elegance and sophisticated space, which has several healthy food options.",
         quoteSrc: "Tripadvisor · jun/2026",
@@ -3367,7 +3586,7 @@
       {
         id: "roncador", name: "Mirante do Roncador", cats: ["instagramavel"], area: "Recreio",
         address: "Av. Estado da Guanabara, 1334–1402 — Recreio, estrada para a Prainha",
-        dist: 2.7, band: "$", price: "Gratuito · espaço público, aberto 24h",
+        dist: 2.7, lat: -23.03766, lon: -43.49919, band: "$", price: "Gratuito · espaço público, aberto 24h",
         rating: "Nota Google não verificada", ratingSrc: "Tripadvisor",
         quote: "Aqui vc terá uma vista privilegiada das praias da Macumba, pontal e recreio.",
         quoteSrc: "Tripadvisor",
@@ -3380,7 +3599,7 @@
       {
         id: "quebra-mar", name: "Quebra-Mar — Barra da Tijuca", cats: ["instagramavel"], area: "Barra",
         address: "Fim da Av. do Pepê, 220 — Barra da Tijuca, sob o Elevado do Joá",
-        dist: 16, band: "$", price: "Gratuito · espaço público",
+        dist: 16, lat: -23.01402, lon: -43.29832, band: "$", price: "Gratuito · espaço público",
         rating: "4,8 / 5", ratingSrc: "Google · não confirmado em fonte primária",
         quote: "Wonderful place, with sensational restaurants nearby, nice environment, safe, good for children, phenomenal view, tourist spot, great for photos, privileged location.",
         quoteSrc: "Tripadvisor · dez/2024",
@@ -3394,7 +3613,7 @@
       {
         id: "downwind", name: "Clássico Beach Club DownWind", cats: ["beach-club"], area: "Barra",
         address: "Av. Lúcio Costa, 5.200 — Posto 7, Barra da Tijuca",
-        dist: 11, band: "$$$", price: "Entradas R$ 53–57 · drinks R$ 49",
+        dist: 11, lat: -23.00952, lon: -43.34842, band: "$$$", price: "Entradas R$ 53–57 · drinks R$ 49",
         rating: "4,9 / 5", ratingSrc: "Tripadvisor · 1.114 avaliações",
         quote: "Beautiful place, wonderful food and drinks, and impeccable service!",
         quoteSrc: "Tripadvisor · nov/2026",
@@ -3407,7 +3626,7 @@
       {
         id: "postinho", name: "Clássico Beach Club Postinho", cats: ["beach-club"], area: "Barra",
         address: "Av. do Pepê, s/n, K09 — Posto 2, Barra da Tijuca",
-        dist: 15, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
+        dist: 15, lat: -23.01414, lon: -43.29661, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
         rating: "4,7 / 5", ratingSrc: "Google · 471 avaliações",
         quote: "The best experience in Rio de Janeiro. Best structure, wonderful food and fair price. We went to spend only the morning and we stayed all day and we will definitely come back.",
         quoteSrc: "Tripadvisor",
@@ -3420,7 +3639,7 @@
       {
         id: "classico-grumari", name: "Clássico Beach Club Grumari", cats: ["beach-club"], area: "Grumari",
         address: "Av. Estado da Guanabara, 289 — Grumari",
-        dist: 7.1, band: "$$$", price: "Preço não divulgado — confirmar",
+        dist: 7.1, lat: -23.04785, lon: -43.51422, band: "$$$", price: "Preço não divulgado — confirmar",
         rating: "4,9 / 5", ratingSrc: "Tripadvisor · 1.241 avaliações",
         quote: "Wonderful place, excellent food and a comfortable atmosphere and great service from Cláudia",
         quoteSrc: "Tripadvisor · nov/2026",
@@ -3433,7 +3652,7 @@
       {
         id: "krabi", name: "Krabi Beach Club", cats: ["beach-club"], area: "Barra",
         address: "Av. do Pepê, em frente ao 930, Quiosque 07 — Barra da Tijuca",
-        dist: 15, band: "$$$", price: "Mesa na areia: consumação mín. R$ 100 / pessoa",
+        dist: 15, lat: -23.01495, lon: -43.30676, band: "$$$", price: "Mesa na areia: consumação mín. R$ 100 / pessoa",
         rating: "4,4 / 5", ratingSrc: "Google · 148 avaliações",
         quote: "Live music and a DJ playing good house music, perfect for watching the sunset in Barra da Tijuca.",
         quoteSrc: "Beto.rio · guia do Rio",
@@ -3446,7 +3665,7 @@
       {
         id: "vaibe", name: "VaiBE Beach Lounge", cats: ["beach-club"], area: "Barra",
         address: "Av. do Pepê, 1.234 — Quiosque 10, antes do Posto 2, Barra da Tijuca",
-        dist: 15, band: "$$", price: "Café da manhã p/ 2 R$ 178",
+        dist: 15, lat: -23.01441, lon: -43.31072, band: "$$", price: "Café da manhã p/ 2 R$ 178",
         rating: "4,0 / 5", ratingSrc: "Google · 225 avaliações",
         quote: "O VaiBe Lounge foi uma super descoberta na praia da Barra da Tijuca, RJ: um daqueles lugares em que você chega para tomar um café da manhã… e acaba ficando muito mais tempo do que planejava.",
         quoteSrc: "Instagram",
@@ -3459,7 +3678,7 @@
       {
         id: "k08", name: "K08 Kite Surf Club", cats: ["beach-club"], area: "Barra",
         address: "Av. do Pepê, Quiosque 8A/8B — Posto 2, Barra da Tijuca",
-        dist: 15, band: "$$$", price: "Café da manhã buffet (fim de semana) — preço não divulgado",
+        dist: 15, lat: -23.01416, lon: -43.29714, band: "$$$", price: "Café da manhã buffet (fim de semana) — preço não divulgado",
         rating: "Nota Google não verificada", ratingSrc: "Sem nota pública verificada",
         quote: "É um dos favoritos para quem vai à praia em família.",
         quoteSrc: "Tesouros do Brasil",
@@ -3472,7 +3691,7 @@
       {
         id: "mane", name: "Mané Recreio", cats: ["bar-boemio"], area: "Recreio",
         address: "R. Carlos Galhardo, 85 — Recreio dos Bandeirantes",
-        dist: 0.8, band: "$$", price: "Petiscos a partir de R$ 18 — preço atual a confirmar",
+        dist: 0.8, lat: -23.0184, lon: -43.46073, band: "$$", price: "Petiscos a partir de R$ 18 — preço atual a confirmar",
         rating: "Nota Google não verificada", ratingSrc: "Sem nota pública verificada",
         quote: "Shrimp and fish are very good.",
         quoteSrc: "Google · avaliação de cliente",
@@ -3485,7 +3704,7 @@
       {
         id: "vizinho", name: "Vizinho Gastrobar", cats: ["bar-refinado"], area: "Barra",
         address: "Av. das Américas, 8.585, Quiosques 3 e 4 — Vogue Square, Barra da Tijuca",
-        dist: 6.2, band: "$$", price: "Menu R$ 73,90 (almoço) · R$ 94,90 (jantar) — Restaurant Week 2026",
+        dist: 6.2, lat: -23.00084, lon: -43.39566, band: "$$", price: "Menu R$ 73,90 (almoço) · R$ 94,90 (jantar) — Restaurant Week 2026",
         rating: "5,0 / 5", ratingSrc: "Google · 119 avaliações",
         quote: "O Vizinho Gastrobar é um lugar super descolado para tomar coquetéis deliciosos, criados pela premiada Mixologista Jéssica Sanchez.",
         quoteSrc: "Tripadvisor",
@@ -3498,7 +3717,7 @@
       {
         id: "cafe-da-carol", name: "Café da Carol", cats: ["cafe", "brunch"], area: "Joá",
         address: "Estr. Sorimã, 347 — Joá, Barra da Tijuca",
-        dist: 16, band: "$$$", price: "Café p/ 2 R$ 145 · degustação R$ 185",
+        dist: 16, lat: -23.00679, lon: -43.29558, band: "$$$", price: "Café p/ 2 R$ 145 · degustação R$ 185",
         rating: "4,7 / 5", ratingSrc: "TripSapien · 1,9 mil avaliações",
         quote: "Fui ao Café da Carol duas vezes na mesma semana, na primeira vez fui de manhã, tomar um expresso, com bolo de laranja e pão de queijo, todos muito bons.",
         quoteSrc: "Tripadvisor",
@@ -3511,7 +3730,7 @@
       {
         id: "praia-grumari", name: "Praia do Grumari", cats: ["praia", "instagramavel"], area: "Grumari",
         address: "Av. Estado da Guanabara — Grumari",
-        dist: 8.1, band: "$", price: "Gratuito — levar água e comida",
+        dist: 8.1, lat: -23.0478, lon: -43.52559, band: "$", price: "Gratuito — levar água e comida",
         rating: "4,7 / 5", ratingSrc: "Tripadvisor · 3.615 avaliações",
         quote: "Praia de Grumari é um paraíso tranquilo com cristal — ondas claras, areias limpas e colinas verdes exuberantes.",
         quoteSrc: "Tripadvisor",
@@ -3524,7 +3743,7 @@
       {
         id: "praia-macumba", name: "Praia da Macumba", cats: ["praia"], area: "Recreio",
         address: "Av. Estado da Guanabara — Praia da Macumba, Recreio",
-        dist: 2.7, band: "$", price: "Gratuito — consumo nos quiosques",
+        dist: 2.7, lat: -23.03111, lon: -43.47408, band: "$", price: "Gratuito — consumo nos quiosques",
         rating: "4,2 / 5", ratingSrc: "rio.rj.gov.br · 6 avaliações",
         quote: "Praia segura, com boa estrutura e kiosques com preço justo. MAR AGITADO, convém sempre respeitar as orientações dos bombeiros sobre onde se banhar.",
         quoteSrc: "Tripadvisor",
@@ -3537,7 +3756,7 @@
       {
         id: "praia-reserva", name: "Praia da Reserva — Ilha 6", cats: ["praia", "instagramavel"], area: "Barra",
         address: "Av. Lúcio Costa, Ilha 6 — Praia da Reserva, Barra da Tijuca",
-        dist: 6.2, band: "$", price: "Gratuito — levar água e comida",
+        dist: 6.2, lat: -23.01325, lon: -43.39466, band: "$", price: "Gratuito — levar água e comida",
         rating: "4,6 / 5", ratingSrc: "Tripadvisor · 1.499 avaliações",
         quote: "Wonderful beach, very clean, cold water for hot days and with fewer tourists than the other beaches of Rio de Janeiro due to distance mainly.",
         quoteSrc: "Tripadvisor · abr/2025",
@@ -3613,6 +3832,7 @@
           '<p class="rio-quote">“' + rioEscape(p.quote) + '”<span>' + rioEscape(p.quoteSrc) + ' · ' + rioEscape(p.ratingSrc) + '</span></p>' +
           '<div class="rio-tags">' + tags.join('') + '</div>' +
           '<a class="rio-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.mapsQuery) + '" target="_blank" rel="noopener">Abrir no mapa →</a>' +
+          '<button class=\"rio-route-btn\" type=\"button\" data-route-place=\"' + p.id + '\">Ver rota no mapa →</button>' +
           (p.photoCredit ? '<p class="rio-address" style="margin-top:10px;">' + rioEscape(p.photoCredit) + '</p>' : '') +
         '</div>';
     }
@@ -3714,7 +3934,209 @@
         document.querySelectorAll("#rio-filters .rio-chip").forEach(function (c) { c.classList.remove("active"); });
         chip.classList.add("active");
         rioApplyFilter(chip.dataset.filter);
+        rioMapApplyFilter(chip.dataset.filter);
       });
+    });
+
+    // ==================== MAPA INTERATIVO — NOSSO RIO ====================
+    // Leaflet + OpenStreetMap. Origem das rotas: Recreio dos Bandeirantes.
+    // (As coordenadas da origem vivem só no código; o número da casa nunca
+    // aparece em texto visível do site.)
+    var RIO_ORIGIN = { lat: -23.01475, lon: -43.45455, label: "Recreio dos Bandeirantes" };
+    var RIO_CAT_COLORS = {
+      cafe: "#c98f2e", brunch: "#e07856", almoco: "#7fae7a", janta: "#5b8c8a",
+      date: "#c05f7a", "bar-boemio": "#d9c25a", "bar-refinado": "#8f7cc0",
+      praia: "#4fa3c7", vista: "#a3b86b", "beach-club": "#e08a3c", instagramavel: "#d16ba5"
+    };
+    var rioMap = null;
+    var rioMapMarkers = [];
+    var rioRouteLayers = { car: null, foot: null };
+    var rioRouteInfo = null;
+    var rioRouteMode = "car";
+
+    function rioCatColor(p) {
+      var cats = p.cats || [];
+      for (var i = 0; i < cats.length; i++) {
+        if (RIO_CAT_COLORS[cats[i]]) return RIO_CAT_COLORS[cats[i]];
+      }
+      return "#b8925e";
+    }
+
+    function rioFormatKm(meters) {
+      return (meters / 1000).toFixed(1).replace(".", ",") + " km";
+    }
+
+    function rioFormatMin(seconds) {
+      var min = Math.max(1, Math.round(seconds / 60));
+      return "~" + min + " min";
+    }
+
+    function rioGmapsDirUrl(p) {
+      return "https://www.google.com/maps/dir/?api=1&origin=" +
+        encodeURIComponent("Rua Jorge Emílio Fontenelle, Recreio dos Bandeirantes, Rio de Janeiro") +
+        "&destination=" + p.lat + "," + p.lon + "&travelmode=driving";
+    }
+
+    function rioMapInit() {
+      var el = document.getElementById("rio-leaflet-map");
+      if (!el) return;
+      if (rioMap) { try { rioMap.invalidateSize(); } catch (e) {} return; }
+      if (typeof L === "undefined") {
+        el.innerHTML = '<div class="rio-route-hint" style="padding:120px 16px;">Mapa indisponível no momento — <a class="rio-route-gmaps" href="https://www.google.com/maps/search/?api=1&query=Recreio+dos+Bandeirantes+Rio+de+Janeiro" target="_blank" rel="noopener">abrir no Google Maps →</a></div>';
+        return;
+      }
+      rioMap = L.map(el, { scrollWheelZoom: false });
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+      }).addTo(rioMap);
+      var bounds = [];
+      rioPlaces.forEach(function (p) {
+        if (typeof p.lat !== "number" || typeof p.lon !== "number") return;
+        var color = rioCatColor(p);
+        var marker = L.marker([p.lat, p.lon], {
+          icon: L.divIcon({
+            className: "rio-pin",
+            html: '<span style="background:' + color + '"></span>',
+            iconSize: [18, 18],
+            iconAnchor: [9, 9]
+          }),
+          title: p.name
+        });
+        marker.on("click", function () {
+          rioMapShowRoute(p);
+          rioOpenDetail(p.id);
+        });
+        marker.addTo(rioMap);
+        rioMapMarkers.push({ marker: marker, place: p });
+        bounds.push([p.lat, p.lon]);
+      });
+      if (bounds.length) rioMap.fitBounds(bounds, { padding: [24, 24] });
+      else rioMap.setView([RIO_ORIGIN.lat, RIO_ORIGIN.lon], 12);
+      var legend = document.getElementById("rio-map-legend");
+      if (legend) {
+        legend.innerHTML = rioCategories.map(function (cat) {
+          var color = RIO_CAT_COLORS[cat.id] || "#b8925e";
+          return '<span><i style="background:' + color + '"></i>' + rioEscape(cat.title) + '</span>';
+        }).join("");
+      }
+    }
+
+    function rioRoutePanelHTML(p) {
+      var info = rioRouteInfo;
+      var car = info && info.car ? rioFormatKm(info.car.distance) + " · " + rioFormatMin(info.car.duration) : "—";
+      var foot = info && info.foot ? rioFormatKm(info.foot.distance) + " · " + rioFormatMin(info.foot.duration) : "—";
+      var html = '<div class="rio-route-title">Rota · ' + rioEscape(RIO_ORIGIN.label) + ' → ' + rioEscape(p.name) + '</div>' +
+        '<div class="rio-route-modes">' +
+        '<button type="button" class="rio-route-mode' + (rioRouteMode === "car" ? " active" : "") + '" data-mode="car">De carro · ' + car + '</button>' +
+        '<button type="button" class="rio-route-mode' + (rioRouteMode === "foot" ? " active" : "") + '" data-mode="foot">A pé · ' + foot + '</button>' +
+        '</div>' +
+        '<a class="rio-route-gmaps" href="' + rioEscape(rioGmapsDirUrl(p)) + '" target="_blank" rel="noopener">Abrir rota no Google Maps →</a>';
+      if (info && info.fallback) {
+        html += '<div class="rio-route-fallback">Rota detalhada indisponível no momento — distância em linha reta: ~' + String(p.dist).replace(".", ",") + ' km.</div>';
+      }
+      return html;
+    }
+
+    function rioRouteWirePanel() {
+      var panel = document.getElementById("rio-route");
+      if (!panel) return;
+      panel.querySelectorAll(".rio-route-mode").forEach(function (btn) {
+        btn.addEventListener("click", function () { rioRouteSetMode(btn.getAttribute("data-mode")); });
+      });
+    }
+
+    function rioRouteClear() {
+      ["car", "foot"].forEach(function (mode) {
+        if (rioRouteLayers[mode] && rioMap) { try { rioMap.removeLayer(rioRouteLayers[mode]); } catch (e) {} }
+        rioRouteLayers[mode] = null;
+      });
+    }
+
+    function rioRouteDraw(mode) {
+      if (!rioMap || !rioRouteInfo || !rioRouteInfo[mode] || !rioRouteInfo[mode].geometry) return;
+      rioRouteClear();
+      var isFoot = (mode === "foot");
+      rioRouteLayers[mode] = L.geoJSON(rioRouteInfo[mode].geometry, {
+        style: { color: isFoot ? "#e8e2d7" : "#b8925e", weight: 4, opacity: 0.9, dashArray: isFoot ? "2 8" : null }
+      }).addTo(rioMap);
+      try { rioMap.fitBounds(rioRouteLayers[mode].getBounds(), { padding: [30, 30] }); } catch (e) {}
+    }
+
+    function rioRouteSetMode(mode) {
+      rioRouteMode = mode;
+      rioRouteDraw(mode);
+      var panel = document.getElementById("rio-route");
+      if (panel) {
+        panel.querySelectorAll(".rio-route-mode").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
+        });
+      }
+    }
+
+    function rioMapShowRoute(p) {
+      if (!p || typeof p.lat !== "number") return;
+      var panel = document.getElementById("rio-route");
+      rioRouteInfo = null;
+      rioRouteMode = "car";
+      if (panel) panel.innerHTML = '<div class="rio-route-hint">Calculando rota para ' + rioEscape(p.name) + '…</div>';
+      rioRouteClear();
+      if (typeof fetch === "undefined") {
+        rioRouteInfo = { car: null, foot: null, fallback: true };
+        if (panel) { panel.innerHTML = rioRoutePanelHTML(p); rioRouteWirePanel(); }
+        return;
+      }
+      var origin = RIO_ORIGIN.lon + "," + RIO_ORIGIN.lat;
+      var dest = p.lon + "," + p.lat;
+      var carUrl = "https://router.project-osrm.org/route/v1/driving/" + origin + ";" + dest + "?overview=full&geometries=geojson";
+      var footUrl = "https://router.project-osrm.org/route/v1/foot/" + origin + ";" + dest + "?overview=full&geometries=geojson";
+      Promise.all([
+        fetch(carUrl).then(function (r) { return r.json(); }).catch(function () { return null; }),
+        fetch(footUrl).then(function (r) { return r.json(); }).catch(function () { return null; })
+      ]).then(function (results) {
+        var car = results[0] && results[0].code === "Ok" && results[0].routes && results[0].routes[0] ? results[0].routes[0] : null;
+        var foot = results[1] && results[1].code === "Ok" && results[1].routes && results[1].routes[0] ? results[1].routes[0] : null;
+        rioRouteInfo = {
+          car: car ? { distance: car.distance, duration: car.duration, geometry: car.geometry } : null,
+          foot: foot ? { distance: foot.distance, duration: foot.duration, geometry: foot.geometry } : null,
+          fallback: (!car && !foot)
+        };
+        if (panel) { panel.innerHTML = rioRoutePanelHTML(p); rioRouteWirePanel(); }
+        if (rioRouteInfo.car) rioRouteDraw("car");
+        else if (rioRouteInfo.foot) { rioRouteMode = "foot"; rioRouteDraw("foot"); }
+      });
+    }
+
+    function rioShowRouteOnMap(id) {
+      var p = null;
+      rioPlaces.forEach(function (x) { if (x.id === id) p = x; });
+      if (!p) return;
+      rioCloseDetail();
+      rioMapInit();
+      rioMapShowRoute(p);
+      var frame = document.querySelector(".rio-map-frame");
+      if (frame && frame.scrollIntoView) frame.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function rioMapApplyFilter(filter) {
+      if (!rioMap) return;
+      rioMapMarkers.forEach(function (entry) {
+        var p = entry.place;
+        var show = true;
+        if (filter === "barato") show = p.band === "$";
+        else if (filter === "especial") show = p.band === "$$$";
+        else if (filter === "perto") show = p.dist <= 5;
+        else if (filter === "familia") show = !!p.family;
+        else if (filter === "vista") show = !!p.vista;
+        else if (filter === "so-nos-dois") show = !!p.dateNight;
+        if (show) entry.marker.addTo(rioMap);
+        else rioMap.removeLayer(entry.marker);
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      var btn = e.target && e.target.closest ? e.target.closest("[data-route-place]") : null;
+      if (btn) rioShowRouteOnMap(btn.getAttribute("data-route-place"));
     });
 
     rioRender();
@@ -3725,6 +4147,11 @@
         if (overlay && overlay.classList.contains("open")) rioCloseDetail();
       }
     });
+    // Portão: se a visita já foi desbloqueada, entra direto sem pedir a palavra.
+    if (gateIsUnlocked()) {
+      gateMarkUnlocked();
+      enterArchive();
+    }
   </script>
 </body>
 </html>
