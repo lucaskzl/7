@@ -78,6 +78,11 @@
       height: 100vh;
     }
 
+    /* Portão já desbloqueado (classe posta pelo script inline do <head>):
+       o portão some desde a primeira pintura — sem flash no F5. */
+    html.gate-preunlocked #folio-gate { display: none !important; }
+    html.gate-preunlocked body.gate-locked { overflow: visible; height: auto; }
+
     /* Congela a página exatamente no ponto atual ao abrir uma foto */
     body.modal-locked {
       position: fixed;
@@ -129,15 +134,6 @@
     }
 
     /* Cantos em L removidos: o vidro arredondado os substitui. */
-
-    .gate-numeral {
-      font-size: clamp(58px, 15vw, 76px);
-      font-weight: 400;
-      line-height: 0.95;
-      color: var(--parchment);
-      letter-spacing: -1px;
-      margin-bottom: 14px;
-    }
 
     .gate-title {
       font-size: clamp(26px, 7vw, 36px);
@@ -413,13 +409,14 @@
     }
 
     @media (min-width: 768px) {
+      /* Desktop: foto ~21% mais estreita para caber no monitor. */
       .plate-item {
-        grid-template-columns: 1.12fr 0.88fr;
+        grid-template-columns: 0.88fr 1.12fr;
         gap: 38px;
       }
 
       .plate-item:nth-child(even) {
-        grid-template-columns: 0.88fr 1.12fr;
+        grid-template-columns: 1.12fr 0.88fr;
       }
 
       .plate-item:nth-child(even) .plate-visual {
@@ -468,8 +465,9 @@
     }
 
     @media (min-width: 768px) {
+      /* Desktop: a foto cabe na viewport (antes estourava a altura). */
       .plate-viewport {
-        max-height: none;
+        max-height: 72vh;
       }
     }
 
@@ -2303,6 +2301,16 @@
     }
 
   </style>
+  <script>
+    /* Portão pré-desbloqueado: se a visita já entrou antes (sessionStorage),
+       marca o <html> antes do body ser pintado para o CSS esconder o portão
+       desde a primeira pintura — sem flash do login no F5. */
+    try {
+      if (sessionStorage.getItem("sobMesmaLuaUnlocked") === "1") {
+        document.documentElement.classList.add("gate-preunlocked");
+      }
+    } catch (e) {}
+  </script>
 </head>
 <body class="gate-locked">
 
@@ -2314,7 +2322,6 @@
   <!-- ==================== 1. CAPA DE ENTRADA ==================== -->
   <section id="folio-gate">
     <div class="gate-frame">
-      <div class="gate-numeral">07</div>
       <h1 class="gate-title">Camilla e Lucas</h1>
       <p class="gate-desc">
         Sob a mesma lua, um lugar vivo, onde cada capítulo da gente encontra o próximo.
@@ -3055,6 +3062,15 @@
       }
     }
 
+    // A vista vem do hash da URL (#cl, #camilla-e-lucas, #nosso-rio): no F5,
+    // a pessoa volta ao capítulo em que estava, não à tela inicial.
+    function viewFromHash() {
+      var h = (window.location.hash || "").replace(/^#/, "");
+      if (h === "camilla-e-lucas") return "homenagem";
+      if (h === "nosso-rio") return "rio";
+      return "home";
+    }
+
     function enterArchive() {
       document.body.classList.remove("gate-locked");
       window.scrollTo(0, 0);
@@ -3070,7 +3086,8 @@
       audioNameEl.textContent = "Neil Young — Harvest Moon";
       syncAudioUI(false);
 
-      navigateTo("home");
+      // Volta ao capítulo do hash da URL (no F5, fica onde estava).
+      navigateTo(viewFromHash());
     }
 
     function toggleAudio() {
@@ -3152,6 +3169,7 @@
         inTripView = false;
         audioNameEl.textContent = "Neil Young — Harvest Moon";
         document.getElementById("audio-dock").style.display = "none";
+        document.documentElement.classList.remove("gate-preunlocked");
         document.getElementById("folio-gate").classList.remove("dismissed");
         document.body.classList.add("gate-locked");
         syncAudioUI(false);
@@ -3268,6 +3286,9 @@
     // ==================== NOSSO RIO — GUIA 15 A 22 . 01 . 2027 ====================
     // Dados verificados em 07/12/2026 (rio-levantamento.md / rio-finalistas.md).
     // Distâncias em linha reta (Haversine) a partir do endereço no Recreio (lat -23.01475, lon -43.45455), calculadas em 07/12/2026.
+    // Coordenadas re-verificadas em 10/12/2026 (geocodificador + conferência terra/água):
+    // Clássico corrigido para o endereço; 4 pins próximos da água afastados da borda
+    // (Mirante da Prainha: 50 m para oeste, na estrada; os outros ~28 m para terra).
     // "Não divulgado" = procurei e não achei em fonte pública; nada foi inventado.
     const rioCategories = [
       { id: "cafe", code: "IV.I · 01", title: "Café da manhã normal", note: "Começar o dia sem pressa, perto de casa." },
@@ -3381,7 +3402,7 @@
       {
         id: "mirante-prainha", name: "Mirante da Prainha", cats: ["almoco", "vista"], area: "Recreio",
         address: "Av. Estado da Guanabara, 689 — Praia da Prainha, Recreio",
-        dist: 6.3, lat: -23.04304, lon: -43.50763, band: "$$", price: "~R$ 220 o casal",
+        dist: 6.3, lat: -23.04304, lon: -43.50812, band: "$$", price: "~R$ 220 o casal",
         rating: "4,6 / 5", ratingSrc: "Google · 2.636 avaliações",
         quote: "Sem dúvidas, a vista do local é espetacular. Ficaria ali horas apreciando o mar.",
         quoteSrc: "Tripadvisor · set/2023",
@@ -3588,7 +3609,7 @@
       {
         id: "classico", name: "Clássico Beach Club", cats: ["vista", "beach-club"], area: "Recreio",
         address: "Av. Lúcio Costa, 16340 — Recreio, Posto 10/11",
-        dist: 1.1, lat: -23.02489, lon: -43.45619, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
+        dist: 1.1, lat: -23.02443, lon: -43.45636, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
         rating: "4,5 / 5", ratingSrc: "Google · 643 avaliações",
         quote: "O melhor quiosque do Recreio/Barra sem dúvida. Camarão e peixe muito bons. Cerveja gelada e chope. Lugar limpo, atendimento sensacional do Giovani.",
         quoteSrc: "Tripadvisor · out/2026",
@@ -3616,7 +3637,7 @@
       {
         id: "roncador", name: "Mirante do Roncador", cats: ["instagramavel"], area: "Recreio",
         address: "Av. Estado da Guanabara, 1334–1402 — Recreio, estrada para a Prainha",
-        dist: 2.7, lat: -23.03766, lon: -43.49919, band: "$", price: "Gratuito · espaço público, aberto 24h",
+        dist: 5.2, lat: -23.03741, lon: -43.49919, band: "$", price: "Gratuito · espaço público, aberto 24h",
         rating: "Nota Google não verificada", ratingSrc: "Tripadvisor",
         quote: "Aqui vc terá uma vista privilegiada das praias da Macumba, pontal e recreio.",
         quoteSrc: "Tripadvisor",
@@ -3708,7 +3729,7 @@
       {
         id: "k08", name: "K08 Kite Surf Club", cats: ["beach-club"], area: "Barra",
         address: "Av. do Pepê, Quiosque 8A/8B — Posto 2, Barra da Tijuca",
-        dist: 15, lat: -23.01416, lon: -43.29714, band: "$$$", price: "Café da manhã buffet (fim de semana) — preço não divulgado",
+        dist: 15, lat: -23.01391, lon: -43.29714, band: "$$$", price: "Café da manhã buffet (fim de semana) — preço não divulgado",
         rating: "Nota Google não verificada", ratingSrc: "Sem nota pública verificada",
         quote: "É um dos favoritos para quem vai à praia em família.",
         quoteSrc: "Tesouros do Brasil",
@@ -3786,7 +3807,7 @@
       {
         id: "praia-reserva", name: "Praia da Reserva — Ilha 6", cats: ["praia", "instagramavel"], area: "Barra",
         address: "Av. Lúcio Costa, Ilha 6 — Praia da Reserva, Barra da Tijuca",
-        dist: 6.2, lat: -23.01325, lon: -43.39466, band: "$", price: "Gratuito — levar água e comida",
+        dist: 6.1, lat: -23.01300, lon: -43.39466, band: "$", price: "Gratuito — levar água e comida",
         rating: "4,6 / 5", ratingSrc: "Tripadvisor · 1.499 avaliações",
         quote: "Wonderful beach, very clean, cold water for hot days and with fewer tourists than the other beaches of Rio de Janeiro due to distance mainly.",
         quoteSrc: "Tripadvisor · abr/2025",
@@ -3916,7 +3937,7 @@
       if (rioLastTile && rioLastTile.focus) rioLastTile.focus();
     }
 
-    var rioAccOpen = "cafe";
+    var rioAccOpen = null; // Todas as seções começam fechadas; o mapa mostra os 38 pins.
 
     function rioRender() {
       const guide = document.getElementById("rio-categories");
@@ -3965,9 +3986,12 @@
     }
 
     // ==================== MAPA INTERATIVO — NOSSO RIO ====================
-    // MapLibre GL + CARTO Positron (claro, com prédios 3D). Origem das rotas:
+    // MapLibre GL + CARTO Positron (claro, plano). Origem das rotas:
     // Recreio dos Bandeirantes. (As coordenadas da origem vivem só no código;
     // o número da casa nunca aparece em texto visível do site.)
+    // Mapa plano (pitch 0): a inclinação de 45° deslocava os pins para o sul
+    // na renderização, fazendo-os parecer dentro do mar; sem ela, cada pin
+    // fica exatamente sobre a sua coordenada verificada.
     var RIO_ORIGIN = { lat: -23.01475, lon: -43.45455, label: "Recreio dos Bandeirantes" };
     var RIO_MAP_STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
     var rioMap = null;
@@ -4037,9 +4061,9 @@
           style: RIO_MAP_STYLE,
           center: [RIO_ORIGIN.lon, RIO_ORIGIN.lat],
           zoom: 12,
-          pitch: 45,
+          pitch: 0,
           bearing: 0,
-          maxPitch: 60,
+          maxPitch: 0,
           scrollZoom: false,
           attributionControl: true
         });
@@ -4047,31 +4071,9 @@
         el.innerHTML = '<div class="rio-route-hint" style="padding:120px 16px;">Mapa indisponível no momento — <a class="rio-route-gmaps" href="https://www.google.com/maps/search/?api=1&query=Recreio+dos+Bandeirantes+Rio+de+Janeiro" target="_blank" rel="noopener">abrir no Google Maps →</a></div>';
         return;
       }
-      rioMap.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: true }), "top-right");
-      rioMap.on("load", function () {
-        try {
-          var layers = rioMap.getStyle().layers || [];
-          var firstSymbol = null;
-          for (var i = 0; i < layers.length; i++) {
-            if (layers[i].type === "symbol") { firstSymbol = layers[i].id; break; }
-          }
-          var bld = {
-            id: "rio-3d-buildings",
-            type: "fill-extrusion",
-            source: "protomaps",
-            "source-layer": "buildings",
-            minzoom: 14,
-            paint: {
-              "fill-extrusion-color": "#e2e2e2",
-              "fill-extrusion-height": ["coalesce", ["get", "render_height"], ["get", "height"], 8],
-              "fill-extrusion-base": ["coalesce", ["get", "render_min_height"], 0],
-              "fill-extrusion-opacity": 0.85
-            }
-          };
-          if (firstSymbol) rioMap.addLayer(bld, firstSymbol);
-          else rioMap.addLayer(bld);
-        } catch (e) { /* sem prédios 3D, o mapa claro continua valendo */ }
-      });
+      rioMap.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }), "top-right");
+      // Sem camada de prédios 3D: ela só faz sentido com inclinação (pitch),
+      // e o mapa agora é plano para os pins ficarem sobre as coordenadas.
       rioPlaces.forEach(function (p) {
         if (typeof p.lat !== "number" || typeof p.lon !== "number") return;
         var marker = new maplibregl.Marker({ element: rioPinElement(p), anchor: "bottom", offset: [0, -8] })
