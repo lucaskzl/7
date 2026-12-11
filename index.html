@@ -8,7 +8,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.18.0/dist/maplibre-gl.css" />
   <style>
     :root {
       /* Paleta Escura: Quartzo Verde Profundo, Pedra Bruta e Linho */
@@ -1018,9 +1017,11 @@
     .rio-map-frame .rio-map {
       position: relative;
       width: 100%;
+      max-width: 100%;
       height: 360px;
       display: block;
       background: #ececea;
+      border: 0;
       border-radius: 12px;
       overflow: hidden;
     }
@@ -1041,78 +1042,8 @@
       color: var(--parchment-muted);
       text-align: center;
     }
-    /* Mapa interativo (MapLibre) — pins com foto e prédios 3D */
-    .rio-map-frame .maplibregl-map {
-      font-family: 'EB Garamond', Georgia, serif;
-    }
-    .rio-map-frame .maplibregl-ctrl-attrib {
-      background: rgba(255, 255, 255, 0.78);
-      color: rgba(0, 0, 0, 0.55);
-      font-size: 10px;
-    }
-    .rio-map-frame .maplibregl-ctrl-attrib a {
-      color: rgba(0, 0, 0, 0.65);
-    }
-    .rio-map-frame .maplibregl-ctrl-group {
-      background: rgba(255, 255, 255, 0.94);
-      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.28);
-    }
-    /* Pin em forma de gota vermelha (ref. enviada) com a foto de capa no círculo. */
-    .rio-photo-pin {
-      width: 38px;
-      height: 38px;
-      cursor: pointer;
-      position: relative;
-    }
-    .rio-photo-pin-shape {
-      position: absolute;
-      inset: 0;
-      background: #e8443a;
-      border-radius: 50% 50% 50% 0;
-      transform: rotate(-45deg);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
-    }
-    .rio-photo-pin-img {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 24px;
-      height: 24px;
-      margin: -12px 0 0 -12px;
-      border-radius: 50%;
-      border: 2px solid #ffffff;
-      background-color: #e8e2d7;
-      background-size: cover;
-      background-position: center;
-    }
-    .rio-pin-popup,
-    .rio-pin-popup .maplibregl-popup-content,
-    .rio-pin-popup .maplibregl-popup-tip {
-      pointer-events: none;
-    }
-    .rio-pin-popup .maplibregl-popup-content {
-      background: rgba(20, 33, 27, 0.94);
-      color: #e8e2d7;
-      font-family: 'EB Garamond', Georgia, serif;
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      padding: 7px 11px;
-      border-radius: 8px;
-      border: 1px solid rgba(232, 226, 215, 0.18);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-    }
-    .rio-pin-popup .maplibregl-popup-tip {
-      display: none;
-    }
-    .rio-route {
-      margin-top: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--quartz-border);
-      border-radius: 12px;
-      background: rgba(20, 33, 27, 0.55);
-    }
+    /* Mapa do Google (embed) — sem pins próprios; a rota de cada lugar
+       abre direto no Google Maps pelo cartão do lugar. */
     .rio-route-hint {
       font-family: 'EB Garamond', Georgia, serif;
       font-weight: 500;
@@ -1121,36 +1052,7 @@
       text-transform: uppercase;
       color: var(--parchment-muted);
       text-align: center;
-    }
-    .rio-route-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 19px;
-      color: var(--parchment);
-      text-align: center;
-    }
-    .rio-route-modes {
-      display: flex;
-      gap: 8px;
-      justify-content: center;
-      flex-wrap: wrap;
-      margin-top: 10px;
-    }
-    .rio-route-mode {
-      font-family: 'EB Garamond', Georgia, serif;
-      font-weight: 500;
-      font-size: 12.5px;
-      letter-spacing: 0.6px;
-      color: var(--parchment);
-      background: transparent;
-      border: 1px solid var(--quartz-border-strong);
-      border-radius: 999px;
-      padding: 7px 12px;
-      cursor: pointer;
-    }
-    .rio-route-mode.active {
-      background: var(--ochre-earth);
-      border-color: var(--ochre-earth);
-      color: #080d0b;
+      margin-top: 12px;
     }
     .rio-route-gmaps {
       display: block;
@@ -1164,14 +1066,8 @@
       color: var(--ochre-earth);
       text-decoration: none;
     }
-    .rio-route-fallback {
-      margin-top: 8px;
-      font-size: 14px;
-      font-style: italic;
-      color: var(--parchment-muted);
-      text-align: center;
-    }
     .rio-route-btn {
+      display: inline-block;
       font-family: 'EB Garamond', Georgia, serif;
       font-weight: 500;
       font-size: 12.5px;
@@ -1184,9 +1080,10 @@
       padding: 8px 14px;
       margin-top: 12px;
       cursor: pointer;
+      text-decoration: none;
     }
 
-    /* Guia por categoria — sanfona (uma aberta por vez; filtra o mapa). */
+    /* Guia por categoria — sanfona (uma aberta por vez). */
     .rio-acc {
       margin-top: 26px;
       border-top: 1px solid var(--ochre-line);
@@ -2527,12 +2424,11 @@
     </div>
     <div class="rio-guide-body">
 
-      <!-- Mapa da região -->
+      <!-- Mapa da região (Google Maps) -->
       <div class="rio-map-frame">
-        <div id="rio-map" class="rio-map" role="application" aria-label="Mapa interativo com os lugares do guia"></div>
-        <div class="rio-route" id="rio-route">
-          <div class="rio-route-hint">Toque num ponto do mapa para ver a rota a partir do Recreio dos Bandeirantes.</div>
-        </div>
+        <iframe class="rio-map" title="Mapa do Recreio dos Bandeirantes e da Barra da Tijuca no Google Maps" src="https://www.google.com/maps?q=Recreio+dos+Bandeirantes,+Rio+de+Janeiro&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="rio-route-hint">Toque num lugar abaixo para ver detalhes e a rota no Google Maps.</div>
+        <a class="rio-route-gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Recreio+dos+Bandeirantes+Rio+de+Janeiro" target="_blank" rel="noopener">Abrir no Google Maps →</a>
         <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias em linha reta</div>
       </div>
 
@@ -2608,7 +2504,6 @@
     </div>
   </div>
 
-  <script src="https://unpkg.com/maplibre-gl@5.18.0/dist/maplibre-gl.js"></script>
   <script>
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
@@ -3235,7 +3130,6 @@
         syncAudioUI(false);
       }
 
-      if (name === "rio") rioMapInit();
       currentView = name;
       window.scrollTo(0, 0);
       document.documentElement.scrollTop = 0;
@@ -3883,7 +3777,7 @@
           '<p class="rio-quote">“' + rioEscape(p.quote) + '”<span>' + rioEscape(p.quoteSrc) + ' · ' + rioEscape(p.ratingSrc) + '</span></p>' +
           '<div class="rio-tags">' + tags.join('') + '</div>' +
           '<a class="rio-link" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.mapsQuery) + '" target="_blank" rel="noopener">Abrir no mapa →</a>' +
-          '<button class=\"rio-route-btn\" type=\"button\" data-route-place=\"' + p.id + '\">Ver rota no mapa →</button>' +
+          '<a class=\"rio-route-btn\" href=\"' + rioEscape(rioGmapsDirUrl(p)) + '\" target=\"_blank\" rel=\"noopener\">Ver rota no Google Maps →</a>' +
           (p.photoCredit ? '<p class="rio-address" style="margin-top:10px;">' + rioEscape(p.photoCredit) + '</p>' : '') +
         '</div>';
     }
@@ -3937,7 +3831,7 @@
       if (rioLastTile && rioLastTile.focus) rioLastTile.focus();
     }
 
-    var rioAccOpen = null; // Todas as seções começam fechadas; o mapa mostra os 38 pins.
+    var rioAccOpen = null; // Todas as seções começam fechadas.
 
     function rioRender() {
       const guide = document.getElementById("rio-categories");
@@ -3978,246 +3872,22 @@
         var head = sec.querySelector(".rio-acc-head");
         if (head) head.setAttribute("aria-expanded", open ? "true" : "false");
       });
-      rioMapApplyCategory(catId);
       if (scroll && catId) {
         var sec = document.querySelector('#rio-categories .rio-acc[data-cat="' + catId + '"]');
         if (sec && sec.scrollIntoView) sec.scrollIntoView({ behavior: "smooth", block: "start" });
       }
     }
 
-    // ==================== MAPA INTERATIVO — NOSSO RIO ====================
-    // MapLibre GL + CARTO Positron (claro, plano). Origem das rotas:
-    // Recreio dos Bandeirantes. (As coordenadas da origem vivem só no código;
-    // o número da casa nunca aparece em texto visível do site.)
-    // Mapa plano (pitch 0): a inclinação de 45° deslocava os pins para o sul
-    // na renderização, fazendo-os parecer dentro do mar; sem ela, cada pin
-    // fica exatamente sobre a sua coordenada verificada.
-    var RIO_ORIGIN = { lat: -23.01475, lon: -43.45455, label: "Recreio dos Bandeirantes" };
-    var RIO_MAP_STYLE = "https://basemaps.cartocdn.com/gl/positron-gl-style/style.json";
-    var rioMap = null;
-    var rioMapMarkers = [];
-    var rioRouteLayers = { car: null, foot: null };
-    var rioRouteInfo = null;
-    var rioRouteMode = "car";
-    var rioPinPopup = null;
-
-    function rioFormatKm(meters) {
-      return (meters / 1000).toFixed(1).replace(".", ",") + " km";
-    }
-
-    function rioFormatMin(seconds) {
-      var min = Math.max(1, Math.round(seconds / 60));
-      return "~" + min + " min";
-    }
-
+    // ==================== MAPA — NOSSO RIO (Google Maps) ====================
+    // O mapa é um embed do Google Maps (sem pins próprios): os pins do
+    // MapLibre viviam caindo no mar e o mapa ficava bugado. A rota de cada
+    // lugar abre direto no Google Maps pelo cartão do lugar, com origem na
+    // rua do Recreio (o número da casa nunca aparece em texto visível).
     function rioGmapsDirUrl(p) {
       return "https://www.google.com/maps/dir/?api=1&origin=" +
         encodeURIComponent("Rua Jorge Emílio Fontenelle, Recreio dos Bandeirantes, Rio de Janeiro") +
         "&destination=" + p.lat + "," + p.lon + "&travelmode=driving";
     }
-
-    function rioPinElement(p) {
-      var el = document.createElement("div");
-      el.className = "rio-photo-pin";
-      el.setAttribute("role", "button");
-      el.setAttribute("aria-label", p.name);
-      var shape = document.createElement("div");
-      shape.className = "rio-photo-pin-shape";
-      var img = document.createElement("div");
-      img.className = "rio-photo-pin-img";
-      if (p.photo) img.style.backgroundImage = 'url("' + p.photo + '")';
-      shape.appendChild(img);
-      el.appendChild(shape);
-      el.addEventListener("click", function () {
-        if (rioPinPopup) { rioPinPopup.remove(); rioPinPopup = null; }
-        rioMapShowRoute(p);
-        rioOpenDetail(p.id);
-      });
-      el.addEventListener("mouseenter", function () {
-        if (!rioMap || typeof maplibregl === "undefined") return;
-        if (rioPinPopup) rioPinPopup.remove();
-        rioPinPopup = new maplibregl.Popup({ closeButton: false, closeOnClick: false, offset: 16, className: "rio-pin-popup" })
-          .setLngLat([p.lon, p.lat])
-          .setHTML(rioEscape(p.name))
-          .addTo(rioMap);
-      });
-      el.addEventListener("mouseleave", function () {
-        if (rioPinPopup) { rioPinPopup.remove(); rioPinPopup = null; }
-      });
-      return el;
-    }
-
-    function rioMapInit() {
-      var el = document.getElementById("rio-map");
-      if (!el) return;
-      if (rioMap) { try { rioMap.resize(); } catch (e) {} return; }
-      if (typeof maplibregl === "undefined") {
-        el.innerHTML = '<div class="rio-route-hint" style="padding:120px 16px;">Mapa indisponível no momento — <a class="rio-route-gmaps" href="https://www.google.com/maps/search/?api=1&query=Recreio+dos+Bandeirantes+Rio+de+Janeiro" target="_blank" rel="noopener">abrir no Google Maps →</a></div>';
-        return;
-      }
-      try {
-        rioMap = new maplibregl.Map({
-          container: el,
-          style: RIO_MAP_STYLE,
-          center: [RIO_ORIGIN.lon, RIO_ORIGIN.lat],
-          zoom: 12,
-          pitch: 0,
-          bearing: 0,
-          maxPitch: 0,
-          scrollZoom: false,
-          attributionControl: true
-        });
-      } catch (e) {
-        el.innerHTML = '<div class="rio-route-hint" style="padding:120px 16px;">Mapa indisponível no momento — <a class="rio-route-gmaps" href="https://www.google.com/maps/search/?api=1&query=Recreio+dos+Bandeirantes+Rio+de+Janeiro" target="_blank" rel="noopener">abrir no Google Maps →</a></div>';
-        return;
-      }
-      rioMap.addControl(new maplibregl.NavigationControl({ showCompass: false, visualizePitch: false }), "top-right");
-      // Sem camada de prédios 3D: ela só faz sentido com inclinação (pitch),
-      // e o mapa agora é plano para os pins ficarem sobre as coordenadas.
-      rioPlaces.forEach(function (p) {
-        if (typeof p.lat !== "number" || typeof p.lon !== "number") return;
-        var marker = new maplibregl.Marker({ element: rioPinElement(p), anchor: "bottom", offset: [0, -8] })
-          .setLngLat([p.lon, p.lat])
-          .addTo(rioMap);
-        rioMapMarkers.push({ marker: marker, place: p });
-      });
-      rioMapApplyCategory(rioAccOpen);
-    }
-
-    function rioRoutePanelHTML(p) {
-      var info = rioRouteInfo;
-      var car = info && info.car ? rioFormatKm(info.car.distance) + " · " + rioFormatMin(info.car.duration) : "—";
-      var foot = info && info.foot ? rioFormatKm(info.foot.distance) + " · " + rioFormatMin(info.foot.duration) : "—";
-      var html = '<div class="rio-route-title">Rota · ' + rioEscape(RIO_ORIGIN.label) + ' → ' + rioEscape(p.name) + '</div>' +
-        '<div class="rio-route-modes">' +
-        '<button type="button" class="rio-route-mode' + (rioRouteMode === "car" ? " active" : "") + '" data-mode="car">De carro · ' + car + '</button>' +
-        '<button type="button" class="rio-route-mode' + (rioRouteMode === "foot" ? " active" : "") + '" data-mode="foot">A pé · ' + foot + '</button>' +
-        '</div>' +
-        '<a class="rio-route-gmaps" href="' + rioEscape(rioGmapsDirUrl(p)) + '" target="_blank" rel="noopener">Abrir rota no Google Maps →</a>';
-      if (info && info.fallback) {
-        html += '<div class="rio-route-fallback">Rota detalhada indisponível no momento — distância em linha reta: ~' + String(p.dist).replace(".", ",") + ' km.</div>';
-      }
-      return html;
-    }
-
-    function rioRouteWirePanel() {
-      var panel = document.getElementById("rio-route");
-      if (!panel) return;
-      panel.querySelectorAll(".rio-route-mode").forEach(function (btn) {
-        btn.addEventListener("click", function () { rioRouteSetMode(btn.getAttribute("data-mode")); });
-      });
-    }
-
-    function rioRouteClear() {
-      if (!rioMap) { rioRouteLayers = { car: null, foot: null }; return; }
-      ["car", "foot"].forEach(function (mode) {
-        if (rioMap.getLayer("rio-route-" + mode)) { try { rioMap.removeLayer("rio-route-" + mode); } catch (e) {} }
-        if (rioMap.getSource("rio-route-" + mode)) { try { rioMap.removeSource("rio-route-" + mode); } catch (e) {} }
-        rioRouteLayers[mode] = null;
-      });
-    }
-
-    function rioRouteDraw(mode) {
-      if (!rioMap || !rioRouteInfo || !rioRouteInfo[mode] || !rioRouteInfo[mode].geometry) return;
-      rioRouteClear();
-      var isFoot = (mode === "foot");
-      try {
-        rioMap.addSource("rio-route-" + mode, { type: "geojson", data: rioRouteInfo[mode].geometry });
-        var paint = {
-          "line-color": isFoot ? "#3f4f47" : "#a97f3d",
-          "line-width": 4,
-          "line-opacity": 0.9
-        };
-        if (isFoot) paint["line-dasharray"] = [0.5, 2];
-        rioMap.addLayer({
-          id: "rio-route-" + mode,
-          type: "line",
-          source: "rio-route-" + mode,
-          layout: { "line-join": "round", "line-cap": "round" },
-          paint: paint
-        });
-        rioRouteLayers[mode] = true;
-        var coords = rioRouteInfo[mode].geometry.coordinates;
-        if (coords && coords.length) {
-          var b = coords.reduce(function (bb, c) { return bb.extend(c); }, new maplibregl.LngLatBounds(coords[0], coords[0]));
-          rioMap.fitBounds(b, { padding: 40 });
-        }
-      } catch (e) {}
-    }
-
-    function rioRouteSetMode(mode) {
-      rioRouteMode = mode;
-      rioRouteDraw(mode);
-      var panel = document.getElementById("rio-route");
-      if (panel) {
-        panel.querySelectorAll(".rio-route-mode").forEach(function (btn) {
-          btn.classList.toggle("active", btn.getAttribute("data-mode") === mode);
-        });
-      }
-    }
-
-    function rioMapShowRoute(p) {
-      if (!p || typeof p.lat !== "number") return;
-      var panel = document.getElementById("rio-route");
-      rioRouteInfo = null;
-      rioRouteMode = "car";
-      if (panel) panel.innerHTML = '<div class="rio-route-hint">Calculando rota para ' + rioEscape(p.name) + '…</div>';
-      rioRouteClear();
-      if (typeof fetch === "undefined") {
-        rioRouteInfo = { car: null, foot: null, fallback: true };
-        if (panel) { panel.innerHTML = rioRoutePanelHTML(p); rioRouteWirePanel(); }
-        return;
-      }
-      var origin = RIO_ORIGIN.lon + "," + RIO_ORIGIN.lat;
-      var dest = p.lon + "," + p.lat;
-      var carUrl = "https://router.project-osrm.org/route/v1/driving/" + origin + ";" + dest + "?overview=full&geometries=geojson";
-      var footUrl = "https://router.project-osrm.org/route/v1/foot/" + origin + ";" + dest + "?overview=full&geometries=geojson";
-      Promise.all([
-        fetch(carUrl).then(function (r) { return r.json(); }).catch(function () { return null; }),
-        fetch(footUrl).then(function (r) { return r.json(); }).catch(function () { return null; })
-      ]).then(function (results) {
-        var car = results[0] && results[0].code === "Ok" && results[0].routes && results[0].routes[0] ? results[0].routes[0] : null;
-        var foot = results[1] && results[1].code === "Ok" && results[1].routes && results[1].routes[0] ? results[1].routes[0] : null;
-        rioRouteInfo = {
-          car: car ? { distance: car.distance, duration: car.duration, geometry: car.geometry } : null,
-          foot: foot ? { distance: foot.distance, duration: foot.duration, geometry: foot.geometry } : null,
-          fallback: (!car && !foot)
-        };
-        if (panel) { panel.innerHTML = rioRoutePanelHTML(p); rioRouteWirePanel(); }
-        if (rioRouteInfo.car) rioRouteDraw("car");
-        else if (rioRouteInfo.foot) { rioRouteMode = "foot"; rioRouteDraw("foot"); }
-      });
-    }
-
-    function rioShowRouteOnMap(id) {
-      var p = null;
-      rioPlaces.forEach(function (x) { if (x.id === id) p = x; });
-      if (!p) return;
-      rioCloseDetail();
-      rioMapInit();
-      rioMapShowRoute(p);
-      var frame = document.querySelector(".rio-map-frame");
-      if (frame && frame.scrollIntoView) frame.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    function rioMapApplyCategory(catId) {
-      if (!rioMap) return;
-      var visible = [];
-      rioMapMarkers.forEach(function (entry) {
-        var show = !catId || (entry.place.cats || []).indexOf(catId) !== -1;
-        if (show) { entry.marker.addTo(rioMap); visible.push([entry.place.lon, entry.place.lat]); }
-        else { entry.marker.remove(); }
-      });
-      if (visible.length) {
-        var b = visible.reduce(function (bb, c) { return bb.extend(c); }, new maplibregl.LngLatBounds(visible[0], visible[0]));
-        try { rioMap.fitBounds(b, { padding: 40, maxZoom: 15 }); } catch (e) {}
-      }
-    }
-
-    document.addEventListener("click", function (e) {
-      var btn = e.target && e.target.closest ? e.target.closest("[data-route-place]") : null;
-      if (btn) rioShowRouteOnMap(btn.getAttribute("data-route-place"));
-    });
 
     rioRender();
 
