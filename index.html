@@ -2534,6 +2534,7 @@
       {
         file: "foto5.jpg",
         code: "05 / 07",
+        pos: "50% 0%", // topo: a cabeça não pode ser cortada
         caption: "Guardo a quietude que existe entre nós — aquela intimidade rara em que até o silêncio tem peso."
       },
       {
@@ -2558,7 +2559,7 @@
       article.innerHTML = `
         <div class="plate-visual" role="button" tabindex="0" aria-label="Ampliar registro ${idx + 1}" onclick="openLightbox(this, ${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openLightbox(this, ${idx});}">
           <div class="plate-viewport">
-            <img src="${item.file}" alt="Registro ${idx + 1}" loading="lazy" onerror="handleFallback(this, '${item.file}')" />
+            <img src="${item.file}" alt="Registro ${idx + 1}" loading="lazy" style="object-position: ${item.pos || "50% 50%"}" onerror="handleFallback(this, '${item.file}')" />
           </div>
           <div class="plate-footer-bar">
             <span>0${idx + 1} / 07</span>
