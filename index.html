@@ -1020,10 +1020,13 @@
       max-width: 100%;
       height: 360px;
       display: block;
-      background: #ececea;
+      background: #0d1b2a;
       border: 0;
       border-radius: 12px;
       overflow: hidden;
+      /* Mapa escuro, no tema do site: inverte o embed claro do Google e o
+         hue-rotate devolve os pinos para o azul. */
+      filter: invert(0.92) hue-rotate(180deg);
     }
 
     @media (min-width: 640px) {
