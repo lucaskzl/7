@@ -229,7 +229,7 @@
       left: 14px;
       right: 14px;
       bottom: calc(12px + env(safe-area-inset-bottom));
-      z-index: 900;
+      z-index: 1150;
       background: rgba(14, 23, 19, 0.96);
       border: 1px solid var(--quartz-border-strong);
       padding: 10px 14px 6px;
@@ -2426,9 +2426,9 @@
 
       <!-- Mapa da região (Google Maps) -->
       <div class="rio-map-frame">
-        <iframe class="rio-map" title="Mapa do Recreio dos Bandeirantes e da Barra da Tijuca no Google Maps" src="https://www.google.com/maps?q=Recreio+dos+Bandeirantes,+Rio+de+Janeiro&amp;z=13&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-        <div class="rio-route-hint">Toque num lugar abaixo para ver detalhes e a rota no Google Maps.</div>
-        <a class="rio-route-gmaps" href="https://www.google.com/maps/search/?api=1&amp;query=Recreio+dos+Bandeirantes+Rio+de+Janeiro" target="_blank" rel="noopener">Abrir no Google Maps →</a>
+        <iframe class="rio-map" title="Mapa com os 38 lugares do guia no Google Maps" src="https://www.google.com/maps/d/embed?mid=1DN6cNg7FR1bVVJJFgzTFtdXGeeGIKYg&amp;ehbc=2E312F" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="rio-route-hint">Os 38 lugares estão marcados no mapa — toque num lugar abaixo para ver detalhes e a rota no Google Maps.</div>
+        <a class="rio-route-gmaps" href="https://www.google.com/maps/d/viewer?mid=1DN6cNg7FR1bVVJJFgzTFtdXGeeGIKYg" target="_blank" rel="noopener">Abrir no Google Maps →</a>
         <div class="rio-map-note">Recreio dos Bandeirantes • Barra da Tijuca • São Conrado — distâncias em linha reta</div>
       </div>
 
@@ -3154,19 +3154,20 @@
       navigateTo(name);
     }
 
-    // "Voltar ao início" se comporta como a seta do navegador: volta uma
-    // entrada no histórico (que é a inicial); sem histórico, vai direto.
+    // "Voltar ao início" sempre volta para os capítulos (inicial).
+    // Antes ele usava history.back(), que cai no portão quando não há uma
+    // entrada "home" no histórico (ex.: F5 direto num capítulo) — o botão
+    // não pode devolver para a tela de entrar.
     function goHome() {
       if (currentView === "home") return;
-      if (history.state && history.state.view && history.state.view !== "home") {
-        history.back();
-      } else {
-        navigateTo("home");
-      }
+      navigateTo("home");
     }
 
     window.addEventListener("popstate", function (e) {
       const view = (e.state && e.state.view) || "gate";
+      // Já desbloqueado, o voltar do sistema não pode devolver ao portão
+      // (a entrada inicial do histórico é o portão): vai para os capítulos.
+      if (view === "gate" && gateIsUnlocked()) { navigateTo("home"); return; }
       renderView(view);
     });
 
@@ -3221,7 +3222,7 @@
         quoteSrc: "Tripadvisor",
         hours: "Seg–sex 7h–20h · sáb/dom 8h–18h — confirmar",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: "rio-fotos/emporio-cr-1.jpg",        photos: ["rio-fotos/emporio-cr-2.jpg", "rio-fotos/emporio-cr-3.jpg", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/907782416_1917873369602404_4401640139441813186_n.avif?stp=dst-jpg_tt6&_nc_cat=102&ccb=1-7&_nc_sid=957871&_nc_ohc=9knqY_3ea4EQ7kNvwEaEXLT&_nc_oc=AdqZw-tjCuHKtcuaoIKOIUMLm1dVRaPt-beodi2xQQ6o5CtnYVR4LZonJmAirsYniqQ&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=WuVI1sOnenc5GlZFeE6Pnw&oh=00_AQX0i8oYhD1ht4-dsqCWlzmuxDxychxhLxhwu4gmQMT71g&oe=6B1C6838", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/661528921_18572038057061622_3366353746102613679_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KRqyZw_E0TUQ7kNvwHMVsZD&_nc_oc=AdqwO7yY1iVPWYunxljh4JrvDnRERuYzZo3suVXdk-XosZcWgyJzeaL2ccditCqgX8Y&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=WuVI1sOnenc5GlZFeE6Pnw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUASG7tsimlOvcuT-neSC8A37ev2D_VCIASWu-Iw7SmbQ&oe=6B1C6EAF"],
+        photo: "rio-fotos/emporio-cr-1.jpg",        photos: ["rio-fotos/emporio-cr-2.jpg", "rio-fotos/emporio-cr-3.jpg", "rio-fotos/emporio-cr-4.jpg", "rio-fotos/emporio-cr-5.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Empório CR Barra da Tijuca",
         why: "Bistrô e padaria com o melhor custo-benefício de brunch — e a rabanada que dizem ser a melhor do Rio."
@@ -3248,7 +3249,7 @@
         quoteSrc: "Tripadvisor · ago/2026",
         hours: "Buffet sáb, dom e feriados · 8h–11h",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: "rio-fotos/salinas-1.jpg",        photos: ["rio-fotos/salinas-2.jpg", "rio-fotos/salinas-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/925333526_18605027593071042_296825098517280326_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=1zfKPLx1GkgQ7kNvwG50RgN&_nc_oc=AdqFwab8GlI2_7tqbS0SVUq7mYlD1N3U4JOphGD6RaUgvLcnl7yS6KA0VT2gFucwewA&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=bdLR2ZqD7wnjWHQWbrG1jg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWj6GAE1ssnXLvAQNkd1IwhxRYLJeYabuyO4ObDG0MFew&oe=6B1C7C6E", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/468291326_581730301207351_4323894790644586634_n.jpg?_nc_cat=110&ccb=1-7&_nc_sid=957871&_nc_ohc=AZmqMzeW_GwQ7kNvwG4QBql&_nc_oc=AdoI-omwLbMHzZ8grysLfSwlAmZRvg9pFVLwiN8fktMTLHlk15rXC06GkJWatKSDKIY&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=bdLR2ZqD7wnjWHQWbrG1jg&oh=00_AQXkaQ1fsSZB0LWuQDzzLI8o9cYHH3Y19UQbkgW5rHteAQ&oe=6B1C5599"],
+        photo: "rio-fotos/salinas-1.jpg",        photos: ["rio-fotos/salinas-2.jpg", "rio-fotos/salinas-3.jpg", "rio-fotos/salinas-4.jpg", "rio-fotos/salinas-5.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Salinas Arte e Sal Recreio",
         why: "O brunch especial da semana, de frente para o mar — o mais caro, por isso cabe uma vez só."
@@ -3256,7 +3257,7 @@
       {
         id: "green-garden", name: "Green Garden — Cidade das Artes", cats: ["brunch"], area: "Barra",
         address: "Av. das Américas, 5.300 — Cidade das Artes, Barra da Tijuca",
-        dist: 9.3, lat: -22.99975, lon: -43.37179, band: "$$$", price: "Combos p/ 2: R$ 159–249",
+        dist: 8.6, lat: -22.99975, lon: -43.37179, band: "$$$", price: "Combos p/ 2: R$ 159–249",
         rating: "Nota Google não verificada", ratingSrc: "Unidade nova, fev/2026",
         quote: "Esse cantinho na Cidade das Artes é um ACHADO!",
         quoteSrc: "@cariocandocomanutri · Instagram",
@@ -3302,7 +3303,7 @@
         quoteSrc: "Tripadvisor · set/2023",
         hours: "Todos os dias · 11h30–17h — confirmar",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: "rio-fotos/mirante-prainha-1.jpg",        photos: ["rio-fotos/mirante-prainha-2.jpg", "rio-fotos/mirante-prainha-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/913887484_18458172238121282_5113439981952817719_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=_NM3p72JKJcQ7kNvwEfZgw1&_nc_oc=AdrQneqD6CZeAAhVSfx9vKLPJuK0zCZozF1WMDEeG_Ldw9Y-r8JzubyeOv5b1BX6JTE&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=kbsqHPIw4imRraherz-ppw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVGHQNVpqdOUCPi2MMDopz3QVYIvovkytjISfzRvh2tOg&oe=6B1C5035"],
+        photo: "rio-fotos/mirante-prainha-1.jpg",        photos: ["rio-fotos/mirante-prainha-2.jpg", "rio-fotos/mirante-prainha-3.jpg", "rio-fotos/mirante-prainha-4.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Mirante da Prainha Recreio",
         why: "A vista mais bonita do Rio, com moqueca e pastel de siri — ir uma vez, de carro, chegando cedo."
@@ -3316,7 +3317,7 @@
         quoteSrc: "Sabrina L · Tripadvisor, out/2026",
         hours: "Ter–dom 12h–0h · seg 18h–0h",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/624648794_18090767861102125_5960687933526076944_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=1RU1ixFoC7gQ7kNvwFJeanp&_nc_oc=AdrSgkAaD8AHOu7FczdJJRsEjsL8IEjgFZiG5mjpDeSv_THyVSqPnXDGWto3kup0SEo&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU_H8HoUrn8BY1jhrsuurICSpgbwt5XCtqYK7KvUBZHhA&oe=6B1C5F34",        photos: ["https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/624648794_18090767861102125_5960687933526076944_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=109&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=1RU1ixFoC7gQ7kNvwFJeanp&_nc_oc=AdrSgkAaD8AHOu7FczdJJRsEjsL8IEjgFZiG5mjpDeSv_THyVSqPnXDGWto3kup0SEo&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQU_H8HoUrn8BY1jhrsuurICSpgbwt5XCtqYK7KvUBZHhA&oe=6B1C5F34", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/778624898_18113245303991106_7495023361203413998_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=102&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=x5TERV70L8IQ7kNvwEKUVUb&_nc_oc=Adrn8QMaGLDb7ZFJifdKV0c-aYXYvRAgtJe0ah6nWjdLXW9gQ0dhVXNTg58MTMXpA-Y&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWNERaRjQ6NnP2KzbryIFgtx1UZdHhRbinAphxFGN2gkw&oe=6B1C744C", "https://scontent-det1-1.cdninstagram.com/v/t51.75761-15/499788374_18405409726098251_2785055916632542185_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=PQsSmXPdD_oQ7kNvwG9gdUg&_nc_oc=Ado2L7HNWDCdgfSY448Ay55Xee4Yuzg_t1Dlw2lZjBOQrbm06c9vLCHSI4gdWNjotNQ&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQVoh6UkKAqrdNSt22BtaR-UROec58bYuQJ0LVutLxowLg&oe=6B1C8483", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/359302363_212590031749465_4264342997637942522_n.png?_nc_cat=101&ccb=1-7&_nc_sid=957871&_nc_ohc=FIKYI4gzrJAQ7kNvwENtmKg&_nc_oc=Ado2qql3wK-lckRPCE_ksoqxgOeZqF2UUGZwA9NExxzVj4NnIXLDRTFwcJ6xDtUqQV4&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=nbg6Rux6ntG8Gp3aea9Dcw&oh=00_AQVWAhMiJ1CC-MayIyiAeRA0LRILA4pLUnt9Lv5SBaHONA&oe=6B1C7F59"],
+        photo: "rio-fotos/maccherone-1.jpg",        photos: ["rio-fotos/maccherone-1.jpg", "rio-fotos/maccherone-2.jpg", "rio-fotos/maccherone-3.jpg", "rio-fotos/maccherone-4.png"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Maccherone Restaurante Barra da Tijuca",
         why: "Cantina rústica com vista para o mar — massa fresca, pizza e tiramisù para fechar o dia."
@@ -3330,7 +3331,7 @@
         quoteSrc: "Tripadvisor · jul/2025",
         hours: "Diariamente · 10h–23h",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: "rio-fotos/giuseppe-1.jpg",        photos: ["rio-fotos/giuseppe-1.jpg", "rio-fotos/giuseppe-2.jpg", "rio-fotos/giuseppe-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/621152943_18091360319083736_5920746939520497588_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=111&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=eAbD_hA5hoQQ7kNvwFUoNCx&_nc_oc=AdqXKDYqMlfcOGmJGl7Ji4U2t_z36KmDFqkepkSHwmzO5t6Duni8w0OuHMDLi279zHA&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=2bZwf91zxXPWphYIPS_A0w&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWMk9bilPmV4ygwjShNKOQvh2qyw17eh-JQNgANvL8M3Q&oe=6B1C7066"],
+        photo: "rio-fotos/giuseppe-1.jpg",        photos: ["rio-fotos/giuseppe-1.jpg", "rio-fotos/giuseppe-2.jpg", "rio-fotos/giuseppe-3.jpg", "rio-fotos/giuseppe-4.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Giuseppe Square Barra Shopping",
         why: "Seis cozinhas num lugar só — cada um pede o que quer, sem discussão, dentro do shopping."
@@ -3344,7 +3345,7 @@
         quoteSrc: "Tripadvisor · nov/2026",
         hours: "Dom–qui 11h30–22h · sex–sáb 11h30–23h",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: "rio-fotos/coco-bambu-1.jpg",        photos: ["rio-fotos/coco-bambu-2.jpg", "rio-fotos/coco-bambu-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/525875143_18520730620004697_7847362853627062084_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=101&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=fNg_JaQ73ugQ7kNvwEhF39D&_nc_oc=Adqru3LbtnKTNC9PHaT73t8Y2DUW2XGEUa5OSKXi9Hcvcu1sLnhFHG0bfbggY9o4aMM&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=iKqABf2yzbsKuCg0OcQLkg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQW6wIGy2i3flQft-dBxke95TEdSFSEZOfZr4HBQmnG3KQ&oe=6B1C763E", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/927122305_18660764458056113_5362313153830062844_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=108&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=lGZ1lxTqHRcQ7kNvwEIYRfF&_nc_oc=AdrzCHyf2eVIukhU0ui-HIgRCkCWsw0fLV9Bipk261RrRJmpy9x1GsQGodCucDpjQNU&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=iKqABf2yzbsKuCg0OcQLkg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUguU3xjJLSI5HDM3IkhhjZFSr2epjhfz8bkKOLJ2uIjA&oe=6B1C7728"],
+        photo: "rio-fotos/coco-bambu-1.jpg",        photos: ["rio-fotos/coco-bambu-2.jpg", "rio-fotos/coco-bambu-3.jpg", "rio-fotos/coco-bambu-4.jpg", "rio-fotos/coco-bambu-5.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Coco Bambu Recreio Shopping",
         why: "O único jantar verificado dentro do Recreio — frutos do mar para dividir, música ao vivo e happy hour."
@@ -3386,7 +3387,7 @@
         quoteSrc: "Tripadvisor · fev/2025",
         hours: "Seg–qui 12h–23h · sex–sáb 12h–0h · dom 12h–18h — confirmar domingo",
         family: false, vista: false, dateNight: true, maybe: false,
-        photo: "rio-fotos/gabbiano-1.jpg",        photos: ["rio-fotos/gabbiano-2.jpg", "rio-fotos/gabbiano-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/795462857_18490509559103887_7221616757982402145_n.webp?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=uiLmvEWovgIQ7kNvwEwFYLB&_nc_oc=Adqx96ojX0liXgj5qpvSuixSSyUtoew5mryRx81tduBm4uwh3iaziZZq8gj4tCVYJ58&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=1IylGu5mlZ3Fny0fg6zWTA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQWHQ1fskEtiGb0MOSCVwYHnXw4mMMEtYryaBuUQALyqSw&oe=6B1C5D51", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/911550188_1769623525165017_6899209295976175048_n.avif?stp=dst-jpg_tt6&_nc_cat=104&ccb=1-7&_nc_sid=957871&_nc_ohc=iuH9lyzkr5sQ7kNvwGM6bq3&_nc_oc=AdpufE-TPF2ZRYqXNKjsNtfJ9qnPbFfYMJbGJ8dABjEKPgtj_QmSj5JPhElrFYzPoLo&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=1IylGu5mlZ3Fny0fg6zWTA&oh=00_AQX_J6KC8n7iYUOBv_X73cWHUowHf9XpRHMMtWvU66jd8g&oe=6B1C5FA4"],
+        photo: "rio-fotos/gabbiano-1.jpg",        photos: ["rio-fotos/gabbiano-2.jpg", "rio-fotos/gabbiano-3.jpg", "rio-fotos/gabbiano-4.jpg", "rio-fotos/gabbiano-5.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Gabbiano Ristorante Barra Garden",
         why: "Italiano romântico, carta de vinhos premiada — o date clássico, de varanda e massa fresca."
@@ -3414,7 +3415,7 @@
         quoteSrc: "Marcio · Tripadvisor, ago/2024",
         hours: "Dom–qui 12h–01h · sex–sáb 12h–03h · samba qui–dom",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: "rio-fotos/oswaldo-1.jpg",        photos: ["rio-fotos/oswaldo-2.jpg", "rio-fotos/oswaldo-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/625644558_18067212482232879_4281145990487559909_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiRkVFRC5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=jZG1s9LqSu8Q7kNvwHS0oN2&_nc_oc=Ado7M4m_HwouEmPpDXkVsi8bnCnHJHHjW3bY_gbeykm5eZ5FHPDVCVtLvIXFB2U-0ks&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=6RxgMbnUu0rqMbp-kBX5XA&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXEboCz4RkytbUdcWzqA6UhcB0vLGtEwGn1muiJEtowvA&oe=6B1C6A1A", "https://scontent-det1-1.xx.fbcdn.net/v/t39.30808-6/477005932_1049530713886287_6054905269360221587_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=957871&_nc_ohc=r12b6YpptkkQ7kNvwF19xdZ&_nc_oc=AdoGapKFODPUAWOA4rNxsY6-9rXLC5QB9M--r90U6omOf62eNGBeZ_qaCQyLn4Hcud0&_nc_zt=23&_nc_ht=scontent-det1-1.xx&_nc_gid=6RxgMbnUu0rqMbp-kBX5XA&oh=00_AQUro1LNLS2BF67JSqmb1_RX6pzgH8JcYEmz9On9HZs1OA&oe=6B1C7F66"],
+        photo: "rio-fotos/oswaldo-1.jpg",        photos: ["rio-fotos/oswaldo-2.jpg", "rio-fotos/oswaldo-3.jpg", "rio-fotos/oswaldo-4.jpg", "rio-fotos/oswaldo-5.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Bar do Oswaldo Joá Barra da Tijuca",
         why: "Bar desde 1946 — batida, linguiça mineira e roda de samba. De dia, tranquilo com a família; à noite, festa."
@@ -3442,7 +3443,7 @@
         quoteSrc: "Patricia B. · Tripadvisor, fev/2026",
         hours: "Horários não encontrados — confirmar · música ao vivo qui–sáb",
         family: true, vista: false, dateNight: false, maybe: false,
-        photo: "rio-fotos/pato-laranja-1.jpg",        photos: ["rio-fotos/pato-laranja-1.jpg", "rio-fotos/pato-laranja-2.jpg", "rio-fotos/pato-laranja-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/935001679_18648803536030695_4088410115406106719_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=104&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=KMUpkQDzhgUQ7kNvwH6JoG7&_nc_oc=AdrMn5aq_dumjGfZG3MDUF6TVwWX9ZNNYe_VJIkoKJ3qnwEiTW7qDialU_eE7DvyFao&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=oEQerAwKZkVxD7-rPSX1Kg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQUwUwiSN3FZvHz3Z3AdqVwSe3t05L6CLLRzfweP01vjYQ&oe=6B1C6D61"],
+        photo: "rio-fotos/pato-laranja-1.jpg",        photos: ["rio-fotos/pato-laranja-1.jpg", "rio-fotos/pato-laranja-2.jpg", "rio-fotos/pato-laranja-3.jpg", "rio-fotos/pato-laranja-4.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Pato com Laranja Barra da Tijuca",
         why: "Listening bar na Av. do Pepê — drink autoral, empanada de pato confit e o melhor Aperol, segundo quem foi."
@@ -3509,7 +3510,7 @@
         quoteSrc: "Tripadvisor · out/2026",
         hours: "Seg–qui 9h–19h · sex–dom 9h–20h — confirmar",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: "rio-fotos/classico-1.jpg",        photos: ["rio-fotos/classico-2.jpg", "rio-fotos/classico-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/923073782_18656234536027868_7289243559154073937_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=4a1CRgFSxaMQ7kNvwGWUoir&_nc_oc=Adoqy0cOVp7rePM1g2w7YxRZZu7TYPYDWNVLDN7ZT5DG-YSqA8DoPEVxBQwJiMPwhLk&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=M1xadg4ZT8FbVBBGtUR2yQ&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV541ShvyW-VtC34XKqwQ8GXHGrwlhasSqSQZPdYx1S5w&oe=6B1C7FAF"],
+        photo: "rio-fotos/classico-1.jpg",        photos: ["rio-fotos/classico-2.jpg", "rio-fotos/classico-3.jpg", "rio-fotos/classico-4.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Clássico Beach Club Recreio",
         why: "O quiosque com estrutura de beach club — sem entrada e sem consumo mínimo, para passar o dia com a família."
@@ -3523,7 +3524,7 @@
         quoteSrc: "Tripadvisor · jun/2026",
         hours: "Ter–dom 8h–20h — fontes divergem, confirmar",
         family: true, vista: true, dateNight: false, maybe: true,
-        photo: "rio-fotos/musa-1.jpg",        photos: ["rio-fotos/musa-2.jpg", "rio-fotos/musa-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/861592107_18642296860044840_746571800624790810_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=107&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=tq_Li_aIV5MQ7kNvwHBiTUS&_nc_oc=Adpl2aqNqg684LJ4_8g37I3plkd_RJFQdPQbCac0-RLIK0UVulKR3WxtS20_Yhy8tkY&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=-CC4aX6e-ZQq3PuF5vKcdw&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQXryccUWkhRRZrSiFADRg_txNolvcysAjo7FZtKVibeqQ&oe=6B1C5B3F"],
+        photo: "rio-fotos/musa-1.jpg",        photos: ["rio-fotos/musa-2.jpg", "rio-fotos/musa-3.jpg", "rio-fotos/musa-4.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "MUSA São Conrado Rio de Janeiro",
         why: "O quiosque branco na beira da praia, com a Pedra da Gávea ao fundo — sentar, tomar um suco e ver as asas-delta pousando."
@@ -3550,7 +3551,7 @@
         quoteSrc: "Tripadvisor · dez/2024",
         hours: "Aberto sempre · melhor no pôr do sol",
         family: true, vista: true, dateNight: false, maybe: false,
-        photo: "rio-fotos/quebra-mar-1.jpg",        photos: ["rio-fotos/quebra-mar-2.jpg", "rio-fotos/quebra-mar-3.jpg", "https://scontent-det1-1.cdninstagram.com/v/t51.82787-15/902825621_18350941069248196_1897714789958453716_n.jpg?stp=dst-jpg_e35_tt6&_nc_cat=106&ccb=7-5&_nc_sid=18de74&efg=eyJlZmdfdGFnIjoiQ0FST1VTRUxfSVRFTS5iZXN0X2ltYWdlX3VybGdlbi5DMyJ9&_nc_ohc=NRtnf18hTjUQ7kNvwE2rnS4&_nc_oc=Ado4E-MMzEZ2sG7aATApZgyTPB1i6Ss-e2B5Vsp25hswGbb19GATHwP-RmJZvbtIe9o&_nc_zt=23&_nc_ht=scontent-det1-1.cdninstagram.com&_nc_gid=8aGxa2S0d-kzAb9hhKhYGg&_nc_ct=FQQ1Ciw8FQoVAgAAAA&oh=00_AQV4UitaPeKqdLAgb4euYYq11k6i7xB-L50SiGFdh4p0KQ&oe=6B1C724A"],
+        photo: "rio-fotos/quebra-mar-1.jpg",        photos: ["rio-fotos/quebra-mar-2.jpg", "rio-fotos/quebra-mar-3.jpg", "rio-fotos/quebra-mar-4.jpg"],
  photoCredit: "Fotos do local · via Google Maps / Instagram",
         mapsQuery: "Quebra-Mar Barra da Tijuca",
         why: "Píer plano sobre o mar, vista de 360° — o spot de foto mais acessível da lista, para ir em família."
@@ -3571,7 +3572,7 @@
       {
         id: "postinho", name: "Clássico Beach Club Postinho", cats: ["beach-club"], area: "Barra",
         address: "Av. do Pepê, s/n, K09 — Posto 2, Barra da Tijuca",
-        dist: 15, lat: -23.01414, lon: -43.29661, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
+        dist: 16.2, lat: -23.01414, lon: -43.29661, band: "$$$", price: "Preço não divulgado de forma confiável — tratar como caro",
         rating: "4,7 / 5", ratingSrc: "Google · 471 avaliações",
         quote: "The best experience in Rio de Janeiro. Best structure, wonderful food and fair price. We went to spend only the morning and we stayed all day and we will definitely come back.",
         quoteSrc: "Tripadvisor",
@@ -3623,7 +3624,7 @@
       {
         id: "k08", name: "K08 Kite Surf Club", cats: ["beach-club"], area: "Barra",
         address: "Av. do Pepê, Quiosque 8A/8B — Posto 2, Barra da Tijuca",
-        dist: 15, lat: -23.01391, lon: -43.29714, band: "$$$", price: "Café da manhã buffet (fim de semana) — preço não divulgado",
+        dist: 16.1, lat: -23.01391, lon: -43.29714, band: "$$$", price: "Café da manhã buffet (fim de semana) — preço não divulgado",
         rating: "Nota Google não verificada", ratingSrc: "Sem nota pública verificada",
         quote: "É um dos favoritos para quem vai à praia em família.",
         quoteSrc: "Tesouros do Brasil",
@@ -3789,8 +3790,16 @@
 
     function rioSwapPhoto(thumb) {
       const src = thumb.getAttribute("data-full");
-      const img = document.getElementById("rio-detail-img");
-      if (!src || !img) return;
+      if (!src) return;
+      // Se a foto principal falhou, o fallback substituiu o viewport (e o
+      // #rio-detail-img sumiu): recria o viewport com a foto clicada.
+      let img = document.getElementById("rio-detail-img");
+      if (!img) {
+        const vp = document.querySelector("#rio-detail .rio-viewport");
+        if (!vp) return;
+        vp.innerHTML = '<img id="rio-detail-img" src="" alt="">';
+        img = document.getElementById("rio-detail-img");
+      }
       img.src = src;
       document.querySelectorAll("#rio-detail .rio-thumb").forEach(function (t) { t.classList.remove("active"); });
       thumb.classList.add("active");
